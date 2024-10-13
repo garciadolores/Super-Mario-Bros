@@ -1,0 +1,126 @@
+package Fabricas;
+
+import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
+import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
+import Entidades.EntidadesDinamicas.PowerUps.Estrella;
+import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
+import Entidades.EntidadesDinamicas.PowerUps.Moneda;
+import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.Bandera;
+import Entidades.EntidadesEstaticas.BloqueDePregunta;
+import Entidades.EntidadesEstaticas.BloqueSolido;
+import Entidades.EntidadesEstaticas.LadrilloSolido;
+import Entidades.EntidadesEstaticas.Tuberia;
+import Juego.Partida;
+
+public class SpiderManFactory implements AbstractFactory {
+
+	@Override
+	public Jugador crearJugador(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public BloqueSolido crearBloqueSolido(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public LadrilloSolido crearLadrilloSolido(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Tuberia crearTuberia(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Bandera crearBandera(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ChampinonVerde crearChampinonVerde(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public SuperChampinon crearSuperChampinon(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Estrella crearEstrella(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public FlorDeFuego crearFlorDeFuego(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Moneda crearMoneda(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public PiranhaPlant crearPiranhaPlant(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public BuzzyBeetle crearBuzzyBeetle(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Spiny crearSpiny(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Lakitu crearLakitu(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public KoopaTroopa crearKoopaTroopa(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Goomba crearGoomba(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

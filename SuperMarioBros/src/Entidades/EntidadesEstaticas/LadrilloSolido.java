@@ -1,30 +1,39 @@
 package Entidades.EntidadesEstaticas;
 
+import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
+<<<<<<< HEAD
+=======
+import Juego.Entidad;
+import Vistas.Observer;
+>>>>>>> bf22cd939c34c38ba0a9508eb698de132bf3574f
 
 public class LadrilloSolido extends EntidadEstatica{
-
-	public LadrilloSolido(Sprite sprite, int x, int y) {
+	protected Observer observer;
+	protected int posicionX;
+	protected int posicionY;
+	protected AbstractFactory fabrica;
+	
+	public LadrilloSolido(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
-		// TODO Auto-generated constructor stub
+		posicionX = x;
+		posicionY = y;
+		fabrica = factory;
 	}
 
 	@Override
 	public Sprite getSprite() {
-		// TODO Auto-generated method stub
-		return null;
+		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Bloques/Ladrillo.png");
 	}
 
 	@Override
 	public int getPosX() {
-		// TODO Auto-generated method stub
-		return 0;
+		return posicionX;
 	}
 
 	@Override
 	public int getPosY() {
-		// TODO Auto-generated method stub
-		return 0;
+		return posicionY;
 	}
 
 }

@@ -23,14 +23,12 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public Jugador crearJugador(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new Jugador(new Sprite("/ImagenesEntidades/Mario.png"), x, y);
 	}
 
 	@Override
 	public BloqueSolido crearBloqueSolido(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new BloqueSolido(new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueSolido.png"), x, y, this);
 	}
 
 	@Override
@@ -41,14 +39,12 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public LadrilloSolido crearLadrilloSolido(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new LadrilloSolido(new Sprite("/ImagenesEntidades/Mario/Bloques/Ladrillo.png"), x, y, this);
 	}
 
 	@Override
 	public Tuberia crearTuberia(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new Tuberia(new Sprite("/ImagenesEntidades/Mario/Bloques/Tuberia.png"), x, y, this);
 	}
 
 	@Override
@@ -89,38 +85,36 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public PiranhaPlant crearPiranhaPlant(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new PiranhaPlant(new Sprite("/ImagenesEntidades/Mario/Enemigos/PiranhaPlant.png"), x, y, this);
 	}
 
 	@Override
 	public BuzzyBeetle crearBuzzyBeetle(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new BuzzyBeetle(new Sprite("/ImagenesEntidades/Mario/Enemigos/BuzzyBeetle.png"), x, y, this);
 	}
 
 	@Override
 	public Spiny crearSpiny(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new Spiny(new Sprite("/ImagenesEntidades/Mario/Enemigos/Spiny.png"), x, y, this);
 	}
 
 	@Override
 	public Lakitu crearLakitu(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new Lakitu(new Sprite("/ImagenesEntidades/Mario/Enemigos/Lakitu.png"), x, y, this);
 	}
 
 	@Override
 	public KoopaTroopa crearKoopaTroopa(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new KoopaTroopa(new Sprite("/ImagenesEntidades/Mario/Enemigos/KoopaTroopa.png"), x, y, this);
 	}
 
 	@Override
 	public Goomba crearGoomba(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new Goomba(new Sprite("/ImagenesEntidades/Mario/Enemigos/Goomba.png"), x, y, this);
+	}
+	
+	public String toString() {
+		return "Mario";
 	}
 	
 }

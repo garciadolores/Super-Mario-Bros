@@ -4,6 +4,7 @@ import java.awt.EventQueue;
 import java.util.List;
 
 import Entidades.EntidadesDinamicas.Jugador;
+import Fabricas.AbstractFactory;
 import Fabricas.MarioFactory;
 import Comportamiento.GeneradorNivel;
 import Vistas.ControladorEntreJuegoVista;
@@ -32,7 +33,8 @@ public class Juego{
 	
 	// Operaciones de interfaz ControladorEntreJuegoVista
 	
-	public void iniciar() {
+	public void iniciar(AbstractFactory factory) {
+		generadorNivel.cambiarFabrica(factory);
 		partidaActual = generadorNivel.generarNivel();
 		registrarObservers();
 		controladorVistas.mostrarPantallaPartida();
@@ -64,7 +66,7 @@ public class Juego{
 					Juego juego = new Juego();
 					ControladorVistas controladorVistas = new ControladorVistas(juego);
 					juego.setControladorVistas(controladorVistas);
-					juego.iniciar();
+					//juego.iniciar();
 					controladorVistas.mostrarPantallaInicial();
 				} catch (Exception e) {
 					e.printStackTrace();

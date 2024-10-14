@@ -19,8 +19,6 @@ public class PanelPantallaPrincipal extends JLayeredPane {
 	private JLabel imagenFondo;
 	private JButton botonIniciar;
 	private JButton botonPuntajes;
-	private JButton botonJuegoMario;
-	private JButton botonJuegoSpiderMan;
 
 	public PanelPantallaPrincipal(ControladorDeVistas controladorVistas) {
 		this.controladorVistas = controladorVistas;
@@ -29,13 +27,11 @@ public class PanelPantallaPrincipal extends JLayeredPane {
 		agregarImagenFondo();
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
-		agregarBotonIniciarJuegoMario();
-		agregarBotonIniciarJuegoSpiderMan();
 	}
 	
 	protected void agregarImagenFondo() {
 		imagenFondo = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/Imagenes/pantalla-inicial.png"));	
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/pantallaInicial.png"));	
 		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
 		Icon iconoImagenEscalado = new ImageIcon(imagenEscalada);
 		imagenFondo.setIcon(iconoImagenEscalado);
@@ -46,7 +42,7 @@ public class PanelPantallaPrincipal extends JLayeredPane {
 	protected void agregarBotonIniciar() {
 		botonIniciar = new JButton();
 		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100  ,(ConstantesVistas.PANEL_ALTO / 2) - 150, 165 , 68);
-		botonIniciar.setIcon(new ImageIcon(this.getClass().getResource("/Imagenes/botonStart.png")));
+		botonIniciar.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStart.png")));
 		transparentarBoton(botonIniciar);
 		registrarOyenteBotonIniciar(); 
 		add(botonIniciar, 0);
@@ -55,43 +51,25 @@ public class PanelPantallaPrincipal extends JLayeredPane {
 	protected void agregarBotonPuntaje() {
 		botonPuntajes = new JButton();
 		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 370, 165 , 68);
-		botonPuntajes.setIcon(new ImageIcon(this.getClass().getResource("/Imagenes/botonRanking.png")));
+		botonPuntajes.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRanking.png")));
 		transparentarBoton(botonPuntajes);
 		registrarOyenteBotonPuntajes(); 
 		add(botonPuntajes, 0);
 	}
 	
-	protected void agregarBotonIniciarJuegoMario() {
-        botonJuegoMario = new JButton();
-        botonJuegoMario.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 80 ,(ConstantesVistas.PANEL_ALTO / 2) , 49 , 49);
-        botonJuegoMario.setIcon(new ImageIcon(this.getClass().getResource("/Imagenes/botonJuegoMario.png")));
-        transparentarBoton(botonJuegoMario);
-        registrarOyenteBotonIniciar();
-        add(botonJuegoMario, 0);
-    }
-
-    protected void agregarBotonIniciarJuegoSpiderMan() {
-        botonJuegoSpiderMan = new JButton();
-        botonJuegoSpiderMan.setBounds((ConstantesVistas.PANEL_ANCHO / 2) ,(ConstantesVistas.PANEL_ALTO / 2) , 49 , 49);
-        botonJuegoSpiderMan.setIcon(new ImageIcon(this.getClass().getResource("/Imagenes/botonJuegoSpiderMan.png")));
-        transparentarBoton(botonJuegoSpiderMan);
-        registrarOyenteBotonIniciar();
-        add(botonJuegoSpiderMan, 0);
-    }
-	
 	protected void registrarOyenteBotonIniciar() {
 		botonIniciar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				controladorVistas.accionarInicioJuego();
+				controladorVistas.accionarPantallaModoJuego();
 			}
 		});
 		
 		botonIniciar.addMouseListener(new MouseAdapter() {
 			public void mouseEntered(MouseEvent e) {
-				botonIniciar.setIcon(new ImageIcon(this.getClass().getResource("/Imagenes/botonStartMarcado.png")));
+				botonIniciar.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStartMarcado.png")));
 			}
 			public void mouseExited(MouseEvent e) {
-				botonIniciar.setIcon(new ImageIcon(this.getClass().getResource("/Imagenes/botonStart.png")));
+				botonIniciar.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStart.png")));
 			}
 		});
 	}
@@ -105,26 +83,10 @@ public class PanelPantallaPrincipal extends JLayeredPane {
 		
 		botonPuntajes.addMouseListener(new MouseAdapter() {
 			public void mouseEntered(MouseEvent e) {
-				botonPuntajes.setIcon(new ImageIcon(this.getClass().getResource("/Imagenes/botonRankingMarcado.png")));
+				botonPuntajes.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRankingMarcado.png")));
 			}
 			public void mouseExited(MouseEvent e) {
-				botonPuntajes.setIcon(new ImageIcon(this.getClass().getResource("/Imagenes/botonRanking.png")));
-			}
-		});
-	}
-	
-	protected void registrarOyenteBotonJuegoMario() {
-		botonJuegoMario.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
-			}
-		});
-	}
-	
-	protected void registrarOyenteBotonJuegoSpiderMan() {
-		botonJuegoSpiderMan.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
+				botonPuntajes.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRanking.png")));
 			}
 		});
 	}

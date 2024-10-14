@@ -2,7 +2,9 @@ package Vistas;
 
 import javax.swing.JFrame;
 
+import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
+import Fabricas.AbstractFactory;
 import Juego.Entidad;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
@@ -12,12 +14,14 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	protected JFrame ventana;
 	protected PanelPantallaPrincipal panelPantallaPrincipal;
 	protected PanelPantallaPartida panelPantallaPartida;
+	protected PanelPantallaModoJuego panelPantallaModoJuego;
 	protected Juego juego;
 
 	public ControladorVistas(Juego juego) {
 		this.juego = juego;
 		panelPantallaPrincipal = new PanelPantallaPrincipal(this);
 		panelPantallaPartida = new PanelPantallaPartida(this);
+		panelPantallaModoJuego = new PanelPantallaModoJuego(this);
 		configurarVentana();
 		registrarOyenteVentana();
 	}
@@ -48,8 +52,9 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	}
 
 	@Override
-	public void accionarInicioJuego() {
+	public void accionarInicioJuego(AbstractFactory factory) {
 		ventana.setContentPane(panelPantallaPartida);
+		juego.iniciar(factory);
 		refrescar();
 	}
 
@@ -61,8 +66,8 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void accionarPantallaModoJuego() {
-		// TODO Auto-generated method stub
-		
+		ventana.setContentPane(panelPantallaModoJuego);
+		refrescar();
 	}
 
 	@Override
@@ -84,8 +89,6 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	@Override
 	public Observer registrarEntidad(EntidadJugador entidadJugador) {
 		Observer observerJugador = panelPantallaPartida.agregarJugador(entidadJugador);
-		System.out.println("Posición del jugadoooooooooooor: x = " + entidadJugador.getPosX() + ", y = " + entidadJugador.getPosY());
-
 		refrescar();
 		return observerJugador;
 	}
@@ -99,8 +102,9 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public Observer registrarEntidadLogica(EntidadLogica entidadLogica) {
-		// TODO Auto-generated method stub
-		return null;
+		Observer observerEntidad = panelPantallaPartida.agregarEntidadesLogicas(entidadLogica);
+		refrescar();
+		return observerEntidad;
 	}
 
 }

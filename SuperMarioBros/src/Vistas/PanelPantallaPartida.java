@@ -1,23 +1,25 @@
 package Vistas;
 
-import java.awt.BorderLayout;
+//import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.Image;
-import javax.swing.Icon;
+//import java.awt.Image;
+//import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
-import Entidades.EntidadesDinamicas.EntidadDinamica;
+//import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 
 public class PanelPantallaPartida extends JLayeredPane{
 	private static final long serialVersionUID = 1L;
+	@SuppressWarnings("unused")
 	private ControladorDeVistas controladorVistas;
 	private JLabel imagenFondo;
+	@SuppressWarnings("unused")
 	private JLabel jugador;
 	private JPanel panelPartida;
 	private JScrollPane panelPantallaPartida;

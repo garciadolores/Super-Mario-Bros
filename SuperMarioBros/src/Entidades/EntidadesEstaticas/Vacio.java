@@ -1,7 +1,7 @@
 package Entidades.EntidadesEstaticas;
 
 import Fabricas.Sprite;
-import Juego.Entidad;
+//import Juego.Entidad;
 
 public class Vacio extends EntidadEstatica{
 

@@ -17,13 +17,13 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	public ControladorVistas(Juego juego) {
 		this.juego = juego;
 		panelPantallaPrincipal = new PanelPantallaPrincipal(this);
-		panelPantallaPartida = new PanelPantallaPartida();
+		panelPantallaPartida = new PanelPantallaPartida(this);
 		configurarVentana();
 		registrarOyenteVentana();
 	}
 	
 	public void registrarOyenteVentana() {
-
+		
 	}
 
 	public void configurarVentana() {
@@ -83,14 +83,18 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public Observer registrarEntidad(EntidadJugador entidadJugador) {
-		// TODO Auto-generated method stub
-		return null;
+		Observer observerJugador = panelPantallaPartida.agregarJugador(entidadJugador);
+		System.out.println("Posición del jugadoooooooooooor: x = " + entidadJugador.getPosX() + ", y = " + entidadJugador.getPosY());
+
+		refrescar();
+		return observerJugador;
 	}
 
 	@Override
 	public Observer registrarEntidad(Jugador jugador) {
-		// TODO Auto-generated method stub
-		return null;
+		Observer observerJugador = panelPantallaPartida.agregarJugador(jugador);
+		refrescar();
+		return observerJugador;
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package Juego;
 
-public class EntidadJugador {
-
+public interface EntidadJugador extends EntidadLogica{
+	public int getPuntaje();
+	public int getVelocidad();
 }

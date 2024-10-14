@@ -43,35 +43,35 @@ public class GeneradorNivel {
                     // Crear entidad según el símbolo
                     switch (simbolo) {
                         case 'I':
-                            crearJugador(x, y, partidaActual);
+                            crearJugador(0, 100, partidaActual);
                             break;
                         case '#':
-                            crearBloqueSolido(x, y, partidaActual);
+                            //crearBloqueSolido(x, y, partidaActual);
                             break;
                         case 'S':
-                            crearLadrilloSolido(x, y, partidaActual);
+                            //crearLadrilloSolido(x, y, partidaActual);
                             break;
                         case 'T':
-                            crearTuberia(x, y, partidaActual);
+                            //crearTuberia(x, y, partidaActual);
                             break;
                         case 'G':
-                            crearGoomba(x, y, partidaActual);
+                            //crearGoomba(x, 100, partidaActual);
                             break;
                         case 'P':
-                            crearPiranhaPlant(x, y, partidaActual);
+                            //crearPiranhaPlant(x, y, partidaActual);
                             break;
                         case 'K':
-                            crearKoopaTroopa(x, y, partidaActual);
+                            //crearKoopaTroopa(x, 100, partidaActual);
                             break;
                         case 'V':
-                            crearVacio(x, y, partidaActual);
+                            //crearVacio(x, y, partidaActual);
                             break;
                         case 'L':
-                        	crearLakitu(x, y, partidaActual);
+                        	//crearLakitu(x, y, partidaActual);
                         case 'B':
-                        	crearBuzzyBeetle(x, y, partidaActual);
+                        	//crearBuzzyBeetle(x, 100, partidaActual);
                         case 'Y':
-                        	crearSpiny(x, y, partidaActual);
+                        	//crearSpiny(x, y, partidaActual);
                         default:
                             // No hacer nada para otros caracteres
                             break;

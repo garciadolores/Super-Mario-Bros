@@ -3,21 +3,21 @@ package Juego;
 import java.awt.EventQueue;
 import java.util.List;
 
-import Comportamiento.GeneradorNivel;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.MarioFactory;
-import Fabricas.SpiderManFactory;
 import Comportamiento.GeneradorNivel;
 import Vistas.ControladorEntreJuegoVista;
 import Vistas.ControladorVistas;
 import Vistas.Observer;
 
-public class Juego {
+public class Juego{
 	
 	protected ControladorEntreJuegoVista controladorVistas;
 	protected GeneradorNivel generadorNivel;
 	protected MarioFactory fabrica;
 	protected Partida partidaActual;
+
+	protected Thread thread;
 	
 	public Juego() {
 		fabrica = new MarioFactory();
@@ -53,12 +53,11 @@ public class Juego {
 	protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
 		for(Entidad entidad : entidades) {
 			Observer observer = controladorVistas.registrarEntidadLogica(entidad);
-			entidad.registrar_observer(observer);
+			entidad.registrarObserver(observer);
 		}
 	}
 
-	
-	public static void main(String [] args) {
+		public static void main(String [] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {

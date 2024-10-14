@@ -3,6 +3,7 @@ package Entidades.EntidadesDinamicas;
 import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Vistas.Observer;
+import java.awt.Graphics;
 
 public class Jugador extends EntidadDinamica implements EntidadJugador{
 
@@ -10,44 +11,56 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 	protected Observer observer;
 	protected int posicionX;
 	protected int posicionY;
-	protected int velocidad;
+	protected int velocidadX, velocidadY;
 	
 	public Jugador(Sprite sprite, int x, int y) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
 		puntaje = 0;
+		//this.handler = handler;
 	}
 
 	public void registrarObserver(Observer observerJugador) {
 		observer = observerJugador;
 	}
 
-	@Override
 	public int getPosX() {
 		return posicionX;
 	}
 
-	@Override
 	public int getPosY() {
 		return posicionY;
 	}
 
-	@Override
 	public int getPuntaje() {
 		return puntaje;
 	}
 
-	@Override
-	public int getVelocidad() {
-		return velocidad;
+	public int getVelocidadX() {
+		return velocidadX;
 	}
 
-	@Override
+	public int getVelocidadY(){
+		return velocidadY;
+	}
+
 	public Sprite getSprite() {
 		return new Sprite("/Imagenes/Mario.png");
 	}
-
-
 	
+	public void gravedad(){
+		velocidadY += 0.5f;
+	}
+
+	public void tick(){
+		setX(getVelocidadX()+getPosX());
+		setY(getVelocidadY()+getPosY());
+		gravedad();
+	}
+
+	public void render(Graphics g){
+
+	}
+
 }

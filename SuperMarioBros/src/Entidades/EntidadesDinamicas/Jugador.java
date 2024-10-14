@@ -45,7 +45,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/Imagenes/Mario.png");
+		return new Sprite("/ImagenesEntidades/Mario.png");
 	}
 
 

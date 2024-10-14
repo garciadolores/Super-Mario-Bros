@@ -43,35 +43,35 @@ public class GeneradorNivel {
                     // Crear entidad según el símbolo
                     switch (simbolo) {
                         case 'I':
-                            crearJugador(0, 100, partidaActual);
+                            crearJugador(x, 100, partidaActual);
                             break;
                         case '#':
-                            //crearBloqueSolido(x, y, partidaActual);
+                            crearBloqueSolido(x, 71, partidaActual);
                             break;
                         case 'S':
-                            //crearLadrilloSolido(x, y, partidaActual);
+                            crearLadrilloSolido(450, 200, partidaActual);
                             break;
                         case 'T':
-                            //crearTuberia(x, y, partidaActual);
+                            crearTuberia(350, 100, partidaActual);
                             break;
                         case 'G':
-                            //crearGoomba(x, 100, partidaActual);
+                            crearGoomba(100, 100, partidaActual);
                             break;
                         case 'P':
-                            //crearPiranhaPlant(x, y, partidaActual);
+                            crearPiranhaPlant(350, 118, partidaActual);
                             break;
                         case 'K':
-                            //crearKoopaTroopa(x, 100, partidaActual);
+                           crearKoopaTroopa(200, 100, partidaActual);
                             break;
                         case 'V':
                             //crearVacio(x, y, partidaActual);
                             break;
                         case 'L':
-                        	//crearLakitu(x, y, partidaActual);
+                        	crearLakitu(32, 300, partidaActual);
                         case 'B':
-                        	//crearBuzzyBeetle(x, 100, partidaActual);
+                        	crearBuzzyBeetle(150, 100, partidaActual);
                         case 'Y':
-                        	//crearSpiny(x, y, partidaActual);
+                        	crearSpiny(x, y, partidaActual);
                         default:
                             // No hacer nada para otros caracteres
                             break;
@@ -87,47 +87,47 @@ public class GeneradorNivel {
     }
 			
 			// Métodos para crear las entidades del juego
-			public static void crearLakitu(int x, int y, Partida partida) {
-				partida.getEnemigos().addLast(new Lakitu(new Sprite("/Imagenes/Lakitu.png"), x, y));
+			public void crearLakitu(int x, int y, Partida partida) {
+				partida.getEnemigos().addLast(fabrica.crearLakitu(x, y, partida));
 			}
 			
-			public static void crearBuzzyBeetle(int x, int y, Partida partida) {
-				partida.getEnemigos().addLast(new BuzzyBeetle(new Sprite("/Imagenes/BuzzyBeetle.png"), x, y));
+			public void crearBuzzyBeetle(int x, int y, Partida partida) {
+				partida.getEnemigos().addLast(fabrica.crearBuzzyBeetle(x, y, partida));
 			}
 			
-			public static void crearSpiny(int x, int y, Partida partida) {
-				partida.getEnemigos().addLast(new Spiny(new Sprite("/Imagenes/Spiny.png"), x, y));
+			public void crearSpiny(int x, int y, Partida partida) {
+				partida.getEnemigos().addLast(fabrica.crearSpiny(x, y, partida));
 			}
 			
-			public static void crearJugador(int x, int y, Partida partida) {
-			    partida.agregarJugador(new Jugador(new Sprite("/Imagenes/Mario.png"), x, y));
+			public void crearJugador(int x, int y, Partida partida) {
+			    partida.agregarJugador(fabrica.crearJugador(x, y, partida));
 			}
 			
-			public static void crearBloqueSolido(int x, int y, Partida partida) {
-			    partida.getBloques().addLast(new BloqueSolido(new Sprite("/Imagenes/BloqueSolido.png"), x, y));
+			public void crearBloqueSolido(int x, int y, Partida partida) {
+			    partida.getBloques().addLast(fabrica.crearBloqueSolido(x, y, partida));
 			}
 			
-			public static void crearLadrilloSolido(int x, int y, Partida partida) {
-				partida.getBloques().addLast(new LadrilloSolido(new Sprite("/Imagenes/Ladrillo.png"), x, y));
+			public void crearLadrilloSolido(int x, int y, Partida partida) {
+				partida.getBloques().addLast(fabrica.crearLadrilloSolido(x, y, partida));
 			}
 			
-			public static void crearTuberia(int x, int y, Partida partida) {
-			    partida.getBloques().addLast(new Tuberia(new Sprite("/Imagenes/Tuberia.png"), x, y));
+			public void crearTuberia(int x, int y, Partida partida) {
+			    partida.getBloques().addLast(fabrica.crearTuberia(x, y, partida));
 			}
 			
-			public static void crearGoomba(int x, int y, Partida partida) {
-			    partida.getEnemigos().addLast(new Goomba(new Sprite("/Imagenes/Goomba.png"), x, y));
+			public void crearGoomba(int x, int y, Partida partida) {
+			    partida.getEnemigos().addLast(fabrica.crearGoomba(x, y, partida));
 			}
 			
-			public static void crearPiranhaPlant(int x, int y, Partida partida) {
-				partida.getEnemigos().addLast(new PiranhaPlant(new Sprite("/Imagenes/PiranhaPlant.png"), x, y));
+			public void crearPiranhaPlant(int x, int y, Partida partida) {
+				partida.getEnemigos().addLast(fabrica.crearPiranhaPlant(x, y, partida));
 			}
 			
-			public static void crearKoopaTroopa(int x, int y, Partida partida) {
-				partida.getEnemigos().addLast(new KoopaTroopa(new Sprite("/Imagenes/KoopaTroopa.png"), x, y));
+			public void crearKoopaTroopa(int x, int y, Partida partida) {
+				partida.getEnemigos().addLast(fabrica.crearKoopaTroopa(x, y, partida));
 			}
 			
-			public static void crearVacio(int x, int y, Partida partida) {
+			public void crearVacio(int x, int y, Partida partida) {
 			    partida.getBloques().addLast(new Vacio(new Sprite("/Imagenes/Vacio.png"), x, y));
 			}
 }

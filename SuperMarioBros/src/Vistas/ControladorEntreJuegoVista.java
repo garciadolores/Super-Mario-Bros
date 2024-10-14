@@ -1,5 +1,6 @@
 package Vistas;
 
+import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Juego.Entidad;
 import Juego.EntidadJugador;

@@ -46,10 +46,10 @@ public class GeneradorNivel {
                             crearJugador(x, 100, partidaActual);
                             break;
                         case '#':
-                            crearBloqueSolido(x, 71, partidaActual);
+                           crearBloqueSolido(x, 71, partidaActual);
                             break;
                         case 'S':
-                            crearLadrilloSolido(450, 200, partidaActual);
+                           crearLadrilloSolido(450, 200, partidaActual);
                             break;
                         case 'T':
                             crearTuberia(350, 100, partidaActual);

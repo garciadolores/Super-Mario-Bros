@@ -1,0 +1,106 @@
+package Vistas;
+
+import javax.swing.JFrame;
+
+import Entidades.EntidadesDinamicas.Jugador;
+import Juego.Entidad;
+import Juego.EntidadJugador;
+import Juego.EntidadLogica;
+import Juego.Juego;
+
+public class ControladorVistas implements ControladorDeVistas, ControladorEntreJuegoVista{
+	protected JFrame ventana;
+	protected PanelPantallaPrincipal panelPantallaPrincipal;
+	protected PanelPantallaPartida panelPantallaPartida;
+	protected Juego juego;
+
+	public ControladorVistas(Juego juego) {
+		this.juego = juego;
+		panelPantallaPrincipal = new PanelPantallaPrincipal(this);
+		panelPantallaPartida = new PanelPantallaPartida(this);
+		configurarVentana();
+		registrarOyenteVentana();
+	}
+	
+	public void registrarOyenteVentana() {
+		
+	}
+
+	public void configurarVentana() {
+		ventana = new JFrame("Super Mario Bros");
+		ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		ventana.setResizable(false);
+		ventana.setSize(ConstantesVistas.VENTANA_ANCHO, ConstantesVistas.VENTANA_ALTO);
+		ventana.setLocationRelativeTo(null);
+		ventana.setVisible(true);
+	}
+
+	@Override
+	public void mostrarPantallaFinJuego() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void mostrarPantallaPartida() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void accionarInicioJuego() {
+		ventana.setContentPane(panelPantallaPartida);
+		refrescar();
+	}
+
+	@Override
+	public void accionarPantallaPuntajes() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void accionarPantallaModoJuego() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void cambiarModoJuego(int modo) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void mostrarPantallaInicial() {
+		ventana.setContentPane(panelPantallaPrincipal);
+		refrescar();
+	}
+
+	public void refrescar() {
+		ventana.revalidate();
+		ventana.repaint();
+	}
+
+	@Override
+	public Observer registrarEntidad(EntidadJugador entidadJugador) {
+		Observer observerJugador = panelPantallaPartida.agregarJugador(entidadJugador);
+		System.out.println("Posición del jugadoooooooooooor: x = " + entidadJugador.getPosX() + ", y = " + entidadJugador.getPosY());
+
+		refrescar();
+		return observerJugador;
+	}
+
+	@Override
+	public Observer registrarEntidad(Jugador jugador) {
+		Observer observerJugador = panelPantallaPartida.agregarJugador(jugador);
+		refrescar();
+		return observerJugador;
+	}
+
+	@Override
+	public Observer registrarEntidadLogica(EntidadLogica entidadLogica) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

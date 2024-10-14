@@ -1,0 +1,14 @@
+package Vistas;
+
+import Entidades.EntidadesDinamicas.Jugador;
+import Juego.Entidad;
+import Juego.EntidadJugador;
+import Juego.EntidadLogica;
+
+public interface ControladorEntreJuegoVista {
+	public Observer registrarEntidad(Jugador jugador);
+	public Observer registrarEntidad(EntidadJugador entidadJugador);
+	public Observer registrarEntidadLogica(EntidadLogica entidadLogica);
+	public void mostrarPantallaFinJuego();
+	public void mostrarPantallaPartida();
+}

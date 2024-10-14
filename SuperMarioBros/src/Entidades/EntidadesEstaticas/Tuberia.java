@@ -2,7 +2,7 @@ package Entidades.EntidadesEstaticas;
 
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Juego.Entidad;
+//import Juego.Entidad;
 import Vistas.Observer;
 
 public class Tuberia extends EntidadEstatica {

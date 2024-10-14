@@ -2,10 +2,10 @@ package Vistas;
 
 import javax.swing.JFrame;
 
-import Entidades.EntidadesDinamicas.EntidadDinamica;
+//import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
-import Juego.Entidad;
+//import Juego.Entidad;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Juego;

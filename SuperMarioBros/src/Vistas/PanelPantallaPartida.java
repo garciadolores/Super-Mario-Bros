@@ -4,25 +4,23 @@ import Comportamiento.Camara;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import java.awt.Dimension;
-import java.awt.Image;
-import javax.swing.Icon;
+import java.awt.Point;
+import java.awt.event.ActionEvent;
+import javax.swing.AbstractAction;
+import javax.swing.ActionMap;
 import javax.swing.ImageIcon;
 import javax.swing.InputMap;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-
-import Entidades.EntidadesDinamicas.EntidadDinamica;
-import Juego.EntidadJugador;
-import Juego.EntidadLogica;
+import javax.swing.JViewport;
+import javax.swing.KeyStroke;
 
 public class PanelPantallaPartida extends JLayeredPane{
 	private static final long serialVersionUID = 1L;
-	@SuppressWarnings("unused")
 	private ControladorDeVistas controladorVistas;
 	private JLabel imagenFondo;
-	@SuppressWarnings("unused")
 	private JLabel jugador;
 	private JPanel panelPartida;
 	private JScrollPane panelPantallaPartida;

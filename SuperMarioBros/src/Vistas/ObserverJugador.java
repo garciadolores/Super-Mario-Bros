@@ -16,6 +16,10 @@ public class ObserverJugador extends ObserverGrafico{
 		this.jugadorObservado = jugadorObservado;
 		actualizar();
 	}
+
+	public EntidadJugador getJugador(){
+		return jugadorObservado;
+	}
 	
 	public void actualizar() {
 		super.actualizar();

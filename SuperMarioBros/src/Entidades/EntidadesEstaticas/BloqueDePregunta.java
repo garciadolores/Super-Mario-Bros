@@ -1,7 +1,6 @@
 package Entidades.EntidadesEstaticas;
 
 import Fabricas.Sprite;
-import Juego.Entidad;
 
 public class BloqueDePregunta extends EntidadEstatica{
 

@@ -2,6 +2,7 @@ package Juego;
 
 import Fabricas.Sprite;
 import Vistas.Observer;
+import java.awt.Graphics;
 
 public abstract class Entidad implements EntidadLogica {
 	
@@ -16,27 +17,28 @@ public abstract class Entidad implements EntidadLogica {
 		this.y = y;
 	}
 	
-	public Sprite get_sprite() {
+	public Sprite getSprite() {
 		return sprite;
 	}
 	
-	public int get_pos_x() {
+	public int getX() {
 		return x;
 	}
 	
-	public int get_pos_y() {
+	public int getY() {
 		return y;
 	}
 	
-	public void set_pos_x(int x) {
+	public void setX(int x) {
 		this.x = x;
 	}
 	
-	public void set_pos_y(int y) {
+	public void setY(int y) {
 		this.y = y;
 	}
 	
-	public void registrar_observer(Observer observer) {
+	public void registrarObserver(Observer observer) {
 		this.observer = observer;
 	}
+
 }

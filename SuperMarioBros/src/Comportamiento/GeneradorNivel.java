@@ -1,17 +1,15 @@
 package Comportamiento;
 
-import java.io.BufferedReader;
-//import java.io.FileReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-
-//import Entidades.EntidadesDinamicas.Jugador;
-//import Entidades.EntidadesDinamicas.Enemigos.*;
+import Entidades.EntidadesDinamicas.Enemigos.*;
+import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.*;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 
 public class GeneradorNivel {
 	protected AbstractFactory fabrica;

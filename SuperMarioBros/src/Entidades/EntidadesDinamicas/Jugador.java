@@ -71,4 +71,10 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 
 	}
 
+	@Override
+	public void setPosX(int pos) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'setPosX'");
+	}
+
 }

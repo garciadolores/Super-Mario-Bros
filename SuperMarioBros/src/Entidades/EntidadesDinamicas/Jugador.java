@@ -45,6 +45,14 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 		return velocidadY;
 	}
 
+	public void setVelX(int velX){
+		velocidadX += velX;
+	}
+
+	public void setVelY(int velY){
+		velocidadY += velY;
+	}
+
 	public Sprite getSprite() {
 		return new Sprite("/ImagenesEntidades/Mario.png");
 	}

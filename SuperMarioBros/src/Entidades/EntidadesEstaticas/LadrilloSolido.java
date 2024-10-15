@@ -1,0 +1,35 @@
+package Entidades.EntidadesEstaticas;
+
+import Fabricas.AbstractFactory;
+import Fabricas.Sprite;
+import Vistas.Observer;
+
+public class LadrilloSolido extends EntidadEstatica{
+	protected Observer observer;
+	protected int posicionX;
+	protected int posicionY;
+	protected AbstractFactory fabrica;
+	
+	public LadrilloSolido(Sprite sprite, int x, int y, AbstractFactory factory) {
+		super(sprite, x, y);
+		posicionX = x;
+		posicionY = y;
+		fabrica = factory;
+	}
+
+	@Override
+	public Sprite getSprite() {
+		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Bloques/Ladrillo.png");
+	}
+
+	@Override
+	public int getPosX() {
+		return posicionX;
+	}
+
+	@Override
+	public int getPosY() {
+		return posicionY;
+	}
+
+}

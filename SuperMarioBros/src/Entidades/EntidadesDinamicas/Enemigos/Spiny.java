@@ -1,0 +1,35 @@
+package Entidades.EntidadesDinamicas.Enemigos;
+
+import Fabricas.AbstractFactory;
+import Fabricas.Sprite;
+import Vistas.Observer;
+
+public class Spiny extends Enemigo {
+	protected Observer observer;
+	protected int posicionX;
+	protected int posicionY;
+	protected AbstractFactory fabrica;
+	
+	public Spiny(Sprite sprite, int x, int y, AbstractFactory factory) {
+		super(sprite, x, y);
+		posicionX = x;
+		posicionY = y;
+		fabrica = factory;
+	}
+
+	@Override
+	public Sprite getSprite() {
+		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Enemigos/Spiny.png");
+	}
+
+	@Override
+	public int getPosX() {
+		return posicionX;
+	}
+
+	@Override
+	public int getPosY() {
+		return posicionY;
+	}
+
+}

@@ -27,6 +27,10 @@ public class PanelPantallaPartida extends JLayeredPane{
 	protected ObserverJugador observer;
 	protected Camara camara;
 	private JScrollPane scrollPane;
+	private static float marcaDerecha = 600;
+	private static float marcaIzquierda = 600;
+	private float vistaX;
+	private float vistaY;
 	
 	public PanelPantallaPartida(ControladorDeVistas controladorVistas) {
 		this.controladorVistas = controladorVistas;
@@ -37,19 +41,19 @@ public class PanelPantallaPartida extends JLayeredPane{
         layeredPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setupKeyBindings();
-		// Crear el panel que contiene el juego (el área de juego)
+		// Crear el panel que contiene el juego 
         panelPartida = new JPanel();
         panelPartida.setLayout(null);
         panelPartida.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 
-        // Crear la cámara (JScrollPane)
+        // Crear la camara
         scrollPane = new JScrollPane(panelPartida);
         scrollPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
         scrollPane.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
 
-        add(scrollPane); // Añadir la cámara al panel
+        add(scrollPane); 
 		agregarPanelPartidaConFondoYScroll();
 	}
 
@@ -60,10 +64,16 @@ public class PanelPantallaPartida extends JLayeredPane{
         // Asignar la acción a la tecla "D"
         inputMap.put(KeyStroke.getKeyStroke("D"), "moverDerecha");
         actionMap.put("moverDerecha", new MoverDerechaAction());
+        
+        inputMap.put(KeyStroke.getKeyStroke("released D"), "moverDerechaSoltada");
+        actionMap.put("moverDerechaSoltada", new MoverDerechaSoltadaAction());
 
 		//Asignar la accion a la tecla "A"
 		inputMap.put(KeyStroke.getKeyStroke("A"), "moverIzquierda");
 		actionMap.put("moverIzquierda", new MoverIzquierdaAction());
+		
+	    inputMap.put(KeyStroke.getKeyStroke("released A"), "moverIzquierdaSoltada");
+	    actionMap.put("moverIzquierdaSoltada", new MoverIzquierdaSoltadaAction());
 
 		// Asignar la acción a la tecla "W" (saltar)
 		inputMap.put(KeyStroke.getKeyStroke("W"), "saltar");
@@ -71,48 +81,96 @@ public class PanelPantallaPartida extends JLayeredPane{
     }
 
     private class MoverDerechaAction extends AbstractAction {
-        @Override
+        /**
+		 * 
+		 */
+		private static final long serialVersionUID = 1L;
+
+		@Override
         public void actionPerformed(ActionEvent e) {
             System.out.println("Tecla D presionada");
 			int actualX = observer.getX();
             int actualY = observer.getY();
-            int nuevoX = actualX + 5; // Incrementar la posición X del jugador
-            observer.setBounds(nuevoX, actualY, observer.getWidth(), observer.getHeight());
-
-            // Mover la cámara para seguir al jugador
+            int nuevoX = actualX + 5; // Incrementar la posicion X del jugador
+            observer.setBounds(nuevoX, actualY, 32, 32);
+            observer.getJugador().setSpriteDerecha();
+            observer.actualizarImagen();
+            // Mover la camara para seguir al jugador
             actualizarCamara(nuevoX, actualY);
+			revalidate();
+			repaint();
+        }
+    }
+    
+    private class MoverDerechaSoltadaAction extends AbstractAction {
+        /**
+		 * 
+		 */
+		private static final long serialVersionUID = 1L;
+
+		@Override
+        public void actionPerformed(ActionEvent e) {
+            observer.getJugador().setSpriteEstaticoDerecha();
+            observer.actualizarImagen();
 			revalidate();
 			repaint();
         }
     }
 
 	private class MoverIzquierdaAction extends AbstractAction {
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = 1L;
+
 		@Override
 		public void actionPerformed(ActionEvent e){
 			System.out.println("Tecla A presionada");
 			// Mover el jugador a la izquierda
             int actualX = observer.getX();
             int actualY = observer.getY();
-            int nuevoX = actualX - 5; // Decrementar la posición X del jugador
+            int nuevoX = actualX - 5; // Decrementar la posicion X del jugador
             observer.setBounds(nuevoX, actualY, observer.getWidth(), observer.getHeight());
-
-            // Mover la cámara para seguir al jugador
+            observer.getJugador().setSpriteIzquierda();
+            observer.actualizarImagen();
+            // Mover la camara para seguir al jugador
             actualizarCamara(nuevoX, actualY);
 			revalidate();
 			repaint();
 		}
 	}
+	
+    private class MoverIzquierdaSoltadaAction extends AbstractAction {
+        /**
+		 * 
+		 */
+		private static final long serialVersionUID = 1L;
+
+		@Override
+        public void actionPerformed(ActionEvent e) {
+            observer.getJugador().setSpriteEstaticoIzquierda();
+            observer.actualizarImagen();
+			revalidate();
+			repaint();
+        }
+    }
 
 	private class SaltarAction extends AbstractAction {
-		private final int ALTURA_SALTO = 50; // Altura máxima del salto
-		private final int VELOCIDAD_SALTO = 5; // Cuánto sube por cada tick
-		private final int VELOCIDAD_CAIDA = 5; // Cuánto baja por cada tick (gravedad)
-		private boolean enElAire = false; // Para controlar si ya está en el aire
+		/**
+		 * 
+		 */
+		private static final long serialVersionUID = 1L;
+		private final int ALTURA_SALTO = 50; // Altura maxima del salto
+		private final int VELOCIDAD_SALTO = 5; // Cuanto sube por cada tick
+		private final int VELOCIDAD_CAIDA = 5; // Cuanto baja por cada tick (gravedad)
+		private boolean enElAire = false; // Para controlar si ya esta en el aire
 	
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			if (!enElAire) {
-				enElAire = true; // El jugador está saltando
+				enElAire = true; // El jugador esta saltando
+				observer.getJugador().setSpriteSaltando();
+	            observer.actualizarImagen();
 	
 				// Correr el salto en un nuevo hilo para no bloquear la interfaz
 				new Thread(() -> {
@@ -128,28 +186,30 @@ public class PanelPantallaPartida extends JLayeredPane{
 						repaint();
 						
 						try {
-							Thread.sleep(20); // Pequeña pausa para simular el movimiento
+							Thread.sleep(20); 
 						} catch (InterruptedException ex) {
 							ex.printStackTrace();
 						}
 					}
 	
-					// Simular la caída (gravedad)
+					// Simular la caida (gravedad)
 					while (alturaActual < alturaInicial) {
 						alturaActual += VELOCIDAD_CAIDA;
 						observer.setBounds(observer.getX(), alturaActual, observer.getWidth(), observer.getHeight());
-						actualizarCamara(observer.getX(), alturaActual); // Actualizar la cámara
+						actualizarCamara(observer.getX(), alturaActual); 
 						revalidate();
 						repaint();
 	
 						try {
-							Thread.sleep(20); // Pequeña pausa para simular el movimiento
+							Thread.sleep(20); 
 						} catch (InterruptedException ex) {
 							ex.printStackTrace();
 						}
 					}
 					// Una vez que el jugador cae al suelo, termina el salto
 					enElAire = false;
+					observer.getJugador().setSpriteEstaticoDerecha();
+		            observer.actualizarImagen();
 				}).start();
 				/*
 				new Thread(() -> {
@@ -172,22 +232,30 @@ public class PanelPantallaPartida extends JLayeredPane{
 		}
 	}
 
+	/*public void scroll() {
+		float limiteDerecho = vistaX + 800 - marcaDerecha;
+		if () {
+			
+		}
+	}*/
+	
 	private void actualizarCamara(int jugadorX, int jugadorY) {
-        System.out.println("Actualizando cámara..."); // Línea de debug
-    // Obtener el tamaño del viewport
-    JViewport viewport = scrollPane.getViewport();
-
-    // Centrar el viewport en la posición del jugador
-    int viewportWidth = viewport.getWidth();
-    int viewportHeight = viewport.getHeight();
-
-    // Calcular nueva posición para el viewport
-    int nuevaVistaX = Math.max(0, jugadorX - viewportWidth / 2);
-    int nuevaVistaY = Math.max(0, jugadorY - viewportHeight / 2);
-
-    // Asegurarse de no desplazar el viewport fuera de los límites
-    Point posicionVista = new Point(nuevaVistaX, nuevaVistaY);
-    viewport.setViewPosition(posicionVista);
+	    // Obtener el tamaño del viewport
+	    JViewport viewport = scrollPane.getViewport();
+	
+	    // Centrar el viewport en la posición del jugador
+	    int viewportWidth = viewport.getWidth();
+	    int viewportHeight = viewport.getHeight();
+	
+	    // Calcular nueva posición para el viewport
+	    int nuevaVistaX = Math.max(0, jugadorX - viewportWidth / 2);
+	    int nuevaVistaY = Math.max(0, jugadorY - viewportHeight / 2);
+	
+	    // Asegurarse de no desplazar el viewport fuera de los límites
+	    Point posicionVista = new Point(nuevaVistaX, nuevaVistaY);
+	    viewport.setViewPosition(posicionVista);
+	    revalidate();
+	    repaint();
     }
 
 	public void agregarPanelPartidaConFondoYScroll() {

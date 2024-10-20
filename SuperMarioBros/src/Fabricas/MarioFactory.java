@@ -16,14 +16,16 @@ import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
-import Entidades.EntidadesEstaticas.Tuberia;
+import Entidades.EntidadesEstaticas.TuberiaCuerpo;
+import Entidades.EntidadesEstaticas.TuberiaTope;
+import Entidades.EntidadesEstaticas.Vacio;
 import Juego.Partida;
 
 public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public Jugador crearJugador(int x, int y, Partida partida) {
-		return new Jugador(new Sprite("/ImagenesEntidades/Mario.png"), x, y);
+		return new Jugador(new Sprite("/ImagenesEntidades/Mario/MarioDerecha.png"), x, y);
 	}
 
 	@Override
@@ -33,8 +35,7 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new BloqueDePregunta(new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePregunta.png"), x, y, this);
 	}
 
 	@Override
@@ -43,44 +44,47 @@ public class MarioFactory implements AbstractFactory {
 	}
 
 	@Override
-	public Tuberia crearTuberia(int x, int y, Partida partida) {
-		return new Tuberia(new Sprite("/ImagenesEntidades/Mario/Bloques/Tuberia.png"), x, y, this);
+	public TuberiaCuerpo crearTuberiaCuerpo(int x, int y, Partida partida) {
+		return new TuberiaCuerpo(new Sprite("/ImagenesEntidades/Mario/Bloques/TuberiaCuerpo.png"), x, y, this);
+	}
+	
+	public TuberiaTope crearTuberiaTope(int x, int y, Partida partida) {
+		return new TuberiaTope(new Sprite("/ImagenesEntidades/Mario/Bloques/TuberiaTope.png"), x, y, this);
 	}
 
 	@Override
 	public Bandera crearBandera(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new Bandera(new Sprite("/ImagenesEntidades/Mario/Bloques/Bandera.png"), x, y, this);
+	}
+	
+	@Override
+	public Vacio crearVacio(int x, int y, Partida partida) {
+		return new Vacio(new Sprite("/ImagenesEntidades/Mario/Bloques/Vacio.png"), x, y, this);
 	}
 
 	@Override
 	public ChampinonVerde crearChampinonVerde(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new ChampinonVerde(new Sprite("/ImagenesEntidades/Mario/PowerUps/ChampinonVerde.png"), x, y, this);
 	}
 
 	@Override
 	public SuperChampinon crearSuperChampinon(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new SuperChampinon(new Sprite("/ImagenesEntidades/Mario/PowerUps/SuperChampinon.png"), x, y, this);
 	}
 
 	@Override
 	public Estrella crearEstrella(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new Estrella(new Sprite("/ImagenesEntidades/Mario/PowerUps/Estrella.gif"), x, y, this);
 	}
 
 	@Override
 	public FlorDeFuego crearFlorDeFuego(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new FlorDeFuego(new Sprite("/ImagenesEntidades/Mario/PowerUps/florDeFuego.gif"), x, y, this);
 	}
 
 	@Override
 	public Moneda crearMoneda(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new Moneda(new Sprite("/ImagenesEntidades/Mario/PowerUps/Moneda.png"), x, y, this);
 	}
 
 	@Override

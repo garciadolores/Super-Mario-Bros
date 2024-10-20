@@ -1,30 +1,36 @@
 package Entidades.EntidadesEstaticas;
 
+import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
+import Vistas.Observer;
 
 public class BloqueDePregunta extends EntidadEstatica{
+	
+	protected Observer observer;
+	protected int posicionX;
+	protected int posicionY;
+	protected AbstractFactory fabrica;
 
-	protected BloqueDePregunta(Sprite sprite, int x, int y) {
+	public BloqueDePregunta(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
-		// TODO Auto-generated constructor stub
+		posicionX = x;
+		posicionY = y;
+		fabrica = factory;
 	}
 
 	@Override
 	public Sprite getSprite() {
-		// TODO Auto-generated method stub
-		return null;
+		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Bloques/BloqueDePregunta.png");
 	}
 
 	@Override
 	public int getPosX() {
-		// TODO Auto-generated method stub
-		return 0;
+		return 	posicionX;
 	}
 
 	@Override
 	public int getPosY() {
-		// TODO Auto-generated method stub
-		return 0;
+		return posicionY;
 	}
 
 }

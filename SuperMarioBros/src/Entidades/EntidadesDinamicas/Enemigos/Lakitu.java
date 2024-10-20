@@ -32,4 +32,7 @@ public class Lakitu extends Enemigo {
 		return posicionY;
 	}
 
+	public void registrarObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
 }

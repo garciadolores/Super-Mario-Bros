@@ -70,7 +70,6 @@ public class Juego {
 					Juego juego = new Juego();
 					ControladorVistas controladorVistas = new ControladorVistas(juego);
 					juego.setControladorVistas(controladorVistas);
-					//juego.iniciar();
 					controladorVistas.mostrarPantallaInicial();
 				} catch (Exception e) {
 					e.printStackTrace();

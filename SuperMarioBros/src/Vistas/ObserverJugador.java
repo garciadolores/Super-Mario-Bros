@@ -1,5 +1,6 @@
 package Vistas;
 
+import Fabricas.Sprite;
 import Juego.EntidadJugador;
 
 public class ObserverJugador extends ObserverGrafico{

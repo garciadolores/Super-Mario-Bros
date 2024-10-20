@@ -54,11 +54,31 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 	}
 
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/Mario.png");
+		return sprite;
 	}
 	
 	public void gravedad(){
 		velocidadY += 0.5f;
+	}
+	
+	public void setSpriteDerecha() {
+		sprite = new Sprite("/ImagenesEntidades/Mario/derecha.gif");
+	}
+	
+	public void setSpriteEstaticoDerecha() {
+		sprite = new Sprite("/ImagenesEntidades/Mario/MarioDerecha.png");
+	}
+	
+	public void setSpriteIzquierda() {
+		sprite = new Sprite("/ImagenesEntidades/Mario/izquierda.gif");
+	}
+	
+	public void setSpriteEstaticoIzquierda() {
+		sprite = new Sprite("/ImagenesEntidades/Mario/MarioIzquierda.png");
+	}
+	
+	public void setSpriteSaltando() {
+		sprite = new Sprite("/ImagenesEntidades/Mario/MarioSaltando.png");
 	}
 
 	public void tick(){

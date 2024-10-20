@@ -2,7 +2,6 @@ package Entidades.EntidadesEstaticas;
 
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Juego.Entidad;
 import Vistas.Observer;
 
 public class LadrilloSolido extends EntidadEstatica{

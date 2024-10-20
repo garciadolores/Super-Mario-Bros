@@ -1,17 +1,11 @@
 package Comportamiento;
 
+import Fabricas.AbstractFactory;
+import Juego.Partida;
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-
-import Entidades.EntidadesDinamicas.Jugador;
-import Entidades.EntidadesDinamicas.Enemigos.*;
-import Entidades.EntidadesEstaticas.*;
-import Fabricas.AbstractFactory;
-import Fabricas.Sprite;
-import Juego.Partida;
 
 public class GeneradorNivel {
 	protected AbstractFactory fabrica;
@@ -38,7 +32,7 @@ public class GeneradorNivel {
                 for (int col = 0; col < linea.length(); col++) {
                     char simbolo = linea.charAt(col);
                     int x = col * TAMANIO_BLOQUE;
-                    int y = fila * TAMANIO_BLOQUE;
+                    int y = fila * TAMANIO_BLOQUE - 16;
 
                     // Crear entidad según el símbolo
                     switch (simbolo) {
@@ -51,8 +45,11 @@ public class GeneradorNivel {
                         case 'S':
                            crearLadrilloSolido(450, 200, partidaActual);
                             break;
+                        case 'C':
+                            crearTuberiaCuerpo(350, 152, partidaActual);
+                            break;
                         case 'T':
-                            crearTuberia(350, 100, partidaActual);
+                            crearTuberiaTope(350, 132, partidaActual);
                             break;
                         case 'G':
                             crearGoomba(100, 100, partidaActual);
@@ -64,14 +61,28 @@ public class GeneradorNivel {
                            crearKoopaTroopa(200, 100, partidaActual);
                             break;
                         case 'V':
-                            //crearVacio(x, y, partidaActual);
+                           crearVacio(x, 71, partidaActual);
                             break;
                         case 'L':
                         	crearLakitu(32, 300, partidaActual);
+                        	break;
                         case 'B':
                         	crearBuzzyBeetle(150, 100, partidaActual);
+                        	break;
                         case 'Y':
                         	crearSpiny(x, y, partidaActual);
+                        	break;
+                        case '0':
+                        	crearBloquePregunta(x, y, partidaActual);   
+                        case '1':
+                            crearChampinonVerde(x, 100, partidaActual);
+                        case '2':
+                            crearSuperChampinon(32, 250, partidaActual);
+                        case '3':
+                            crearFlorDeFuego(x, 100, partidaActual);
+                        case '4':
+                            crearMoneda(x, 100, partidaActual);
+                        	
                         default:
                             // No hacer nada para otros caracteres
                             break;
@@ -111,8 +122,12 @@ public class GeneradorNivel {
 				partida.getBloques().addLast(fabrica.crearLadrilloSolido(x, y, partida));
 			}
 			
-			public void crearTuberia(int x, int y, Partida partida) {
-			    partida.getBloques().addLast(fabrica.crearTuberia(x, y, partida));
+			public void crearTuberiaTope(int x, int y, Partida partida) {
+			    partida.getBloques().addLast(fabrica.crearTuberiaTope(x, y, partida));
+			}
+			
+			public void crearTuberiaCuerpo(int x, int y, Partida partida) {
+			    partida.getBloques().addLast(fabrica.crearTuberiaCuerpo(x, y, partida));
 			}
 			
 			public void crearGoomba(int x, int y, Partida partida) {
@@ -128,6 +143,30 @@ public class GeneradorNivel {
 			}
 			
 			public void crearVacio(int x, int y, Partida partida) {
-			    partida.getBloques().addLast(new Vacio(new Sprite("/Imagenes/Vacio.png"), x, y));
+			    partida.getBloques().addLast(fabrica.crearVacio(x, y, partida));
+			}
+
+            public void crearEstrella(int x, int y, Partida partida) {
+				partida.getPowerUps().addLast(fabrica.crearEstrella(x, y, partida));
+			}
+			
+			public void crearChampinonVerde(int x, int y, Partida partida) {
+				partida.getPowerUps().addLast(fabrica.crearChampinonVerde(x, y, partida));
+			}
+			
+			public void crearSuperChampinon(int x, int y, Partida partida) {
+				partida.getPowerUps().addLast(fabrica.crearSuperChampinon(x, y, partida));
+			}
+			
+			public void crearFlorDeFuego(int x, int y, Partida partida) {
+				partida.getPowerUps().addLast(fabrica.crearFlorDeFuego(x, y, partida));
+			}
+			
+			public void crearMoneda(int x, int y, Partida partida) {
+				partida.getPowerUps().addLast(fabrica.crearMoneda(x, y, partida));
+			}
+
+            public void crearBloquePregunta(int x, int y, Partida partida) {
+				partida.getBloques().addLast(fabrica.crearBloqueDePregunta(x, y, partida));
 			}
 }

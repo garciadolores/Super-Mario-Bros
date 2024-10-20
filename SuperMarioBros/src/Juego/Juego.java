@@ -2,16 +2,18 @@ package Juego;
 
 import java.awt.EventQueue;
 import java.util.List;
+import javax.swing.JFrame;
 
 import Comportamiento.GeneradorNivel;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.MarioFactory;
-import Fabricas.SpiderManFactory;
-import Comportamiento.GeneradorNivel;
+//import Fabricas.SpiderManFactory;
+//import Comportamiento.GeneradorNivel;
 import Vistas.ControladorEntreJuegoVista;
 import Vistas.ControladorVistas;
 import Vistas.Observer;
+import Vistas.ObserverJugador;
 
 public class Juego {
 	
@@ -19,6 +21,7 @@ public class Juego {
 	protected GeneradorNivel generadorNivel;
 	protected MarioFactory fabrica;
 	protected Partida partidaActual;
+	protected ObserverJugador observerJ;
 	
 	public Juego() {
 		fabrica = new MarioFactory();
@@ -55,7 +58,7 @@ public class Juego {
 	protected void registrarObserversParaEntidades(List<? extends Entidad> entidades) {
 		for(Entidad entidad : entidades) {
 			Observer observer = controladorVistas.registrarEntidadLogica(entidad);
-			entidad.registrar_observer(observer);
+			entidad.registrarObserver(observer);
 		}
 	}
 
@@ -67,7 +70,6 @@ public class Juego {
 					Juego juego = new Juego();
 					ControladorVistas controladorVistas = new ControladorVistas(juego);
 					juego.setControladorVistas(controladorVistas);
-					//juego.iniciar();
 					controladorVistas.mostrarPantallaInicial();
 				} catch (Exception e) {
 					e.printStackTrace();

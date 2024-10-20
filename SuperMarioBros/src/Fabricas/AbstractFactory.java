@@ -24,9 +24,13 @@ public interface AbstractFactory {
 	
 	public LadrilloSolido crearLadrilloSolido(int x, int y, Partida partida);
 	
-	public Tuberia crearTuberia(int x, int y, Partida partida);
+	public TuberiaCuerpo crearTuberiaCuerpo(int x, int y, Partida partida);
+	
+	public TuberiaTope crearTuberiaTope(int x, int y, Partida partida);
 	
 	public Bandera crearBandera(int x, int y, Partida partida);
+	
+	public Vacio crearVacio(int x, int y, Partida partida);
 	
 	public ChampinonVerde crearChampinonVerde(int x, int y, Partida partida);
 	

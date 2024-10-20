@@ -2,16 +2,15 @@ package Entidades.EntidadesEstaticas;
 
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Juego.Entidad;
 import Vistas.Observer;
 
-public class Tuberia extends EntidadEstatica {
+public class TuberiaTope extends EntidadEstatica {
 	protected Observer observer;
 	protected int posicionX;
 	protected int posicionY;
 	protected AbstractFactory fabrica;
 	
-	public Tuberia(Sprite sprite, int x, int y, AbstractFactory factory) {
+	public TuberiaTope(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
@@ -20,7 +19,7 @@ public class Tuberia extends EntidadEstatica {
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Bloques/Tuberia.png");
+		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Bloques/TuberiaTope.png");
 	}
 
 	@Override

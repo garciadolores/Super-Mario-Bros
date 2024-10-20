@@ -16,7 +16,9 @@ import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
-import Entidades.EntidadesEstaticas.Tuberia;
+import Entidades.EntidadesEstaticas.TuberiaCuerpo;
+import Entidades.EntidadesEstaticas.TuberiaTope;
+import Entidades.EntidadesEstaticas.Vacio;
 import Juego.Partida;
 
 public class SpiderManFactory implements AbstractFactory {
@@ -46,8 +48,12 @@ public class SpiderManFactory implements AbstractFactory {
 	}
 
 	@Override
-	public Tuberia crearTuberia(int x, int y, Partida partida) {
+	public TuberiaCuerpo crearTuberiaCuerpo(int x, int y, Partida partida) {
 		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	public TuberiaTope crearTuberiaTope(int x, int y, Partida partida) {
 		return null;
 	}
 
@@ -119,6 +125,12 @@ public class SpiderManFactory implements AbstractFactory {
 
 	@Override
 	public Goomba crearGoomba(int x, int y, Partida partida) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Vacio crearVacio(int x, int y, Partida partida) {
 		// TODO Auto-generated method stub
 		return null;
 	}

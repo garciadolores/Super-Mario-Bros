@@ -31,5 +31,8 @@ public class BuzzyBeetle extends Enemigo{
 	public int getPosY() {
 		return posicionY;
 	}
-
+	
+	public void registrarObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
 }

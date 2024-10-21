@@ -2,6 +2,10 @@ package Entidades.EntidadesEstaticas;
 
 import Fabricas.Sprite;
 import Juego.Entidad;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
 
 public abstract class EntidadEstatica extends Entidad{
 
@@ -18,5 +22,50 @@ public abstract class EntidadEstatica extends Entidad{
 
 	public float getPosY() {
 		return posicionY;
+	}
+
+	public Rectangle getBounds(){
+		return new Rectangle((int)(getPosX() ),
+		 					(int)(getPosY() ),
+							32,
+		   					32);
+	}
+
+	public Rectangle getBoundsTop(){
+		return new Rectangle((int) (getPosX()), //+ 32/4),
+							(int) getPosY(),
+							32,///2,
+							32);///2);
+	}
+
+	public Rectangle getBoundsRight(){
+		return new Rectangle((int) getPosX() + 7*32/8,
+							(int) getPosY()+ 32/4,
+							32/8,
+							32/2);
+	}
+
+	public Rectangle getBoundsLeft(){
+		return new Rectangle((int) getPosX(),
+							(int) getPosY() + 32/4,
+							32/8,
+							32/2);
+	}
+
+	public Rectangle getBoundsBottom(){
+		return new Rectangle((int) getPosX() + 32/4,
+							(int) getPosY() + 32 - 32/4,
+							32/2,
+							32/4);
+	}
+
+	private void showBounds(Graphics g){
+		Graphics2D g2d = (Graphics2D) g;
+
+		g.setColor(Color.RED);
+		g2d.draw(getBounds());
+		g2d.draw(getBoundsTop());
+		g2d.draw(getBoundsRight());
+		g2d.draw(getBoundsLeft());
 	}
 }

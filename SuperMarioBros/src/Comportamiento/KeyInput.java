@@ -24,10 +24,12 @@ public class KeyInput extends KeyAdapter{
 		}
     	
     	if(key == KeyEvent.VK_W) {
-    		jugador.setVelY(-10);
-    		presionada[0] = true;
-			jugador.setSpriteSaltando();
-			
+			if (jugador.getEnElSuelo() && !jugador.getEnElAire()){
+				jugador.setVelY(-10);
+				presionada[0] = true;
+				jugador.setSpriteSaltando();
+				jugador.setEnElAire(true);
+			}
     	}
     	
     	if(key == KeyEvent.VK_A) {
@@ -39,11 +41,12 @@ public class KeyInput extends KeyAdapter{
     	
     	if(key == KeyEvent.VK_D) {
     		jugador.setVelX(5);
-    		System.out.println("D");
+    		//System.out.println("D");
 			jugador.setSpriteDerecha();
     		presionada[2]= true;
     	}
     }
+	
     public void keyReleased(KeyEvent e) {
     	int key = e.getKeyCode();
     	Jugador jugador = partida.getJugador();

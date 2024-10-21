@@ -130,43 +130,43 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 	
 	public void render(Graphics g){
 		g.setColor(Color.RED);
-		g.fillRect((int)getPosX(), (int)getPosY(), 32, 32);
+		g.fillRect((int)getPosX(), (int)getPosY(), ancho, alto);
 		showBounds(g);
 	}
 
 	public Rectangle getBounds(){
-		return new Rectangle((int)(getPosX() + 32/2 - 32/4),
-		 					(int)(getPosY() + 32/2),
-							32/2,
-		   					32/2);
+		return new Rectangle((int)(getPosX() + ancho/2 - ancho/4),
+		 					(int)(getPosY() + alto/2),
+							ancho/2,
+		   					alto/2);
 	}
 
 	public Rectangle getBoundsTop(){
 		return new Rectangle(posicionX + 8,
 							(int)posicionY,
-							16,
-							32/2);
+							ancho/2,
+							alto/2);
 	}
 
 	public Rectangle getBoundsRight(){
-		return new Rectangle((int) getPosX() + 32-5,
+		return new Rectangle((int) getPosX() + ancho-5,
 							(int) getPosY()+5,
 							5,
-							32-10);
+							alto-10);
 	}
 
 	public Rectangle getBoundsLeft(){
 		return new Rectangle(posicionX,
-							 (int)posicionY + 4 ,
-							  4,
-							   32 - 10);
+							(int)posicionY + 4 ,
+							4,
+							alto - 10);
 	}
 
 	public Rectangle getBoundsBottom(){
 		return new Rectangle(posicionX + 8,
-							(int)posicionY + (32/2),
+							(int)posicionY + (alto/2),
 							16,
-							32/2);
+							alto/2);
 	}
 
 	private void showBounds(Graphics g){
@@ -183,23 +183,23 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 		List<EntidadEstatica> bloques = partida.getBloques();
 
 		for (EntidadEstatica bloque : bloques){
-			if (this.getBoundsRight().intersects(bloque.getBounds())){
-				this.setPosX(bloque.getPosX() - 32 );
+			if (this.getBoundsRight().intersects(bloque.getBoundsLeft())){
+				this.setPosX(bloque.getPosX() - ancho );
 			}
 
-			if (this.getBoundsLeft().intersects(bloque.getBounds())){
-				this.setPosX(bloque.getPosX() + 32 );
+			if (this.getBoundsLeft().intersects(bloque.getBoundsRight())){
+				this.setPosX(bloque.getPosX() + ancho );
 			}
 			
-			if (this.getBoundsBottom().intersects(bloque.getBounds())){
-				this.setPosY(bloque.getPosY() - 32);
+			if (this.getBoundsBottom().intersects(bloque.getBoundsTop())){
+				this.setPosY(bloque.getPosY() - alto);
 				velocidadY = 0;
 				enElSuelo = true;
 				enElAire = false;
 			}
 
-			if (this.getBoundsTop().intersects(bloque.getBounds())){
-				this.setPosY(bloque.getPosY() +32);
+			if (this.getBoundsTop().intersects(bloque.getBoundsBottom())){
+				this.setPosY(bloque.getPosY() + alto);
 				velocidadY = 0;
 			}
 		}
@@ -208,5 +208,4 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
     public void setPartida(Partida partida) {
 		this.partida = partida;
     }
-
 }

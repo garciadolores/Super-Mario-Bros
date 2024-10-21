@@ -10,15 +10,19 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 	protected int puntaje;
 	protected Observer observer;
 	protected int posicionX;
-	protected int posicionY;
-	protected int velocidadX, velocidadY;
+	protected float posicionY;
+	protected int velocidadX;
+	protected float velocidadY;
+	
+	private int alturaSuelo;
+	
 	
 	public Jugador(Sprite sprite, int x, int y) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
 		puntaje = 0;
-		//this.handler = handler;
+		alturaSuelo = y;
 	}
 
 	public void registrarObserver(Observer observerJugador) {
@@ -29,7 +33,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 		return posicionX;
 	}
 
-	public int getPosY() {
+	
+	public float getPosY() {
 		return posicionY;
 	}
 
@@ -41,16 +46,16 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 		return velocidadX;
 	}
 
-	public int getVelocidadY(){
+	public float getVelocidadY(){
 		return velocidadY;
 	}
 
 	public void setVelX(int velX){
-		velocidadX += velX;
+		velocidadX = velX;
 	}
 
-	public void setVelY(int velY){
-		velocidadY += velY;
+	public void setVelY(float velY){
+		velocidadY = velY;
 	}
 
 	public Sprite getSprite() {
@@ -58,7 +63,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 	}
 	
 	public void gravedad(){
-		velocidadY += 0.5f;
+		setVelY(velocidadY + 0.5f);
 	}
 	
 	public void setSpriteDerecha() {
@@ -82,9 +87,16 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 	}
 
 	public void tick(){
-		setX(getVelocidadX()+getPosX());
-		setY(getVelocidadY()+getPosY());
-		gravedad();
+		posicionX = (getVelocidadX() + posicionX); 
+		posicionY = (int) (getVelocidadY() + posicionY);
+		this.observer.actualizar();
+		//Hasta que no este implementada las colisiones no hay gravedad
+		if(posicionY < alturaSuelo) {
+			gravedad();
+		}else {
+			velocidadY = 0;
+			posicionY = alturaSuelo;
+		}
 	}
 
 	public void render(Graphics g){

@@ -7,7 +7,7 @@ import Vistas.Observer;
 public class Spiny extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
-	protected int posicionY;
+	protected float posicionY;
 	protected AbstractFactory fabrica;
 	
 	public Spiny(Sprite sprite, int x, int y, AbstractFactory factory) {
@@ -28,7 +28,7 @@ public class Spiny extends Enemigo {
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 	public void registrarObserver(Observer observerEntidad) {

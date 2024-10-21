@@ -7,7 +7,7 @@ import Vistas.Observer;
 
 public class FlorDeFuego extends PowerUp{
 	protected int posicionX;
-	protected int posicionY;
+	protected float posicionY;
 	protected Observer observer;
 	protected AbstractFactory fabrica;
 
@@ -24,7 +24,7 @@ public class FlorDeFuego extends PowerUp{
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 

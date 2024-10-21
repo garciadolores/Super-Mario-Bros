@@ -7,7 +7,7 @@ import Vistas.Observer;
 public class KoopaTroopa extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
-	protected int posicionY;
+	protected float posicionY;
 	protected AbstractFactory fabrica;
 	
 	public KoopaTroopa(Sprite sprite, int x, int y, AbstractFactory factory) {
@@ -28,7 +28,7 @@ public class KoopaTroopa extends Enemigo {
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 

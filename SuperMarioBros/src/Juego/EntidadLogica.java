@@ -5,5 +5,5 @@ import Fabricas.Sprite;
 public interface EntidadLogica {
 	public Sprite getSprite();
 	public int getPosX();
-	public int getPosY();
+	public float getPosY();
 }

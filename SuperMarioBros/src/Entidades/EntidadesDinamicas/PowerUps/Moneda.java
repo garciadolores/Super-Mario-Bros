@@ -8,7 +8,7 @@ import Vistas.Observer;
 public class Moneda extends PowerUp {
 	protected Observer observer;
 	protected int posicionX;
-	protected int posicionY;
+	protected float posicionY;
 	protected AbstractFactory fabrica;
 
 	public Moneda(Sprite sprite, int x, int y, AbstractFactory factory) {
@@ -24,7 +24,7 @@ public class Moneda extends PowerUp {
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 

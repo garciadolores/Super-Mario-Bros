@@ -8,7 +8,7 @@ public class Bandera extends EntidadEstatica{
 	
 	protected Observer observer;
 	protected int posicionX;
-	protected int posicionY;
+	protected float posicionY;
 	protected AbstractFactory fabrica;
 
 	public Bandera(Sprite sprite, int x, int y, AbstractFactory factory) {
@@ -30,7 +30,7 @@ public class Bandera extends EntidadEstatica{
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 

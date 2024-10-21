@@ -2,6 +2,8 @@ package Vistas;
 
 import javax.swing.JFrame;
 
+import Comportamiento.GeneradorNivel;
+import Comportamiento.KeyInput;
 //import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
@@ -9,6 +11,7 @@ import Fabricas.AbstractFactory;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Juego;
+import Juego.Partida;
 
 public class ControladorVistas implements ControladorDeVistas, ControladorEntreJuegoVista{
 	protected JFrame ventana;
@@ -53,8 +56,18 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void accionarInicioJuego(AbstractFactory factory) {
+		
+		//GeneradorNivel nuevoGen = new GeneradorNivel(factory);
+		//Partida partidaActual = nuevoGen.generarNivel();
+		
+		
+		
 		ventana.setContentPane(panelPantallaPartida);
-		juego.iniciar(factory);
+		Partida partidaActual = juego.iniciar(factory);
+		
+		
+		panelPantallaPartida.cargarNivel(partidaActual);
+		panelPantallaPartida.requestFocus();
 		refrescar();
 	}
 

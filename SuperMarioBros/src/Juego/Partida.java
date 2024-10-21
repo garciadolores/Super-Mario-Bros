@@ -53,4 +53,12 @@ public class Partida {
 	public void agregarEnemigo(Enemigo enemigo) {
 		enemigos.addLast(enemigo);
 	}
+	
+	public void tick() {
+		jugador.tick();
+	}
+	
+	public Partida getPartida() {
+		return this;
+	}
 }

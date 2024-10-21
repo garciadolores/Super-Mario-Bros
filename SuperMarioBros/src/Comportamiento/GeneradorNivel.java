@@ -37,37 +37,37 @@ public class GeneradorNivel {
                     // Crear entidad según el símbolo
                     switch (simbolo) {
                         case 'I':
-                            crearJugador(x, 100, partidaActual);
+                            crearJugador(x, y, partidaActual);
                             break;
                         case '#':
-                           crearBloqueSolido(x, 71, partidaActual);
+                           crearBloqueSolido(x, y, partidaActual);
                             break;
                         case 'S':
-                           crearLadrilloSolido(450, 200, partidaActual);
+                           crearLadrilloSolido(x, y, partidaActual);
                             break;
                         case 'C':
-                            crearTuberiaCuerpo(350, 152, partidaActual);
+                            crearTuberiaCuerpo(x, y, partidaActual);
                             break;
                         case 'T':
-                            crearTuberiaTope(350, 132, partidaActual);
+                            crearTuberiaTope(x, y, partidaActual);
                             break;
                         case 'G':
-                            crearGoomba(100, 100, partidaActual);
+                            crearGoomba(x, y, partidaActual);
                             break;
                         case 'P':
-                            crearPiranhaPlant(350, 118, partidaActual);
+                            crearPiranhaPlant(x, y, partidaActual);
                             break;
                         case 'K':
-                           crearKoopaTroopa(200, 100, partidaActual);
+                           crearKoopaTroopa(x, y, partidaActual);
                             break;
                         case 'V':
-                           crearVacio(x, 71, partidaActual);
+                           crearVacio(x, y, partidaActual);
                             break;
                         case 'L':
-                        	crearLakitu(32, 300, partidaActual);
+                        	crearLakitu(x, y, partidaActual);
                         	break;
                         case 'B':
-                        	crearBuzzyBeetle(150, 100, partidaActual);
+                        	crearBuzzyBeetle(x, y, partidaActual);
                         	break;
                         case 'Y':
                         	crearSpiny(x, y, partidaActual);
@@ -75,13 +75,13 @@ public class GeneradorNivel {
                         case '0':
                         	crearBloquePregunta(x, y, partidaActual);   
                         case '1':
-                            crearChampinonVerde(x, 100, partidaActual);
+                            crearChampinonVerde(x, y, partidaActual);
                         case '2':
-                            crearSuperChampinon(32, 250, partidaActual);
+                            crearSuperChampinon(x, y, partidaActual);
                         case '3':
-                            crearFlorDeFuego(x, 100, partidaActual);
+                            crearFlorDeFuego(x, y, partidaActual);
                         case '4':
-                            crearMoneda(x, 100, partidaActual);
+                            crearMoneda(x, y, partidaActual);
                         	
                         default:
                             // No hacer nada para otros caracteres

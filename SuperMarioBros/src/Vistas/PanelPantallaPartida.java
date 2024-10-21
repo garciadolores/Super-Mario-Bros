@@ -1,8 +1,11 @@
 package Vistas;
 
 import Comportamiento.Camara;
+import Comportamiento.KeyInput;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
+import Juego.Partida;
+
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
@@ -17,7 +20,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JViewport;
 import javax.swing.KeyStroke;
 
-public class PanelPantallaPartida extends JLayeredPane{
+public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 	private static final long serialVersionUID = 1L;
 	private ControladorDeVistas controladorVistas;
 	private JLabel imagenFondo;
@@ -32,6 +35,11 @@ public class PanelPantallaPartida extends JLayeredPane{
 	private float vistaX;
 	private float vistaY;
 	
+	
+	private Thread thread;
+	private boolean running;
+	private Partida partidaActual;
+	
 	public PanelPantallaPartida(ControladorDeVistas controladorVistas) {
 		this.controladorVistas = controladorVistas;
 		setFocusable(true);
@@ -40,7 +48,7 @@ public class PanelPantallaPartida extends JLayeredPane{
 		JLayeredPane layeredPane = new JLayeredPane();
         layeredPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
-		setupKeyBindings();
+		//setupKeyBindings();
 		// Crear el panel que contiene el juego 
         panelPartida = new JPanel();
         panelPartida.setLayout(null);
@@ -52,12 +60,16 @@ public class PanelPantallaPartida extends JLayeredPane{
         scrollPane.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
-
+        
         add(scrollPane); 
 		agregarPanelPartidaConFondoYScroll();
+        
+        start();
 	}
 
+	/*
 	private void setupKeyBindings() {
+
         InputMap inputMap = getInputMap(WHEN_IN_FOCUSED_WINDOW);
         ActionMap actionMap = getActionMap();
 
@@ -79,11 +91,10 @@ public class PanelPantallaPartida extends JLayeredPane{
 		inputMap.put(KeyStroke.getKeyStroke("W"), "saltar");
 		actionMap.put("saltar", new SaltarAction());
     }
-
-    private class MoverDerechaAction extends AbstractAction {
-        /**
-		 * 
-		 */
+*/
+  /* 
+	private class MoverDerechaAction extends AbstractAction {
+       
 		private static final long serialVersionUID = 1L;
 
 		@Override
@@ -103,9 +114,7 @@ public class PanelPantallaPartida extends JLayeredPane{
     }
     
     private class MoverDerechaSoltadaAction extends AbstractAction {
-        /**
-		 * 
-		 */
+       
 		private static final long serialVersionUID = 1L;
 
 		@Override
@@ -118,9 +127,7 @@ public class PanelPantallaPartida extends JLayeredPane{
     }
 
 	private class MoverIzquierdaAction extends AbstractAction {
-		/**
-		 * 
-		 */
+		
 		private static final long serialVersionUID = 1L;
 
 		@Override
@@ -141,9 +148,7 @@ public class PanelPantallaPartida extends JLayeredPane{
 	}
 	
     private class MoverIzquierdaSoltadaAction extends AbstractAction {
-        /**
-		 * 
-		 */
+       
 		private static final long serialVersionUID = 1L;
 
 		@Override
@@ -156,9 +161,7 @@ public class PanelPantallaPartida extends JLayeredPane{
     }
 
 	private class SaltarAction extends AbstractAction {
-		/**
-		 * 
-		 */
+		
 		private static final long serialVersionUID = 1L;
 		private final int ALTURA_SALTO = 50; // Altura maxima del salto
 		private final int VELOCIDAD_SALTO = 5; // Cuanto sube por cada tick
@@ -227,11 +230,11 @@ public class PanelPantallaPartida extends JLayeredPane{
 							ex.printStackTrace();
 						}
 					}
-				}).start();*/
+				}).start();*//*
 			}
 		}
 	}
-
+*/
 	/*public void scroll() {
 		float limiteDerecho = vistaX + 800 - marcaDerecha;
 		if () {
@@ -304,6 +307,96 @@ public class PanelPantallaPartida extends JLayeredPane{
 	    revalidate();
 	    repaint();
 	    return observerEntidad;
+	}
+	
+	public void cargarNivel(Partida partida) {
+		System.out.println("Cargando Nivel 1");
+		partidaActual = partida;
+		panelPartida = new JPanel();
+		panelPartida.setBounds(0, 0, 800, 600);
+		panelPartida.setVisible(true);
+		if(partidaActual != null) {
+			this.addKeyListener(new KeyInput(partidaActual));
+		}
+		
+		
+		this.requestFocus();
+	}
+	
+	
+	
+	
+	
+	
+	
+	private synchronized void start() {
+		thread = new Thread(this);
+		thread.start();
+		
+		running = true;
+	}
+	
+	private synchronized void stop() {
+		try {
+			thread.join();
+			running = false;
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+
+	@Override
+	public void run() {
+		long lastTime = System.nanoTime();
+		double amountOfTicks = 60.0;
+		double ns = 1000000000 / amountOfTicks;
+		double delta = 0;
+		long timer = System.currentTimeMillis();
+		int frames = 0;
+		int updates = 0;
+		
+		while(running) {
+			long ahora = System.nanoTime();
+			delta += (ahora-lastTime)/ns;
+			lastTime = ahora;
+			
+			while(delta >= 1) {
+				tick();
+				updates++;
+				delta--;
+			}
+			
+			if(running) {
+				repaint();
+				frames++;
+				
+			}
+			
+			//Muestra por consola
+			if(System.currentTimeMillis() - timer > 1000) {
+				timer += 1000;
+				System.out.println("FPS: "+ frames + " TPS: "+ updates);
+				updates = 0;
+				frames = 0;
+				if(partidaActual != null) {
+					System.out.println("Posicion Jugador (x, y): ( " + partidaActual.getJugador().getPosX()+","+partidaActual.getJugador().getPosY()+" )");
+					System.out.println("Vistas/panelPantallaPArtida--");
+				}
+			}
+		}
+		stop();
+	}
+	
+	private void tick() {
+		if(partidaActual != null) {
+			partidaActual.tick();
+		}
+	}
+	
+	public Partida getPartidaActual() {
+		return partidaActual;
 	}
 
 }

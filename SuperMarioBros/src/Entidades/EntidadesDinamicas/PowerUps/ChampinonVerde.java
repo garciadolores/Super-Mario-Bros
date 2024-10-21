@@ -7,7 +7,7 @@ import Vistas.Observer;
 
 public class ChampinonVerde extends PowerUp {
 	protected int posicionX;
-	protected int posicionY;
+	protected float posicionY;
 	protected Observer observer;
 	protected AbstractFactory fabrica;
 
@@ -24,7 +24,7 @@ public class ChampinonVerde extends PowerUp {
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 

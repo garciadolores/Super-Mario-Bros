@@ -45,10 +45,10 @@ public abstract class Entidad implements EntidadLogica {
 	}
 
 	public Rectangle getBounds(){
-		return new Rectangle((int)(getPosX() + 32/2 - 32/4),
-		 					(int)(getPosY() + 32/2),
-							32/2,
-		   					32/2);
+		return new Rectangle((int)(getPosX()),
+		 					(int)(getPosY()),
+							32,
+		   					32);
 	}
 
 	public Rectangle getBoundsTop(){

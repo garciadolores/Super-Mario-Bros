@@ -1,11 +1,10 @@
 package Comportamiento;
 
+import Entidades.EntidadesDinamicas.Jugador;
+import Juego.Partida;
 import Vistas.ObserverJugador;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-
-import Entidades.EntidadesDinamicas.Jugador;
-import Juego.Partida;
 
 public class KeyInput extends KeyAdapter{
     protected boolean[] presionada = new boolean[4];
@@ -26,18 +25,22 @@ public class KeyInput extends KeyAdapter{
     	
     	if(key == KeyEvent.VK_W) {
     		jugador.setVelY(-10);
-    		presionada[0]= true;
+    		presionada[0] = true;
+			jugador.setSpriteSaltando();
+			
     	}
     	
     	if(key == KeyEvent.VK_A) {
     		System.out.println("A");
     		jugador.setVelX(-5);
+			jugador.setSpriteIzquierda();
     		presionada[1]= true;
     	}
     	
     	if(key == KeyEvent.VK_D) {
     		jugador.setVelX(5);
     		System.out.println("D");
+			jugador.setSpriteDerecha();
     		presionada[2]= true;
     	}
     }
@@ -47,15 +50,18 @@ public class KeyInput extends KeyAdapter{
     	
     	if(key == KeyEvent.VK_W) {
     		presionada[0]= false;
+			jugador.setSpriteEstaticoDerecha();
     	}
     	
     	if(key == KeyEvent.VK_A) {
     		jugador.setVelX(0);
     		presionada[1]= false;
+			jugador.setSpriteEstaticoIzquierda();
     	}
     	
     	if(key == KeyEvent.VK_D) {
     		jugador.setVelX(0);
+			jugador.setSpriteEstaticoDerecha();
     		presionada[2]= false;
     	}
     	

@@ -1,5 +1,7 @@
 package Juego;
 
+import java.awt.Graphics;
+
 public interface EntidadJugador extends EntidadLogica{
 	public int getPuntaje();
 	public int getVelocidadX();
@@ -16,4 +18,6 @@ public interface EntidadJugador extends EntidadLogica{
 	public void setSpriteIzquierda();
 	public void setSpriteEstaticoIzquierda();
 	public void setSpriteSaltando();
+    public void tick();
+    public void render(Graphics g);
 }

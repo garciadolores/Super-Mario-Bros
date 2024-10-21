@@ -27,23 +27,32 @@ public class KeyInput extends KeyAdapter{
     		jugador.setVelY(-10);
     		presionada[0] = true;
 			jugador.setSpriteSaltando();
+			if (jugador.colisionDerecha())
+				jugador.setColisionDerecha(false);
 			
     	}
     	
     	if(key == KeyEvent.VK_A) {
     		System.out.println("A");
     		jugador.setVelX(-5);
+			if (jugador.colisionIzquierda())
+				jugador.setVelX(0);
+			if (jugador.colisionDerecha())
+				jugador.setColisionDerecha(false);
 			jugador.setSpriteIzquierda();
     		presionada[1]= true;
     	}
     	
     	if(key == KeyEvent.VK_D) {
     		jugador.setVelX(5);
-    		System.out.println("D");
+    		//System.out.println("D");
+			if (jugador.colisionDerecha())
+				jugador.setVelX(0);
 			jugador.setSpriteDerecha();
     		presionada[2]= true;
     	}
     }
+	
     public void keyReleased(KeyEvent e) {
     	int key = e.getKeyCode();
     	Jugador jugador = partida.getJugador();

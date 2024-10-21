@@ -1,12 +1,12 @@
 package Fabricas;
 
-import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
 import Entidades.EntidadesDinamicas.Enemigos.Goomba;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
 import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
+import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -25,7 +25,7 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public Jugador crearJugador(int x, int y, Partida partida) {
-		return new Jugador(new Sprite("/ImagenesEntidades/Mario/MarioDerecha.png"), x, y);
+		return new Jugador(new Sprite("/ImagenesEntidades/Mario/MarioDerecha.png"), x, y, partida);
 	}
 
 	@Override

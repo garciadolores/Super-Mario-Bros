@@ -5,6 +5,7 @@ import Comportamiento.KeyInput;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
+import java.awt.Canvas;
 import java.awt.Dimension;
 import java.awt.Point;
 import javax.swing.ImageIcon;
@@ -33,6 +34,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 	private Thread thread;
 	private boolean running;
 	private Partida partidaActual;
+	private Canvas canvas;
 	
 	public PanelPantallaPartida(ControladorDeVistas controladorVistas) {
 		this.controladorVistas = controladorVistas;

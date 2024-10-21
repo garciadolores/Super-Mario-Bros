@@ -6,7 +6,7 @@ import Vistas.Observer;
 
 public class Estrella extends PowerUp {
 	protected int posicionX;
-	protected int posicionY;
+	protected float posicionY;
 	protected Observer observer;
 	protected AbstractFactory fabrica;
 
@@ -23,7 +23,7 @@ public class Estrella extends PowerUp {
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 

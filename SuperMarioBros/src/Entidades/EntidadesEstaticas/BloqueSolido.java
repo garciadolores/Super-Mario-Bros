@@ -28,7 +28,7 @@ public class BloqueSolido extends EntidadEstatica{
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 

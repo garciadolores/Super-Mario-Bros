@@ -8,10 +8,10 @@ public abstract class Entidad implements EntidadLogica {
 	
 	protected Sprite sprite;
 	protected int x;
-	protected int y;
+	protected float y;
 	protected Observer observer;
 	
-	protected Entidad(Sprite sprite, int x, int y) {
+	protected Entidad(Sprite sprite, int x, float y) {
 		this.sprite = sprite;
 		this.x = x;
 		this.y = y;
@@ -25,7 +25,7 @@ public abstract class Entidad implements EntidadLogica {
 		return x;
 	}
 	
-	public int getY() {
+	public float getY() {
 		return y;
 	}
 	
@@ -33,7 +33,7 @@ public abstract class Entidad implements EntidadLogica {
 		this.x = x;
 	}
 	
-	public void setY(int y) {
+	public void setY(float y) {
 		this.y = y;
 	}
 	

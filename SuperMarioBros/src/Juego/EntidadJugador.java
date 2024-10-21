@@ -3,13 +3,13 @@ package Juego;
 public interface EntidadJugador extends EntidadLogica{
 	public int getPuntaje();
 	public int getVelocidadX();
-	public int getVelocidadY();
+	public float getVelocidadY();
 	public void setVelX(int velX);
-	public void setVelY(int velY);
+	public void setVelY(float velY);
     @Override
 	public int getPosX();
     @Override
-	public int getPosY();
+	public float getPosY();
 	public void setPosX(int pos);
 	public void setSpriteDerecha();
 	public void setSpriteEstaticoDerecha();

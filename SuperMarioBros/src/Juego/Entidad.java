@@ -9,6 +9,8 @@ public abstract class Entidad implements EntidadLogica {
 	protected Sprite sprite;
 	protected int x;
 	protected float y;
+	protected int ancho = 32;
+	protected int alto = 32;
 	protected Observer observer;
 	
 	protected Entidad(Sprite sprite, int x, float y) {

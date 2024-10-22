@@ -208,4 +208,11 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
     public void setPartida(Partida partida) {
 		this.partida = partida;
     }
+	
+
+	
+	public int getPosicionX() {
+			return posicionX;
+		}
+	
 }

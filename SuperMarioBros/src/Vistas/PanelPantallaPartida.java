@@ -5,15 +5,22 @@ import Comportamiento.KeyInput;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
-import java.awt.Canvas;
+
+import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Point;
+import java.awt.image.BufferStrategy;
+
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 import javax.swing.JViewport;
+
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 
 public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 	private static final long serialVersionUID = 1L;
@@ -25,16 +32,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 	protected ObserverJugador observer;
 	protected Camara camara;
 	private JScrollPane scrollPane;
-	private static float marcaDerecha = 600;
-	private static float marcaIzquierda = 600;
-	private float vistaX;
-	private float vistaY;
-	
 	
 	private Thread thread;
 	private boolean running;
 	private Partida partidaActual;
-	private Canvas canvas;
 	
 	public PanelPantallaPartida(ControladorDeVistas controladorVistas) {
 		this.controladorVistas = controladorVistas;
@@ -44,7 +45,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 		JLayeredPane layeredPane = new JLayeredPane();
         layeredPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
-		//setupKeyBindings();
+		// setupKeyBindings();
 		// Crear el panel que contiene el juego 
         panelPartida = new JPanel();
         panelPartida.setLayout(null);
@@ -54,33 +55,16 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable{
         scrollPane = new JScrollPane(panelPartida);
         scrollPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
         scrollPane.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
-        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
         
         add(scrollPane); 
 		agregarPanelPartidaConFondoYScroll();
-        
+
         start();
 	}
-	
-	private void actualizarCamara(int jugadorX, int jugadorY) {
-	    // Obtener el tamaño del viewport
-	    JViewport viewport = scrollPane.getViewport();
-	
-	    // Centrar el viewport en la posición del jugador
-	    int viewportWidth = viewport.getWidth();
-	    int viewportHeight = viewport.getHeight();
-	
-	    // Calcular nueva posición para el viewport
-	    int nuevaVistaX = Math.max(0, jugadorX - viewportWidth / 2);
-	    int nuevaVistaY = Math.max(0, jugadorY - viewportHeight / 2);
-	
-	    // Asegurarse de no desplazar el viewport fuera de los límites
-	    Point posicionVista = new Point(nuevaVistaX, nuevaVistaY);
-	    viewport.setViewPosition(posicionVista);
-	    revalidate();
-	    repaint();
-    }
+
+
 
 	public void agregarPanelPartidaConFondoYScroll() {
 	    // Crear un JLabel para el fondo del panel
@@ -98,7 +82,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 
 	    // Crear el JScrollPane y establecer políticas de barras de desplazamiento
 	    panelPantallaPartida = new JScrollPane(panelPartida);
-	    panelPantallaPartida.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS); // Barra horizontal siempre visible
+	    panelPantallaPartida.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER); // Barra horizontal siempre visible
 	    panelPantallaPartida.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER); // Oculta la barra vertical
 	    panelPantallaPartida.setBounds(0, 0, 800, 600); // Asegúrate de que este tamaño se ajuste a lo que deseas
 
@@ -109,6 +93,23 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 	    add(panelPantallaPartida, 0); // Agregar al fondo
 	    revalidate(); // Asegúrate de que el layout se actualice
 	    repaint();    // Vuelve a dibujar la interfaz
+	}
+
+	private void actualizarCamara() {
+				
+		int jugadorX = partidaActual.getJugador().getPosicionX();
+			
+		// Mover el viewport para seguir al jugador
+		JViewport viewport = scrollPane.getViewport();
+			
+		// Calcular la nueva posición del viewport
+		int nuevaVistaX = Math.max(0, jugadorX - viewport.getWidth() / 2);
+			
+		// Cambiar la posición del viewport
+		viewport.setViewPosition(new Point(nuevaVistaX, viewport.getViewPosition().y));
+			
+		//System.out.println(panelPantallaPartida.getHorizontalScrollBar().getValue());
+		panelPantallaPartida.getHorizontalScrollBar().setValue(nuevaVistaX);
 	}
 
 	// Modifica el método agregarJugador y agregarEntidadesLogicas
@@ -139,16 +140,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 		if(partidaActual != null) {
 			this.addKeyListener(new KeyInput(partidaActual));
 		}
-		
-		
 		this.requestFocus();
 	}
-	
-	
-	
-	
-	
-	
 	
 	private synchronized void start() {
 		thread = new Thread(this);
@@ -166,7 +159,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 			e.printStackTrace();
 		}
 	}
-	
 
 	@Override
 	public void run() {
@@ -192,18 +184,20 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 			if(running) {
 				repaint();
 				frames++;
-				
 			}
 		}
 		stop();
 	}
 	
+
 	private void tick() {
-		if(partidaActual != null) {
-			partidaActual.tick();
+		if (partidaActual != null) {
+		  partidaActual.tick();
+		  actualizarCamara();
 		}
-	}
-	
+	  }
+
+
 	public Partida getPartidaActual() {
 		return partidaActual;
 	}

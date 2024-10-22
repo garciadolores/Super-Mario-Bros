@@ -5,6 +5,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Fabricas.Sprite;
 
 public class EstadoEstrella implements Jugador.EstadosMario {
 	
@@ -37,28 +38,27 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	}
 
 	@Override
-	public void actualizarSpriteDerecha() {
-		jugador.setSpriteDerechaInvencible();
-	}
-	
-	public void actualizarSpriteEstaticoDerecha() {
-		jugador.setSpriteInvencible();
-	}
-
-	@Override
 	public void consumirMoneda(Moneda moneda) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
-	public void actualizarSpriteIzquierda() {
-		jugador.setSpriteIzquierdaInvencible();
+	public void setSpriteMoviendoseADerecha() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioDerechaInvencible.gif"));
+	}
+	
+	public void setSpriteEstaticoDerecha() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioInvencible.gif"));
 	}
 
-	@Override
-	public void actualizarSpriteEstaticoIzquierda() {
-		jugador.setSprieInvencibleIzquierdaEstatico();
+	public void setSpriteMoviendoseAIzquierda() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioIzquierdaInvencible.gif"));
 	}
+
+	public void setSpriteEstaticoIzquierda() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioInvencibleIzquierdaEstatico.gif"));
+	}
+
+
 
 }

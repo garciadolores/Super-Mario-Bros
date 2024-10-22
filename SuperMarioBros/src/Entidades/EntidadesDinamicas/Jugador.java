@@ -117,6 +117,10 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		velocidadY = velY;
 	}
 
+	public void setSprite(Sprite sprite){
+		this.sprite = sprite;
+	}
+
 	public Sprite getSprite() {
 		return sprite;
 	}

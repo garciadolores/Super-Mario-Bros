@@ -9,7 +9,7 @@ public class Lakitu extends Enemigo {
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
-	
+
 	public Lakitu(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
 		posicionX = x;
@@ -19,7 +19,7 @@ public class Lakitu extends Enemigo {
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Enemigos/Lakitu.png");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Lakitu.png");
 	}
 
 	@Override
@@ -34,5 +34,9 @@ public class Lakitu extends Enemigo {
 
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
 	}
 }

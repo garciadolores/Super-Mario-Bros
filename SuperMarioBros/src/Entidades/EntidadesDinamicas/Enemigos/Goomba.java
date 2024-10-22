@@ -4,12 +4,12 @@ import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
 
-public class Goomba extends Enemigo{
+public class Goomba extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
-	
+
 	public Goomba(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
 		posicionX = x;
@@ -19,7 +19,7 @@ public class Goomba extends Enemigo{
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Enemigos/Goomba.png");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Goomba.png");
 	}
 
 	@Override
@@ -34,5 +34,9 @@ public class Goomba extends Enemigo{
 
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
 	}
 }

@@ -9,7 +9,7 @@ public class KoopaTroopa extends Enemigo {
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
-	
+
 	public KoopaTroopa(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
 		posicionX = x;
@@ -19,7 +19,7 @@ public class KoopaTroopa extends Enemigo {
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Enemigos/KoopaTroopa.png");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/KoopaTroopa.png");
 	}
 
 	@Override
@@ -34,5 +34,9 @@ public class KoopaTroopa extends Enemigo {
 
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
 	}
 }

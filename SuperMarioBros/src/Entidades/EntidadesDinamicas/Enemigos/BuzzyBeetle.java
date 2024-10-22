@@ -4,12 +4,12 @@ import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
 
-public class BuzzyBeetle extends Enemigo{
+public class BuzzyBeetle extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
-	
+
 	public BuzzyBeetle(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
 		posicionX = x;
@@ -19,7 +19,7 @@ public class BuzzyBeetle extends Enemigo{
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Enemigos/BuzzyBeetle.png");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/BuzzyBeetle.png");
 	}
 
 	@Override
@@ -31,8 +31,12 @@ public class BuzzyBeetle extends Enemigo{
 	public float getPosY() {
 		return posicionY;
 	}
-	
+
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
 	}
 }

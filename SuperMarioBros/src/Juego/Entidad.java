@@ -12,6 +12,8 @@ public abstract class Entidad implements EntidadLogica {
 	protected Sprite sprite;
 	protected int x;
 	protected float y;
+	protected int ancho = 32;
+	protected int alto = 32;
 	protected Observer observer;
 	
 	protected Entidad(Sprite sprite, int x, float y) {
@@ -47,29 +49,36 @@ public abstract class Entidad implements EntidadLogica {
 	public Rectangle getBounds(){
 		return new Rectangle((int)(getPosX()),
 		 					(int)(getPosY()),
-							32,
-		   					32);
+							ancho,
+		   					alto);
 	}
 
 	public Rectangle getBoundsTop(){
-		return new Rectangle((int) (getPosX() + 32/2 - 32/4),
+		return new Rectangle((int) (getPosX() + ancho/2 - ancho/4),
 							(int) getPosY(),
-							32/2,
+							ancho/2,
+							alto/2);
+	}
+	
+	public Rectangle getBoundsBottom(){
+		return new Rectangle((int)(getPosX() + 8),
+							(int)(getPosY() + (32/2)),
+							16,
 							32/2);
 	}
 
 	public Rectangle getBoundsRight(){
-		return new Rectangle((int) getPosX() + 32-5,
+		return new Rectangle((int) getPosX() + ancho-5,
 							(int) getPosY()+5,
 							5,
-							32-10);
+							alto-10);
 	}
 
 	public Rectangle getBoundsLeft(){
 		return new Rectangle((int) getPosX(),
 							(int) getPosY() + 5,
 							5,
-							32-10);
+							alto-10);
 	}
 
 	private void showBounds(Graphics g){

@@ -183,22 +183,21 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 		List<EntidadEstatica> bloques = partida.getBloques();
 
 		for (EntidadEstatica bloque : bloques){
-			if (this.getBoundsRight().intersects(bloque.getBounds())){
+			if (this.getBoundsRight().intersects(bloque.getBoundsLeft())){
 				this.setPosX(bloque.getPosX() - 32 );
 			}
 
-			if (this.getBoundsLeft().intersects(bloque.getBounds())){
+			if (this.getBoundsLeft().intersects(bloque.getBoundsRight())){
 				this.setPosX(bloque.getPosX() + 32 );
 			}
 			
-			if (this.getBoundsBottom().intersects(bloque.getBounds())){
-				this.setPosY(bloque.getPosY() - 32);
+			if (this.getBoundsBottom().intersects(bloque.getBoundsTop())){
 				velocidadY = 0;
 				enElSuelo = true;
 				enElAire = false;
 			}
 
-			if (this.getBoundsTop().intersects(bloque.getBounds())){
+			if (this.getBoundsTop().intersects(bloque.getBoundsBottom())){
 				this.setPosY(bloque.getPosY() +32);
 				velocidadY = 0;
 			}

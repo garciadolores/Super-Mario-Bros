@@ -1,5 +1,8 @@
 package Vistas;
 
+import java.awt.Container;
+import java.util.List;
+
 import javax.swing.JFrame;
 
 import Comportamiento.GeneradorNivel;
@@ -18,6 +21,8 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	protected PanelPantallaPrincipal panelPantallaPrincipal;
 	protected PanelPantallaPartida panelPantallaPartida;
 	protected PanelPantallaModoJuego panelPantallaModoJuego;
+	//añado el panel de puntaje
+	protected PanelPantallaPuntaje panelPantallaPuntaje;
 	protected Juego juego;
 
 	public ControladorVistas(Juego juego) {
@@ -25,6 +30,8 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		panelPantallaPrincipal = new PanelPantallaPrincipal(this);
 		panelPantallaPartida = new PanelPantallaPartida(this);
 		panelPantallaModoJuego = new PanelPantallaModoJuego(this);
+		//aca inicializo el panel puntaje 
+		panelPantallaPuntaje = new PanelPantallaPuntaje(this);
 		configurarVentana();
 		registrarOyenteVentana();
 	}
@@ -73,8 +80,21 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void accionarPantallaPuntajes() {
-		// TODO Auto-generated method stub
-		
+		ventana.setContentPane(panelPantallaPuntaje);
+        List<String> puntajes = juego.obtenerTop5Jugadores();
+		VentanaRanking ventanaModal = new VentanaRanking(ventana, puntajes); 
+        ventanaModal.setVisible(true);
+        //panelPantallaPuntaje.mostrarPuntajes(puntajes);
+		ventana.requestFocus();
+        panelPantallaPrincipal.setVisible(true);
+		ventana.setContentPane(panelPantallaPrincipal);
+		ventana.revalidate();
+		ventana.repaint();
+        refrescar();
+		/*ventana.setContentPane(panelPantallaPuntaje);
+        List<String> puntajes = juego.obtenerTop5Jugadores();
+        panelPantallaPuntaje.mostrarPuntajes(puntajes);
+        refrescar();*/ 		
 	}
 
 	@Override

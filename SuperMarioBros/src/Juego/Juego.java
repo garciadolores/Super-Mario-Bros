@@ -3,15 +3,15 @@ package Juego;
 import java.awt.EventQueue;
 import java.util.List;
 import javax.swing.JFrame;
-
 import Comportamiento.GeneradorNivel;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.MarioFactory;
 //import Fabricas.SpiderManFactory;
-//import Comportamiento.GeneradorNivel;
+//*import Comportamiento.GeneradorNivel;
 import Vistas.ControladorEntreJuegoVista;
 import Vistas.ControladorVistas;
+import java.util.ArrayList;
 import Vistas.Observer;
 import Vistas.ObserverJugador;
 
@@ -39,7 +39,7 @@ public class Juego {
 	public Partida iniciar(AbstractFactory factory) {
 		generadorNivel.cambiarFabrica(factory);
 		partidaActual = generadorNivel.generarNivel();
-		
+
 		registrarObservers();
 		controladorVistas.mostrarPantallaPartida();
 		
@@ -73,6 +73,7 @@ public class Juego {
 					Juego juego = new Juego();
 					ControladorVistas controladorVistas = new ControladorVistas(juego);
 					juego.setControladorVistas(controladorVistas);
+					//juego.iniciar();
 					controladorVistas.mostrarPantallaInicial();
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -80,4 +81,12 @@ public class Juego {
 			}
 		});
 	}
+
+	public List<String> obtenerTop5Jugadores() {
+	    List<String> lista = new ArrayList<>();
+	    //agregar puntajes despues de hacer que mario obtenga puntos matando los enemigos.
+	    //ejemplo
+	    lista.add("top 1 : 5000 puntos");
+		return lista;	
+    }
 }

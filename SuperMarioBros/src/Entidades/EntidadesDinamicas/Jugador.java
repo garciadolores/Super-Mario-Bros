@@ -1,6 +1,5 @@
 package Entidades.EntidadesDinamicas;
 
-import Entidades.EntidadesDinamicas.Enemigos.Enemigo;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -32,15 +31,20 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	protected boolean enElAire = false;
 	protected boolean enElSuelo = false;
 	protected EstadosMario estado;
+	protected int vidas;
+	protected int monedas;
+	protected int puntos;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
 		puntaje = 0;
-		// alturaSuelo = y;
 		this.partida = partida;
 		this.estado = new EstadoMarioNormal(this);
+		vidas = 3;
+		monedas = 0;
+		puntos = 0;
 	}
 
 	public interface EstadosMario {
@@ -55,13 +59,15 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 		void consumirMoneda(Moneda moneda);
 
-		void actualizarSpriteDerecha();
+		void setSpriteMoviendoseADerecha();
 
-		void actualizarSpriteEstaticoDerecha();
+		void setSpriteMoviendoseAIzquierda();
 
-		void actualizarSpriteIzquierda();
+		void setSpriteEstaticoDerecha();
 
-		void actualizarSpriteEstaticoIzquierda();
+		void setSpriteEstaticoIzquierda();
+
+		void setSpriteSaltando();
 	}
 
 	public EstadosMario getEstado() {
@@ -120,8 +126,36 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		velocidadY = velY;
 	}
 
+	public void setSprite(Sprite sprite) {
+		this.sprite = sprite;
+	}
+	
 	public Sprite getSprite() {
 		return sprite;
+	}
+	
+	public int getVidas() {
+		return vidas;
+	}
+	
+	public void sumarVida() {
+		vidas++;
+	}
+	
+	public int getMonedas() {
+		return monedas;
+	}
+	
+	public void sumarMoneda() {
+		monedas++;
+	}
+	
+	public void sumarPuntos(int suma) {
+		puntos += suma;
+	}
+	
+	public void restarPuntos(int resta) {
+		puntos -= resta;
 	}
 
 	public void gravedad() {
@@ -147,53 +181,13 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public Observer getObserver() {
 		return observer;
 	}
-
-	public void setSpriteDerecha() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/derecha.gif");
-	}
-
-	public void setSpriteSuperMario() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/TransformacionASuperMario.gif");
-	}
-
-	public void setSpriteInvencible() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioInvencible.gif");
-	}
-
-	public void setSpriteEstaticoDerecha() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioDerecha.png");
-	}
-
-	public void setSpriteIzquierda() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/izquierda.gif");
-	}
-
-	public void setSpriteEstaticoIzquierda() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioIzquierda.png");
-	}
-
-	public void setSpriteSaltando() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioSaltando.png");
-	}
-
-	public void setSpriteDerechaInvencible() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioDerechaInvencible.gif");
-	}
-
-	public void setSpriteIzquierdaInvencible() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioIzquierdaInvencible.gif");
-	}
-
-	public void setSprieInvencibleIzquierdaEstatico() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioInvencibleIzquierdaEstatico.gif");
-	}
-
+	
 	public void tick() {
 		posicionX = (getVelocidadX() + posicionX);
 		posicionY = (int) (getVelocidadY() + posicionY);
 		this.observer.actualizar();
 		detectarColisionesEstaticas();
-		detectarColisionesDinamicas();
+		detectarColisionesPowerUp();
 		// Hasta que no este implementada las colisiones no hay gravedad
 		gravedad();
 	}
@@ -284,7 +278,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		}
 	}
 
-	public synchronized void detectarColisionesDinamicas() {
+	public synchronized void detectarColisionesPowerUp() {
 		List<PowerUp> powerUps = partida.getPowerUps();
 
 		for (PowerUp power : powerUps) {

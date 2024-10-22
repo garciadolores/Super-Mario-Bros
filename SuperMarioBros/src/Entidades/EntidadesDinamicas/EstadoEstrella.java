@@ -5,6 +5,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Fabricas.Sprite;
 
 public class EstadoEstrella implements Jugador.EstadosMario {
 	
@@ -16,49 +17,48 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 
 	@Override
 	public void consumirEstrella(Estrella estrella) {
-		jugador.setSpriteInvencible();
+		jugador.sumarPuntos(35);
 	}
 
 	@Override
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
-		jugador.setSpriteSuperMario();
+		jugador.sumarPuntos(50);
 	}
 
 	@Override
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
-		// TODO Auto-generated method stub
-		
+		jugador.sumarVida();
+		jugador.sumarPuntos(100);
 	}
 
 	@Override
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void actualizarSpriteDerecha() {
-		jugador.setSpriteDerechaInvencible();
-	}
-	
-	public void actualizarSpriteEstaticoDerecha() {
-		jugador.setSpriteInvencible();
+		jugador.sumarPuntos(30);
 	}
 
 	@Override
 	public void consumirMoneda(Moneda moneda) {
-		// TODO Auto-generated method stub
-		
+		jugador.sumarMoneda();
+		jugador.sumarPuntos(5);
 	}
 
-	@Override
-	public void actualizarSpriteIzquierda() {
-		jugador.setSpriteIzquierdaInvencible();
+	public void setSpriteMoviendoseADerecha() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioDerechaInvencible.gif"));
+	}
+	
+	public void setSpriteEstaticoDerecha() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencible.gif"));
 	}
 
-	@Override
-	public void actualizarSpriteEstaticoIzquierda() {
-		jugador.setSprieInvencibleIzquierdaEstatico();
+	public void setSpriteMoviendoseAIzquierda() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioIzquierdaInvencible.gif"));
 	}
 
+	public void setSpriteEstaticoIzquierda() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleIzquierdaEstatico.gif"));
+	}
+
+	public void setSpriteSaltando() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencible.gif"));
+	}
 }

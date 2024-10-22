@@ -3,6 +3,7 @@ package Entidades.EntidadesDinamicas.Enemigos;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
+import Juego.Partida;
 
 public class Lakitu extends Enemigo {
 	protected Observer observer;
@@ -10,8 +11,8 @@ public class Lakitu extends Enemigo {
 	protected float posicionY;
 	protected AbstractFactory fabrica;
 
-	public Lakitu(Sprite sprite, int x, int y, AbstractFactory factory) {
-		super(sprite, x, y);
+	public Lakitu(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
+		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;

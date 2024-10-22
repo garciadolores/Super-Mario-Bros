@@ -3,6 +3,7 @@ package Entidades.EntidadesDinamicas.Enemigos;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
+import Juego.Partida;
 
 public class Goomba extends Enemigo {
 	protected Observer observer;
@@ -10,8 +11,8 @@ public class Goomba extends Enemigo {
 	protected float posicionY;
 	protected AbstractFactory fabrica;
 
-	public Goomba(Sprite sprite, int x, int y, AbstractFactory factory) {
-		super(sprite, x, y);
+	public Goomba(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
+		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;

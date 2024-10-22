@@ -25,7 +25,7 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public Jugador crearJugador(int x, int y, Partida partida) {
-		return new Jugador(new Sprite("/ImagenesEntidades/Mario/MarioDerecha.png"), x, y, partida);
+		return new Jugador(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioDerecha.png"), x, y, partida);
 	}
 
 	@Override

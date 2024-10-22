@@ -2,8 +2,6 @@ package Juego;
 
 import java.awt.EventQueue;
 import java.util.List;
-import javax.swing.JFrame;
-
 import Comportamiento.GeneradorNivel;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;

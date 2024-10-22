@@ -4,8 +4,8 @@ import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
 
-public class BloqueDePregunta extends EntidadEstatica{
-	
+public class BloqueDePregunta extends EntidadEstatica {
+
 	protected Observer observer;
 	protected int posicionX;
 	protected int posicionY;
@@ -20,17 +20,25 @@ public class BloqueDePregunta extends EntidadEstatica{
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Bloques/BloqueDePregunta.png");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Bloques/BloqueDePregunta.png");
 	}
 
 	@Override
 	public int getPosX() {
-		return 	posicionX;
+		return posicionX;
 	}
 
 	@Override
 	public float getPosY() {
 		return posicionY;
+	}
+
+	public void registrarObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
 	}
 
 }

@@ -3,7 +3,6 @@ package Entidades.EntidadesDinamicas.PowerUps;
 import Comportamiento.Visitor;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
-import Fabricas.MarioFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
 
@@ -34,5 +33,8 @@ public class SuperChampinon extends PowerUp implements Visitor {
 	public void visitar(Jugador jugador) {
 		jugador.serAfectadoPowerUp(this);
 	}
-}
 
+	public Observer getObserver() {
+		return observer;
+	}
+}

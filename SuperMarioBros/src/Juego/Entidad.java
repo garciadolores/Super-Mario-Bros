@@ -59,6 +59,13 @@ public abstract class Entidad implements EntidadLogica {
 							ancho/2,
 							alto/2);
 	}
+	
+	public Rectangle getBoundsBottom(){
+		return new Rectangle((int)(getPosX() + 8),
+							(int)(getPosY() + (32/2)),
+							16,
+							32/2);
+	}
 
 	public Rectangle getBoundsRight(){
 		return new Rectangle((int) getPosX() + ancho-5,

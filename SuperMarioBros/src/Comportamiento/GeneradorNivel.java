@@ -82,6 +82,8 @@ public class GeneradorNivel {
                             crearFlorDeFuego(x, y, partidaActual);
                         case '4':
                             crearMoneda(x, y, partidaActual);
+                        case '5':
+                        	crearEstrella(x, y, partidaActual);
                         	
                         default:
                             // No hacer nada para otros caracteres

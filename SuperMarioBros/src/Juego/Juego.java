@@ -14,6 +14,7 @@ import Vistas.ControladorEntreJuegoVista;
 import Vistas.ControladorVistas;
 import Vistas.Observer;
 import Vistas.ObserverJugador;
+//import java.awt.Rectangle;
 
 public class Juego {
 	
@@ -64,7 +65,6 @@ public class Juego {
 			entidad.registrarObserver(observer);
 		}
 	}
-
 	
 	public static void main(String [] args) {
 		EventQueue.invokeLater(new Runnable() {

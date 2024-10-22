@@ -27,36 +27,36 @@ public abstract class EntidadEstatica extends Entidad{
 	public Rectangle getBounds(){
 		return new Rectangle((int)(getPosX() ),
 		 					(int)(getPosY() ),
-							32,
-		   					32);
+							ancho,
+		   					alto);
 	}
 
 	public Rectangle getBoundsTop(){
 		return new Rectangle((int) (getPosX()), //+ 32/4),
 							(int) getPosY(),
-							32,///2,
-							32);///2);
+							ancho,///2,
+							alto);///2);
 	}
 
 	public Rectangle getBoundsRight(){
-		return new Rectangle((int) getPosX() + 7*32/8,
-							(int) getPosY()+ 32/4,
-							32/8,
-							32/2);
+		return new Rectangle((int) getPosX() + 7*ancho/8,
+							(int) getPosY()+ alto/4,
+							ancho/8,
+							alto/2);
 	}
 
 	public Rectangle getBoundsLeft(){
 		return new Rectangle((int) getPosX(),
-							(int) getPosY() + 32/4,
-							32/8,
-							32/2);
+							(int) getPosY() + alto/4,
+							ancho/8,
+							alto/2);
 	}
 
 	public Rectangle getBoundsBottom(){
-		return new Rectangle((int) getPosX() + 32/4,
-							(int) getPosY() + 32 - 32/4,
-							32/2,
-							32/4);
+		return new Rectangle((int) getPosX() + ancho/4,
+							(int) getPosY() + alto - alto/4,
+							ancho/2,
+							alto/4);
 	}
 
 	private void showBounds(Graphics g){

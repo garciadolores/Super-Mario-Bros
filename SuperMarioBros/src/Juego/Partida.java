@@ -6,6 +6,7 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
 import Entidades.EntidadesEstaticas.*;
+import java.awt.Graphics;
 
 
 public class Partida {
@@ -24,6 +25,10 @@ public class Partida {
 	
 	public Jugador getJugador() {
 		return jugador;
+	}
+
+	public void setPartidaJugador(){
+		jugador.setPartida(this);
 	}
 	
 	public LinkedList<PowerUp> getPowerUps(){
@@ -52,5 +57,17 @@ public class Partida {
 	
 	public void agregarEnemigo(Enemigo enemigo) {
 		enemigos.addLast(enemigo);
+	}
+	
+	public void tick() {
+		jugador.tick();
+	}
+
+	public void render(Graphics g){
+		jugador.render(g);
+	}
+	
+	public Partida getPartida() {
+		return this;
 	}
 }

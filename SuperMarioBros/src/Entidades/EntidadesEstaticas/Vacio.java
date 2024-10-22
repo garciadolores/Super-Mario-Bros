@@ -1,26 +1,35 @@
 package Entidades.EntidadesEstaticas;
 
+import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
+import Vistas.Observer;
 
 public class Vacio extends EntidadEstatica{
+	protected Observer observer;
+	protected int posicionX;
+	protected int posicionY;
+	protected AbstractFactory fabrica;
 
-	public Vacio(Sprite sprite, int x, int y) {
+	public Vacio(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
+		posicionX = x;
+		posicionY = y;
+		fabrica = factory;
 	}
 
 	@Override
 	public Sprite getSprite() {
-		return null;
+		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Bloques/Vacio.png");
 	}
 
 	@Override
 	public int getPosX() {
-		return 0;
+		return posicionX;
 	}
 
 	@Override
-	public int getPosY() {
-		return 0;
+	public float getPosY() {
+		return posicionY;
 	}
 
 }

@@ -36,11 +36,14 @@ public class Juego {
 	
 	// Operaciones de interfaz ControladorEntreJuegoVista
 	
-	public void iniciar(AbstractFactory factory) {
+	public Partida iniciar(AbstractFactory factory) {
 		generadorNivel.cambiarFabrica(factory);
 		partidaActual = generadorNivel.generarNivel();
+		
 		registrarObservers();
 		controladorVistas.mostrarPantallaPartida();
+		
+		return partidaActual;
 	}
 	
 	protected void registrarObservers() {
@@ -70,7 +73,6 @@ public class Juego {
 					Juego juego = new Juego();
 					ControladorVistas controladorVistas = new ControladorVistas(juego);
 					juego.setControladorVistas(controladorVistas);
-					//juego.iniciar();
 					controladorVistas.mostrarPantallaInicial();
 				} catch (Exception e) {
 					e.printStackTrace();

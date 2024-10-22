@@ -1,5 +1,41 @@
 package Entidades.EntidadesDinamicas.PowerUps;
 
-public class Moneda {
+import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.Jugador;
+import Fabricas.AbstractFactory;
+import Fabricas.MarioFactory;
+import Fabricas.Sprite;
+import Vistas.Observer;
 
+public class Moneda extends PowerUp implements Visitor {
+	protected Observer observer;
+	protected int posicionX;
+	protected float posicionY;
+	protected AbstractFactory fabrica;
+
+	public Moneda(Sprite sprite, int x, int y, AbstractFactory factory) {
+		super(sprite, x, y);
+		posicionX = x;
+		posicionY = y;
+		fabrica = factory;
+	}
+
+	@Override
+	public int getPosX() {
+		return posicionX;
+	}
+
+	@Override
+	public float getPosY() {
+		return posicionY;
+	}
+
+	public void registrarObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
+
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.serAfectadoPowerUp(this);
+	}
 }

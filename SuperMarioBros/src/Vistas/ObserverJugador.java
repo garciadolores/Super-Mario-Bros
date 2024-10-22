@@ -1,6 +1,7 @@
 package Vistas;
 
 import Juego.EntidadJugador;
+import javax.swing.ImageIcon;
 
 public class ObserverJugador extends ObserverGrafico{
 
@@ -15,6 +16,12 @@ public class ObserverJugador extends ObserverGrafico{
 		this.panelPantallaCarreras = panelPantallaCarreras;
 		this.jugadorObservado = jugadorObservado;
 		actualizar();
+	}
+
+	public void actualizarImagen() {
+		String ruta_imagen = jugadorObservado.getSprite().getRutaImagen();
+		ImageIcon icono = new ImageIcon(getClass().getResource(ruta_imagen));
+		setIcon(icono);
 	}
 
 	public EntidadJugador getJugador(){

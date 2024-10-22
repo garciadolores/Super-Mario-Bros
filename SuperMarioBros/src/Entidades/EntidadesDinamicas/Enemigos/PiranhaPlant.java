@@ -7,7 +7,7 @@ import Vistas.Observer;
 public class PiranhaPlant extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
-	protected int posicionY;
+	protected float posicionY;
 	protected AbstractFactory fabrica;
 	
 	public PiranhaPlant(Sprite sprite, int x, int y, AbstractFactory factory) {
@@ -28,8 +28,11 @@ public class PiranhaPlant extends Enemigo {
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 
+	public void registrarObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
 }

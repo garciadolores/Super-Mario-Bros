@@ -7,7 +7,7 @@ import Vistas.Observer;
 public class Lakitu extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
-	protected int posicionY;
+	protected float posicionY;
 	protected AbstractFactory fabrica;
 	
 	public Lakitu(Sprite sprite, int x, int y, AbstractFactory factory) {
@@ -28,8 +28,11 @@ public class Lakitu extends Enemigo {
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 
+	public void registrarObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
 }

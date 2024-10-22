@@ -19,7 +19,7 @@ public class Tuberia extends EntidadEstatica {
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Bloques/Tuberia.png");
+		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Bloques/TuberiaCuerpo.png");
 	}
 
 	@Override
@@ -28,7 +28,7 @@ public class Tuberia extends EntidadEstatica {
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
 

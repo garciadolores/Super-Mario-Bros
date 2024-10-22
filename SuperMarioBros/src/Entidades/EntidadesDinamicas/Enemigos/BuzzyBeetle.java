@@ -7,7 +7,7 @@ import Vistas.Observer;
 public class BuzzyBeetle extends Enemigo{
 	protected Observer observer;
 	protected int posicionX;
-	protected int posicionY;
+	protected float posicionY;
 	protected AbstractFactory fabrica;
 	
 	public BuzzyBeetle(Sprite sprite, int x, int y, AbstractFactory factory) {
@@ -28,8 +28,11 @@ public class BuzzyBeetle extends Enemigo{
 	}
 
 	@Override
-	public int getPosY() {
+	public float getPosY() {
 		return posicionY;
 	}
-
+	
+	public void registrarObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
 }

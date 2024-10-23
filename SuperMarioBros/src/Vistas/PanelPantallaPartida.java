@@ -32,6 +32,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	protected ObserverJugador observer;
 	protected Camara camara;
 	private JScrollPane scrollPane;
+	protected int limiteDerecho = 800;
 
 	private Thread thread;
 	private boolean running;
@@ -190,15 +191,25 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		stop();
 	}
 
-	private void tick() {
+	public void tick() {
 		if (partidaActual != null) {
-			partidaActual.tick();
-			actualizarCamara();
+			partidaActual.tick(this); // Asegúrate de que esta línea se está ejecutando correctamente
+			actualizarCamara(); // Mueve la cámara después de actualizar el estado del jugador y enemigos
 		}
 	}
 
 	public Partida getPartidaActual() {
 		return partidaActual;
+	}
+
+	public int getLimiteDerecho() {
+		// El límite derecho es el ancho total del panelPartida
+		return panelPartida.getWidth();
+	}
+
+	public int getLimiteIzquierdo() {
+		// El límite izquierdo es 0 (el inicio del nivel)
+		return 0;
 	}
 
 }

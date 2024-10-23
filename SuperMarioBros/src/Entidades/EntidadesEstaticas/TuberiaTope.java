@@ -14,6 +14,7 @@ public class TuberiaTope extends EntidadEstatica {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
+
 		fabrica = factory;
 	}
 

@@ -3,15 +3,16 @@ package Entidades.EntidadesDinamicas.Enemigos;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
+import Juego.Partida;
 
 public class KoopaTroopa extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
-	
-	public KoopaTroopa(Sprite sprite, int x, int y, AbstractFactory factory) {
-		super(sprite, x, y);
+
+	public KoopaTroopa(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
+		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
@@ -19,7 +20,7 @@ public class KoopaTroopa extends Enemigo {
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Enemigos/KoopaTroopa.png");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/KoopaTroopa.png");
 	}
 
 	@Override
@@ -34,5 +35,9 @@ public class KoopaTroopa extends Enemigo {
 
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
 	}
 }

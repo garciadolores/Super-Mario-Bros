@@ -17,7 +17,7 @@ public class Estrella extends PowerUp implements Visitor {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
-		fabrica = factory;	
+		fabrica = factory;
 	}
 
 	@Override
@@ -32,6 +32,10 @@ public class Estrella extends PowerUp implements Visitor {
 
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
 	}
 
 	@Override

@@ -3,23 +3,26 @@ package Entidades.EntidadesDinamicas.Enemigos;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
+import Juego.Partida;
 
 public class PiranhaPlant extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
-	
-	public PiranhaPlant(Sprite sprite, int x, int y, AbstractFactory factory) {
-		super(sprite, x, y);
+
+	public PiranhaPlant(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
+		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
+		velocidadY = 0; 
+		posicionInicial = y;
 		fabrica = factory;
 	}
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Enemigos/PiranhaPlant.png");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/PiranhaPlant.png");
 	}
 
 	@Override
@@ -34,5 +37,34 @@ public class PiranhaPlant extends Enemigo {
 
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
+	}
+	
+	public void tick() {
+		// Mover en base a la velocidad y la dirección
+		cambiarDireccion();
+		
+		posicionY += (int)velocidadY;
+		this.observer.actualizar();
+	}
+	
+	public void cambiarDireccion() {
+		//aceleracion
+		float delta = 0.03f;
+		
+		
+		//Llega al tope y baja
+		if(posicionY == posicionInicial) {
+			velocidadY += delta;
+		}
+		//Llega al fondo y sube
+		if(posicionY == posicionInicial + alto) {
+			velocidadY -= delta;
+			System.out.println("Cambio de velocidad "+velocidadY);
+		}
+
 	}
 }

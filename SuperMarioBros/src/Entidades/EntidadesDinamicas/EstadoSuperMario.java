@@ -8,9 +8,9 @@ import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
 import Fabricas.Sprite;
 
 public class EstadoSuperMario implements Jugador.EstadosMario {
-	
+
 	private Jugador jugador;
-	
+
 	public EstadoSuperMario(Jugador jugador) {
 		this.jugador = jugador;
 	}
@@ -47,7 +47,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void setSpriteMoviendoseADerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioDerecha.gif"));
 	}
-	
+
 	public void setSpriteEstaticoDerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioDerecha.png"));
 	}

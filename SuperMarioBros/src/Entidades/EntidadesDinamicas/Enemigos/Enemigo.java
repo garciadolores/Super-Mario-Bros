@@ -1,12 +1,9 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
-import java.awt.Rectangle;
 import Entidades.EntidadesDinamicas.EntidadDinamica;
-import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.Sprite;
 import Juego.Partida;
-import Vistas.Observer;
-import Vistas.PanelPantallaPartida;
+import java.awt.Rectangle;
 
 public abstract class Enemigo extends EntidadDinamica {
 
@@ -61,9 +58,8 @@ public abstract class Enemigo extends EntidadDinamica {
 	}
 
 	public void gravedad() {
-		if (!estaEnElSuelo()) {
-			setVelY(velocidadY + 0.5f);
-		}
+		setVelY(velocidadY + 0.5f);
+		
 	}
 
 	public boolean estaEnElSuelo() {
@@ -75,28 +71,17 @@ public abstract class Enemigo extends EntidadDinamica {
 		// Mover en base a la velocidad y la dirección
 		posicionX += velocidadX;
 		posicionY += velocidadY;
-
-		// // Detectar colisiones con los límites del nivel
-		// if (haColisionadoConLadoDerecho() || haColisionadoConLadoIzquierdo()) {
-		// cambiarDireccion();
-		// }
+		partida.detectarColisionesEnemigosBloques();
 		// Aplicar gravedad si no está en el suelo
-		// gravedad();
+		gravedad();
 
 		// Actualizar observadores (UI, etc.)
-		// this.observer.actualizar();
+		//this.observer.actualizar();
 	}
 
-	// public boolean haColisionadoConLadoDerecho(PanelPantallaPartida panel) {
-	// Límite derecho del nivel es el ancho total del panelPartida
-	// return (posicionX >= panel.getLimiteDerecho() - ancho);
-	// }
+	public abstract void cambiarDireccion();
 
-	// public boolean haColisionadoConLadoIzquierdo(PanelPantallaPartida panel) {
-	// Límite izquierdo es 0
-	// return (posicionX <= panel.getLimiteIzquierdo());
-	// }
-
+        @Override
 	public Rectangle getBounds() {
 		return new Rectangle((int) (getPosX() + ancho / 2 - ancho / 4),
 				(int) (getPosY() + alto / 2),

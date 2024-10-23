@@ -4,16 +4,12 @@ import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
-import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
-import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
-import java.util.List;
-import Comportamiento.Visitor;
 
 public class Jugador extends EntidadDinamica implements EntidadJugador {
 	
@@ -182,7 +178,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		this.observer.actualizar();
 		partida.detectarColisionesEstaticas();
 		partida.detectarColisionesPowerUp();
-		// Hasta que no este implementada las colisiones no hay gravedad
 		gravedad();
 	}
 

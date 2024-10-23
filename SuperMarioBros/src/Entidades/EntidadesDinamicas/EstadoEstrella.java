@@ -17,48 +17,48 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 
 	@Override
 	public void consumirEstrella(Estrella estrella) {
-		jugador.setSpriteInvencible();
+		jugador.sumarPuntos(35);
 	}
 
 	@Override
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
-		jugador.setSpriteSuperMario();
+		jugador.sumarPuntos(50);
 	}
 
 	@Override
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
-		// TODO Auto-generated method stub
-		
+		jugador.sumarVida();
+		jugador.sumarPuntos(100);
 	}
 
 	@Override
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
-		// TODO Auto-generated method stub
-		
+		jugador.sumarPuntos(30);
 	}
 
 	@Override
 	public void consumirMoneda(Moneda moneda) {
-		// TODO Auto-generated method stub
-		
+		jugador.sumarMoneda();
+		jugador.sumarPuntos(5);
 	}
 
 	public void setSpriteMoviendoseADerecha() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioDerechaInvencible.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioDerechaInvencible.gif"));
 	}
 	
 	public void setSpriteEstaticoDerecha() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioInvencible.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencible.gif"));
 	}
 
 	public void setSpriteMoviendoseAIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioIzquierdaInvencible.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioIzquierdaInvencible.gif"));
 	}
 
 	public void setSpriteEstaticoIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioInvencibleIzquierdaEstatico.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleIzquierdaEstatico.gif"));
 	}
 
-
-
+	public void setSpriteSaltando() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencible.gif"));
+	}
 }

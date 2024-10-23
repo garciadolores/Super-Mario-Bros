@@ -81,14 +81,11 @@ public abstract class Entidad implements EntidadLogica {
 							alto-10);
 	}
 
-	private void showBounds(Graphics g){
-		Graphics2D g2d = (Graphics2D) g;
-
-		g.setColor(Color.RED);
-		g2d.draw(getBounds());
-		g2d.draw(getBoundsTop());
-		g2d.draw(getBoundsRight());
-		g2d.draw(getBoundsLeft());
+	public int getAncho() {
+		return ancho;
 	}
-
+	
+	public int getAlto() {
+		return alto;
+	}
 }

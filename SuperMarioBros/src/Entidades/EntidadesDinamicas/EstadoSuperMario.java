@@ -17,46 +17,50 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 
 	@Override
 	public void consumirEstrella(Estrella estrella) {
-		jugador.setSpriteInvencible();
+		jugador.cambiarEstado(new EstadoEstrella(jugador));
+		jugador.sumarPuntos(30);
 	}
 
 	@Override
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
-		jugador.setSpriteSuperMario();
+		jugador.sumarPuntos(50);
 	}
 
 	@Override
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
-		// TODO Auto-generated method stub
-		
+		jugador.sumarVida();
+		jugador.sumarPuntos(100);
 	}
 
 	@Override
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
-		// TODO Auto-generated method stub
-		
+		jugador.cambiarEstado(new EstadoFlorDeFuego(jugador));
+		jugador.sumarPuntos(30);
 	}
 
 	@Override
 	public void consumirMoneda(Moneda moneda) {
-		// TODO Auto-generated method stub
-		
+		jugador.sumarMoneda();
+		jugador.sumarPuntos(5);
 	}
 
 	public void setSpriteMoviendoseADerecha() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Mario.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioDerecha.gif"));
 	}
 	
 	public void setSpriteEstaticoDerecha() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioInvencible.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioDerecha.png"));
 	}
 
 	public void setSpriteMoviendoseAIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioIzquierdaInvencible.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioIzquierda.gif"));
 	}
 
 	public void setSpriteEstaticoIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/MarioInvencibleIzquierdaEstatico.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioIzquierda.png"));
 	}
 
+	public void setSpriteSaltando() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioSaltandoDerecha.png"));
+	}
 }

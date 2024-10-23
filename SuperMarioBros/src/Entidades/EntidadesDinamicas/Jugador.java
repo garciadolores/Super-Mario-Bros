@@ -11,15 +11,12 @@ import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.Partida;
 import Vistas.Observer;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.util.List;
+import Comportamiento.Visitor;
 
 public class Jugador extends EntidadDinamica implements EntidadJugador {
-
-	protected int puntaje;
+	
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -29,15 +26,19 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	protected boolean enElAire = false;
 	protected boolean enElSuelo = false;
 	protected EstadosMario estado;
+	protected int vidas;
+	protected int monedas;
+	protected int puntos;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
-		puntaje = 0;
-		// alturaSuelo = y;
 		this.partida = partida;
 		this.estado = new EstadoMarioNormal(this);
+		vidas = 3;
+		monedas = 0;
+		puntos = 0;
 	}
 
 	public interface EstadosMario {
@@ -52,13 +53,15 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 		void consumirMoneda(Moneda moneda);
 
-		void actualizarSpriteDerecha();
+		void setSpriteMoviendoseADerecha();
 
-		void actualizarSpriteEstaticoDerecha();
+		void setSpriteMoviendoseAIzquierda();
 
-		void actualizarSpriteIzquierda();
+		void setSpriteEstaticoDerecha();
 
-		void actualizarSpriteEstaticoIzquierda();
+		void setSpriteEstaticoIzquierda();
+
+		void setSpriteSaltando();
 	}
 
 	public EstadosMario getEstado() {
@@ -97,10 +100,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		return posicionY;
 	}
 
-	public int getPuntaje() {
-		return puntaje;
-	}
-
 	public int getVelocidadX() {
 		return velocidadX;
 	}
@@ -117,12 +116,40 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		velocidadY = velY;
 	}
 
-	public void setSprite(Sprite sprite){
+	public void setSprite(Sprite sprite) {
 		this.sprite = sprite;
 	}
-
+	
 	public Sprite getSprite() {
 		return sprite;
+	}
+	
+	public int getVidas() {
+		return vidas;
+	}
+	
+	public void sumarVida() {
+		vidas++;
+	}
+	
+	public int getMonedas() {
+		return monedas;
+	}
+	
+	public void sumarMoneda() {
+		monedas++;
+	}
+	
+	public void sumarPuntos(int suma) {
+		puntos += suma;
+	}
+	
+	public int getPuntos() {
+		return puntos;
+	}
+	
+	public void restarPuntos(int resta) {
+		puntos -= resta;
 	}
 
 	public void gravedad() {
@@ -148,53 +175,13 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public Observer getObserver() {
 		return observer;
 	}
-
-	public void setSpriteDerecha() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/derecha.gif");
-	}
-
-	public void setSpriteSuperMario() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/TransformacionASuperMario.gif");
-	}
-
-	public void setSpriteInvencible() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioInvencible.gif");
-	}
-
-	public void setSpriteEstaticoDerecha() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioDerecha.png");
-	}
-
-	public void setSpriteIzquierda() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/izquierda.gif");
-	}
-
-	public void setSpriteEstaticoIzquierda() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioIzquierda.png");
-	}
-
-	public void setSpriteSaltando() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioSaltando.png");
-	}
-
-	public void setSpriteDerechaInvencible() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioDerechaInvencible.gif");
-	}
-
-	public void setSpriteIzquierdaInvencible() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioIzquierdaInvencible.gif");
-	}
-
-	public void setSprieInvencibleIzquierdaEstatico() {
-		sprite = new Sprite("/ImagenesEntidades/Mario/MarioInvencibleIzquierdaEstatico.gif");
-	}
-
+	
 	public void tick() {
 		posicionX = (getVelocidadX() + posicionX);
 		posicionY = (int) (getVelocidadY() + posicionY);
 		this.observer.actualizar();
-		detectarColisionesEstaticas();
-		detectarColisionesDinamicas();
+		partida.detectarColisionesEstaticas();
+		partida.detectarColisionesPowerUp();
 		// Hasta que no este implementada las colisiones no hay gravedad
 		gravedad();
 	}
@@ -206,12 +193,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public void setPosY(float pos) {
 		posicionY = pos;
-	}
-
-	public void render(Graphics g) {
-		g.setColor(Color.RED);
-		g.fillRect((int) getPosX(), (int) getPosY(), ancho, alto);
-		showBounds(g);
 	}
 
 	public Rectangle getBounds() {
@@ -247,68 +228,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 				(int) posicionY + (alto / 2),
 				16,
 				alto / 2);
-	}
-
-	private void showBounds(Graphics g) {
-		Graphics2D g2d = (Graphics2D) g;
-
-		g.setColor(Color.RED);
-		g2d.draw(getBounds());
-		g2d.draw(getBoundsTop());
-		g2d.draw(getBoundsRight());
-		g2d.draw(getBoundsLeft());
-	}
-
-	public synchronized void detectarColisionesEstaticas() {
-		List<EntidadEstatica> bloques = partida.getBloques();
-
-		for (EntidadEstatica bloque : bloques) {
-			if (this.getBoundsRight().intersects(bloque.getBoundsLeft())) {
-				this.setPosX(bloque.getPosX() - ancho);
-			}
-
-			if (this.getBoundsLeft().intersects(bloque.getBoundsRight())) {
-				this.setPosX(bloque.getPosX() + ancho);
-			}
-
-			if (this.getBoundsBottom().intersects(bloque.getBoundsTop())) {
-				this.setPosY(bloque.getPosY() - alto);
-				velocidadY = 0;
-				this.setPosY(bloque.getPosY() - 32);
-				enElSuelo = true;
-				enElAire = false;
-			}
-
-			if (this.getBoundsTop().intersects(bloque.getBoundsBottom())) {
-				this.setPosY(bloque.getPosY() + alto);
-				velocidadY = 0;
-				this.setPosY((int) bloque.getPosY() + 32);
-			}
-		}
-	}
-
-	public synchronized void detectarColisionesDinamicas() {
-		List<PowerUp> powerUps = partida.getPowerUps();
-
-		for (PowerUp power : powerUps) {
-			if (this.getBoundsRight().intersects(power.getBoundsLeft())) {
-				power.visitar(this);
-			}
-
-			if (this.getBoundsLeft().intersects(power.getBoundsRight())) {
-				// this.setPosX(power.getPosX() + 32 );
-			}
-
-			if (this.getBoundsBottom().intersects(power.getBoundsTop())) {
-				this.setPosY(power.getPosY() - 32);
-
-			}
-
-			if (this.getBoundsTop().intersects(power.getBoundsBottom())) {
-				this.setPosY(power.getPosY() + 32);
-
-			}
-		}
 	}
 
 	public void setPartida(Partida partida) {

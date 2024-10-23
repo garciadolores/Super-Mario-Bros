@@ -1,13 +1,12 @@
 package Juego;
 
 import java.util.LinkedList;
+import java.util.List;
 
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
 import Entidades.EntidadesEstaticas.*;
-import java.awt.Graphics;
-
 
 public class Partida {
 	protected int numero;
@@ -62,12 +61,57 @@ public class Partida {
 	public void tick() {
 		jugador.tick();
 	}
-
-	public void render(Graphics g){
-		jugador.render(g);
-	}
 	
 	public Partida getPartida() {
 		return this;
+	}
+	
+	public synchronized void detectarColisionesEstaticas() {
+	List<EntidadEstatica> bloques = this.getBloques();
+
+	for (EntidadEstatica bloque : bloques) {
+		if (jugador.getBoundsRight().intersects(bloque.getBoundsLeft())) {
+			jugador.setPosX(bloque.getPosX() - jugador.ancho);
+		}
+
+		if (jugador.getBoundsLeft().intersects(bloque.getBoundsRight())) {
+			jugador.setPosX(bloque.getPosX() + jugador.ancho);
+		}
+
+		if (jugador.getBoundsBottom().intersects(bloque.getBoundsTop())) {
+			jugador.setPosY(bloque.getPosY() - jugador.alto);
+			jugador.setVelY(0);
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(bloque.getBoundsBottom())) {
+			jugador.setPosY(bloque.getPosY() + jugador.alto);
+			jugador.setVelY(0);
+		}
+	}
+	}
+	
+	public synchronized void detectarColisionesPowerUp() {
+		List<PowerUp> powerUps = this.getPowerUps();
+
+		for (PowerUp power : powerUps) {
+			if (jugador.getBoundsRight().intersects(power.getBoundsLeft())) {
+				power.visitar(jugador);
+			}
+
+			if (jugador.getBoundsLeft().intersects(power.getBoundsRight())) {
+				// this.setPosX(power.getPosX() + 32 );
+			}
+
+			if (jugador.getBoundsBottom().intersects(power.getBoundsTop())) {
+				jugador.setPosY(power.getPosY() - jugador.getAlto());
+
+			}
+
+			if (jugador.getBoundsTop().intersects(power.getBoundsBottom())) {
+				jugador.setPosY(power.getPosY() + jugador.getAlto());
+
+			}
+		}
 	}
 }

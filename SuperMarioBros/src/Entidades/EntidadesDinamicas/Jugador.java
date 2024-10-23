@@ -11,17 +11,12 @@ import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.Partida;
 import Vistas.Observer;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.util.List;
-
 import Comportamiento.Visitor;
 
 public class Jugador extends EntidadDinamica implements EntidadJugador {
-
-	protected int puntaje;
+	
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -39,7 +34,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
-		puntaje = 0;
 		this.partida = partida;
 		this.estado = new EstadoMarioNormal(this);
 		vidas = 3;
@@ -106,10 +100,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		return posicionY;
 	}
 
-	public int getPuntaje() {
-		return puntaje;
-	}
-
 	public int getVelocidadX() {
 		return velocidadX;
 	}
@@ -154,6 +144,10 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		puntos += suma;
 	}
 	
+	public int getPuntos() {
+		return puntos;
+	}
+	
 	public void restarPuntos(int resta) {
 		puntos -= resta;
 	}
@@ -186,8 +180,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		posicionX = (getVelocidadX() + posicionX);
 		posicionY = (int) (getVelocidadY() + posicionY);
 		this.observer.actualizar();
-		detectarColisionesEstaticas();
-		detectarColisionesPowerUp();
+		partida.detectarColisionesEstaticas();
+		partida.detectarColisionesPowerUp();
 		// Hasta que no este implementada las colisiones no hay gravedad
 		gravedad();
 	}
@@ -199,12 +193,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public void setPosY(float pos) {
 		posicionY = pos;
-	}
-
-	public void render(Graphics g) {
-		g.setColor(Color.RED);
-		g.fillRect((int) getPosX(), (int) getPosY(), ancho, alto);
-		showBounds(g);
 	}
 
 	public Rectangle getBounds() {
@@ -240,66 +228,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 				(int) posicionY + (alto / 2),
 				16,
 				alto / 2);
-	}
-
-	private void showBounds(Graphics g) {
-		Graphics2D g2d = (Graphics2D) g;
-
-		g.setColor(Color.RED);
-		g2d.draw(getBounds());
-		g2d.draw(getBoundsTop());
-		g2d.draw(getBoundsRight());
-		g2d.draw(getBoundsLeft());
-	}
-
-	public synchronized void detectarColisionesEstaticas() {
-		List<EntidadEstatica> bloques = partida.getBloques();
-
-		for (EntidadEstatica bloque : bloques) {
-			if (this.getBoundsRight().intersects(bloque.getBoundsLeft())) {
-				this.setPosX(bloque.getPosX() - ancho);
-			}
-
-			if (this.getBoundsLeft().intersects(bloque.getBoundsRight())) {
-				this.setPosX(bloque.getPosX() + ancho);
-			}
-
-			if (this.getBoundsBottom().intersects(bloque.getBoundsTop())) {
-				this.setPosY(bloque.getPosY() - alto);
-				velocidadY = 0;
-				enElSuelo = true;
-				enElAire = false;
-			}
-
-			if (this.getBoundsTop().intersects(bloque.getBoundsBottom())) {
-				this.setPosY(bloque.getPosY() + alto);
-				velocidadY = 0;
-			}
-		}
-	}
-
-	public synchronized void detectarColisionesPowerUp() {
-		List<PowerUp> powerUps = partida.getPowerUps();
-
-		for (PowerUp power : powerUps) {
-			if (this.getBoundsRight().intersects(power.getBoundsLeft())) {
-				power.visitar(this);
-			}
-
-			if (this.getBoundsLeft().intersects(power.getBoundsRight())) {
-				// this.setPosX(power.getPosX() + 32 );
-			}
-
-			if (this.getBoundsBottom().intersects(power.getBoundsTop())) {
-				this.setPosY(power.getPosY() - 32);
-
-			}
-
-			if (this.getBoundsTop().intersects(power.getBoundsBottom())) {
-				this.setPosY(power.getPosY() + 32);
-
-			}
-		}
 	}
 
 	public void setPartida(Partida partida) {

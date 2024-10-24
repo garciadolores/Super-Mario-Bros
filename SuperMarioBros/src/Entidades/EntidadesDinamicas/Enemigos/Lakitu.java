@@ -10,12 +10,16 @@ public class Lakitu extends Enemigo {
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
+	private boolean enRango;
+	private int contador = 0;
 
 	public Lakitu(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
+		velocidadX=-4;
+		enRango = false;
 	}
 
 	@Override
@@ -40,4 +44,67 @@ public class Lakitu extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
+	
+	public void tick() {
+		//controla si esta en el rango del jugador
+		entraEnRango();
+		
+		if(enRango) {
+			//cambia el comportamiento 
+			cambiarMovimiento();
+			
+			//corrige moviemiento en los margenes
+			if(posicionX < partida.getJugador().getPosicionX() - 200 - 32) {
+				posicionX = partida.getJugador().getPosicionX() - 200 - 32;
+			}else if(posicionX > partida.getJugador().getPosicionX() + 200 - 32) {
+				posicionX = partida.getJugador().getPosicionX() + 200 - 32;				
+			}
+			
+			//modificacion de velocidad respecto a la del jugador
+			//permite una posicion predecible
+			posicionX += velocidadX + (partida.getJugador().getVelocidadX() * 0.5f);
+			
+			//permite un bucle el el cual se aparece un spiny
+			if(contador < 500 ) {
+				contador++;
+			}else {
+				//reinicia el contador, genera un spiny
+				contador = 0;
+				Spiny nuevoSpiny = new Spiny(sprite, posicionX, (int)posicionY, partida, fabrica);
+				nuevoSpiny.registrarObserver(getObserver());
+				partida.agregarEnemigoALista(nuevoSpiny);
+				System.out.println("crea un spiny---- Lakitu");
+			}
+			
+		}else {
+			//movimiento dado para cuando no esta en el rango
+			posicionX += velocidadX;
+		}
+		
+		this.observer.actualizar();
+	}
+	
+	public void cambiarMovimiento() {
+		
+		int rango = 200;
+		int posJugador = partida.getJugador().getPosicionX();
+		
+		int recorrido = Math.abs(posJugador - posicionX - ancho);
+		
+
+		if (recorrido >= rango) {
+			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
+		}
+	}
+	
+	
+	
+	private void entraEnRango() {
+		
+		if(posicionX < partida.getJugador().getPosicionX()) {
+			enRango = true;
+		}
+		
+	} 
+	//----------------|-----------------------x-----------------------|---------
 }

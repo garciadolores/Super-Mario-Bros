@@ -6,6 +6,8 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
 import Entidades.EntidadesEstaticas.*;
+import Vistas.Observer;
+import Vistas.ObserverEntidades;
 import Vistas.PanelPantallaPartida;
 
 import java.awt.Graphics;
@@ -16,6 +18,8 @@ public class Partida {
 	protected LinkedList<PowerUp> powerUps;
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
+	
+	private Enemigo enemigoEncolado;
 
 	public Partida() {
 		powerUps = new LinkedList<PowerUp>();
@@ -68,6 +72,11 @@ public class Partida {
 		for (Enemigo enemigo : enemigos) {
 			enemigo.tick(); // Pasar el panel a tick() de los enemigos
 		}
+		if(enemigoEncolado != null) {
+			agregarEnemigo(enemigoEncolado);
+			
+			enemigoEncolado = null;
+		}
 	}
 
 	public void render(Graphics g) {
@@ -76,6 +85,11 @@ public class Partida {
 
 	public Partida getPartida() {
 		return this;
+	}
+	
+	public void agregarEnemigoALista(Enemigo enem) {
+		enemigoEncolado = enem;
+		
 	}
 
 }

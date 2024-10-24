@@ -25,7 +25,7 @@ public abstract class EntidadEstatica extends Entidad{
 	}
 
 	public Rectangle getBounds(){
-		return new Rectangle((int)(getPosX() ),
+		return new Rectangle((int)getPosX(),
 		 					(int)(getPosY() ),
 							ancho,
 		   					alto);

@@ -4,8 +4,8 @@ import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
 
-public class Bandera extends EntidadEstatica{
-	
+public class Bandera extends EntidadEstatica {
+
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -16,12 +16,12 @@ public class Bandera extends EntidadEstatica{
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
-		
+
 	}
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Bloques/Bandera.png");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Bloques/Bandera.png");
 	}
 
 	@Override
@@ -36,5 +36,9 @@ public class Bandera extends EntidadEstatica{
 
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
 	}
 }

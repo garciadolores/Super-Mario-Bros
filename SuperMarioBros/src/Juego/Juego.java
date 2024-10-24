@@ -2,7 +2,6 @@ package Juego;
 
 import java.awt.EventQueue;
 import java.util.List;
-import javax.swing.JFrame;
 import Comportamiento.GeneradorNivel;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
@@ -14,6 +13,7 @@ import Vistas.ControladorVistas;
 import java.util.ArrayList;
 import Vistas.Observer;
 import Vistas.ObserverJugador;
+//import java.awt.Rectangle;
 
 public class Juego {
 	
@@ -64,7 +64,6 @@ public class Juego {
 			entidad.registrarObserver(observer);
 		}
 	}
-
 	
 	public static void main(String [] args) {
 		EventQueue.invokeLater(new Runnable() {

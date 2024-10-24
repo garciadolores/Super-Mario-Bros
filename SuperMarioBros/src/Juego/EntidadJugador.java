@@ -13,11 +13,6 @@ public interface EntidadJugador extends EntidadLogica{
     @Override
 	public float getPosY();
 	public void setPosX(int pos);
-	public void setSpriteDerecha();
-	public void setSpriteEstaticoDerecha();
-	public void setSpriteIzquierda();
-	public void setSpriteEstaticoIzquierda();
-	public void setSpriteSaltando();
     public void tick();
     public void render(Graphics g);
 }

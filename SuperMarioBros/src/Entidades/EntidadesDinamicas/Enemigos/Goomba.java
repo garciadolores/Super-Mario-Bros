@@ -3,15 +3,16 @@ package Entidades.EntidadesDinamicas.Enemigos;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
+import Juego.Partida;
 
-public class Goomba extends Enemigo{
+public class Goomba extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
-	
-	public Goomba(Sprite sprite, int x, int y, AbstractFactory factory) {
-		super(sprite, x, y);
+
+	public Goomba(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
+		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
@@ -19,7 +20,7 @@ public class Goomba extends Enemigo{
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Enemigos/Goomba.png");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Goomba.png");
 	}
 
 	@Override
@@ -32,7 +33,32 @@ public class Goomba extends Enemigo{
 		return posicionY;
 	}
 
+	public void tick() {
+		// Mover en base a la velocidad y la dirección
+		cambiarDireccion();
+		posicionX += velocidadX;
+		posicionY += velocidadY;
+
+		// Actualizar observadores (UI, etc.)
+		this.observer.actualizar();
+	}
+
+	public void cambiarDireccion() {
+		int rango = 32;
+		int recorrido = Math.abs(posicionInicial - posicionX);
+
+		if (recorrido > rango) {
+			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
+		}
+
+	}
+
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
+
+	public Observer getObserver() {
+		return observer;
+	}
+
 }

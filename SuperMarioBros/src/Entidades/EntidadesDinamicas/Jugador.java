@@ -16,7 +16,7 @@ import java.util.List;
 import Comportamiento.Visitor;
 
 public class Jugador extends EntidadDinamica implements EntidadJugador {
-	
+
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -119,35 +119,35 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public void setSprite(Sprite sprite) {
 		this.sprite = sprite;
 	}
-	
+
 	public Sprite getSprite() {
 		return sprite;
 	}
-	
+
 	public int getVidas() {
 		return vidas;
 	}
-	
+
 	public void sumarVida() {
 		vidas++;
 	}
-	
+
 	public int getMonedas() {
 		return monedas;
 	}
-	
+
 	public void sumarMoneda() {
 		monedas++;
 	}
-	
+
 	public void sumarPuntos(int suma) {
 		puntos += suma;
 	}
-	
+
 	public int getPuntos() {
 		return puntos;
 	}
-	
+
 	public void restarPuntos(int resta) {
 		puntos -= resta;
 	}
@@ -175,7 +175,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public Observer getObserver() {
 		return observer;
 	}
-	
+
 	public void tick() {
 		posicionX = (getVelocidadX() + posicionX);
 		posicionY = (int) (getVelocidadY() + posicionY);
@@ -240,5 +240,10 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public void cambiarEstado(EstadosMario estado) {
 		this.estado = estado;
+	}
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
 	}
 }

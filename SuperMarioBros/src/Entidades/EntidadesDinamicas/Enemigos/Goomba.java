@@ -61,4 +61,9 @@ public class Goomba extends Enemigo {
 		return observer;
 	}
 
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
+
 }

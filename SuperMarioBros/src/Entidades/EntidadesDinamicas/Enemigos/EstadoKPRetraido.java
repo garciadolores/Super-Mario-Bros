@@ -25,8 +25,10 @@ public class EstadoKPRetraido implements KoopaTroopa.EstadosKoopaTroopa {
 
     }
 
-    public void setSpriteRetraido() {
-        koopaTroopa.setSprite(new Sprite("/ImagenesEntidades/Mario/EstadosKP/KPRetraido.png"));
+    public String stringSprite() {
+
+        return "KPRetraido.gif";
+
     }
 
 }

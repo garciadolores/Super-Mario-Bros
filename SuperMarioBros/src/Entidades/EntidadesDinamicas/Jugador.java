@@ -21,7 +21,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	protected Partida partida;
 	protected boolean enElAire = false;
 	protected boolean enElSuelo = false;
-	protected EstadosMario estado;
+	protected EstadosMario estadoActual;
+	protected EstadosMario estadoAnterior;
 	protected int vidas;
 	protected int monedas;
 	protected int puntos;
@@ -31,7 +32,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		posicionX = x;
 		posicionY = y;
 		this.partida = partida;
-		this.estado = new EstadoMarioNormal(this);
+		this.estadoActual = new EstadoMarioNormal(this);
 		vidas = 3;
 		monedas = 0;
 		puntos = 0;
@@ -58,30 +59,37 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		void setSpriteEstaticoIzquierda();
 
 		void setSpriteSaltando();
+
+		void setSpriteSaltandoIzquierda();
+
 	}
 
-	public EstadosMario getEstado() {
-		return estado;
+	public EstadosMario getEstadoActual() {
+		return estadoActual;
+	}
+	
+	public EstadosMario getEstadoAnterior() {
+		return estadoAnterior;
 	}
 
 	public void serAfectadoPowerUp(Estrella estrella) {
-		estado.consumirEstrella(estrella);
+		estadoActual.consumirEstrella(estrella);
 	}
 
 	public void serAfectadoPowerUp(SuperChampinon superChampi) {
-		estado.consumirSuperChampinon(superChampi);
+		estadoActual.consumirSuperChampinon(superChampi);
 	}
 
 	public void serAfectadoPowerUp(ChampinonVerde champiVerde) {
-		estado.consumirChampinonVerde(champiVerde);
+		estadoActual.consumirChampinonVerde(champiVerde);
 	}
 
 	public void serAfectadoPowerUp(FlorDeFuego flor) {
-		estado.consumirFlorDeFuego(flor);
+		estadoActual.consumirFlorDeFuego(flor);
 	}
 
 	public void serAfectadoPowerUp(Moneda moneda) {
-		estado.consumirMoneda(moneda);
+		estadoActual.consumirMoneda(moneda);
 	}
 
 	public void registrarObserver(Observer observerJugador) {
@@ -94,6 +102,14 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public float getPosY() {
 		return posicionY;
+	}
+	
+	public void cambiarAncho(int a) {
+		ancho = a;
+	}
+	
+	public void cambiarAlto(int a) {
+		alto = a;
 	}
 
 	public int getVelocidadX() {
@@ -233,8 +249,9 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		return posicionX;
 	}
 
-	public void cambiarEstado(EstadosMario estado) {
-		this.estado = estado;
+	public void cambiarEstadoActual(EstadosMario est) {
+		estadoAnterior = estadoActual;
+		estadoActual = est;
 	}
 
 	@Override

@@ -12,33 +12,36 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	private Jugador jugador;
 
 	public EstadoSuperMario(Jugador jugador) {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/TransformacionASuperMario.gif"));
 		this.jugador = jugador;
 	}
 
-	@Override
+	
 	public void consumirEstrella(Estrella estrella) {
-		jugador.cambiarEstado(new EstadoEstrella(jugador));
+		jugador.cambiarEstadoActual(new EstadoSuperMarioInvencible(jugador));
 		jugador.sumarPuntos(30);
+		
 	}
 
-	@Override
+	
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
 		jugador.sumarPuntos(50);
 	}
 
-	@Override
+	
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarVida();
 		jugador.sumarPuntos(100);
 	}
 
-	@Override
+	
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
-		jugador.cambiarEstado(new EstadoFlorDeFuego(jugador));
+		jugador.cambiarEstadoActual(new EstadoFlorDeFuego(jugador));
+		jugador.cambiarAlto(59);
+		jugador.cambiarAncho(36);
 		jugador.sumarPuntos(30);
 	}
 
-	@Override
 	public void consumirMoneda(Moneda moneda) {
 		jugador.sumarMoneda();
 		jugador.sumarPuntos(5);
@@ -62,5 +65,10 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 
 	public void setSpriteSaltando() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioSaltandoDerecha.png"));
+	}
+
+	@Override
+	public void setSpriteSaltandoIzquierda() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioSaltandoIzquierda.png"));
 	}
 }

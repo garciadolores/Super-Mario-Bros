@@ -10,7 +10,6 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
 
     public EstadoKPNormal(KoopaTroopa koopaTroopa) {
         this.koopaTroopa = koopaTroopa;
-        // koopaTroopa.tick();
     }
 
     @Override
@@ -19,12 +18,6 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
         cambiarDireccion();
         koopaTroopa.posicionX += koopaTroopa.velocidadX;
         koopaTroopa.posicionY += koopaTroopa.velocidadY;
-
-        if (koopaTroopa.getVelocidadX() > 0) {
-            setSpriteMoviendoseADerecha();
-        } else {
-            setSpriteMoviendoseAIzquierda();
-        }
 
         // Actualizar observadores (UI, etc.)
         koopaTroopa.getObserver().actualizar();
@@ -42,11 +35,12 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
 
     }
 
-    public void setSpriteMoviendoseADerecha() {
-        koopaTroopa.setSprite(new Sprite("/ImagenesEntidades/Mario/EstadosKP/KPMoviendoseADerecha.gif"));
-    }
+    public String stringSprite() {
+        if (koopaTroopa.velocidadX == 1) {
+            return "KPMoviendoseADerecha.gif";
 
-    public void setSpriteMoviendoseAIzquierda() {
-        koopaTroopa.setSprite(new Sprite("/ImagenesEntidades/Mario/EstadosKP/KPMoviendoseAIzquierda.gif"));
+        } else {
+            return "KPMoviendoseAIzquierda.gif";
+        }
     }
 }

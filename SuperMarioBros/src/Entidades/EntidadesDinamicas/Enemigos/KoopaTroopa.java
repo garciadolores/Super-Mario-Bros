@@ -59,15 +59,10 @@ public class KoopaTroopa extends Enemigo {
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
-
 	}
 
 	public void tick() {
 		estado.tick();
 	}
-
-	// public void registrarObserver(Observer observerEntidad) {
-	// observer = observerEntidad;
-	// }
 
 }

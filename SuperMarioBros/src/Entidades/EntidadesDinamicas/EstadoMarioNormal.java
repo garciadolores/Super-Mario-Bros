@@ -15,37 +15,41 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		this.jugador = jugador;
 	}
 
-	@Override
+	
 	public void consumirEstrella(Estrella estrella) {
-		jugador.cambiarEstado(new EstadoEstrella(jugador));
+		jugador.cambiarEstadoActual(new EstadoEstrella(jugador));
 		jugador.sumarPuntos(20);
 	}
 
-	@Override
+	
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
-		jugador.cambiarEstado(new EstadoSuperMario(jugador));
+		jugador.cambiarEstadoActual(new EstadoSuperMario(jugador));
+		jugador.cambiarAlto(59);
+		jugador.cambiarAncho(36);
 		jugador.sumarPuntos(10);
 	}
 
-	@Override
+	
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarVida();
 		jugador.sumarPuntos(100);
 	}
 
-	@Override
+	
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
-		jugador.cambiarEstado(new EstadoFlorDeFuego(jugador));
+		jugador.cambiarEstadoActual(new EstadoFlorDeFuego(jugador));
+		jugador.cambiarAlto(59);
+		jugador.cambiarAncho(36);
 		jugador.sumarPuntos(5);
 	}
 	
-	@Override
+	
 	public void consumirMoneda(Moneda moneda) {
 		jugador.sumarMoneda();
 		jugador.sumarPuntos(5);
 	}
 
-	@Override
+	
 	public void setSpriteMoviendoseADerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/derecha.gif"));
 	}
@@ -64,5 +68,9 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	
 	public void setSpriteSaltando() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioSaltando.png"));
+	}
+	
+	public void setSpriteSaltandoIzquierda() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioSaltandoIzquierda.png"));
 	}
 }

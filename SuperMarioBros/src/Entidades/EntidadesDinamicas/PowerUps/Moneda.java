@@ -45,5 +45,5 @@ public class Moneda extends PowerUp implements Visitor {
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
-	}
+	}	
 }

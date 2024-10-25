@@ -1,5 +1,10 @@
 package Entidades.EntidadesDinamicas;
 
+
+
+import java.util.Timer;
+import java.util.TimerTask;
+
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -8,39 +13,59 @@ import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
 import Fabricas.Sprite;
 
 public class EstadoEstrella implements Jugador.EstadosMario {
-	
-	private Jugador jugador;
-	
-	public EstadoEstrella(Jugador jugador) {
-		this.jugador = jugador;
-	}
 
-	@Override
-	public void consumirEstrella(Estrella estrella) {
-		jugador.sumarPuntos(35);
-	}
+    private Jugador jugador;
+    private Timer timer;
 
-	@Override
-	public void consumirSuperChampinon(SuperChampinon superChampi) {
-		jugador.sumarPuntos(50);
-	}
+    public EstadoEstrella(Jugador jugador) {
+        this.jugador = jugador;
+        iniciarTemporizador();
+    }
 
-	@Override
-	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
-		jugador.sumarVida();
-		jugador.sumarPuntos(100);
-	}
 
-	@Override
-	public void consumirFlorDeFuego(FlorDeFuego flor) {
-		jugador.sumarPuntos(30);
-	}
+    private void iniciarTemporizador() {
+        timer = new Timer();
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+            	cambiarAEstadoAnterior();  
+            }
 
-	@Override
-	public void consumirMoneda(Moneda moneda) {
-		jugador.sumarMoneda();
-		jugador.sumarPuntos(5);
-	}
+			private void cambiarAEstadoAnterior() {
+				jugador.cambiarEstadoActual(jugador.getEstadoAnterior());  // Cambia el estado de Mario a normal
+		        timer.cancel();  // Cancela el temporizador
+		        jugador.getObserver().actualizar();
+				
+			}
+        }, 5000); 
+    }
+
+
+    public void consumirEstrella(Estrella estrella) {
+        jugador.sumarPuntos(35);
+    }
+
+
+    public void consumirSuperChampinon(SuperChampinon superChampi) {
+        jugador.sumarPuntos(50);
+    }
+
+
+    public void consumirChampinonVerde(ChampinonVerde champiVerde) {
+        jugador.sumarVida();
+        jugador.sumarPuntos(100);
+    }
+
+
+    public void consumirFlorDeFuego(FlorDeFuego flor) {
+        jugador.sumarPuntos(30);
+    }
+
+
+    public void consumirMoneda(Moneda moneda) {
+        jugador.sumarMoneda();
+        jugador.sumarPuntos(5);
+    }
 
 	public void setSpriteMoviendoseADerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioDerechaInvencible.gif"));
@@ -59,6 +84,11 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	}
 
 	public void setSpriteSaltando() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencible.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoDerecha.gif"));
+	}
+
+	@Override
+	public void setSpriteSaltandoIzquierda() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
 	}
 }

@@ -1,5 +1,7 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import javax.swing.Spring;
+
 import Entidades.EntidadesDinamicas.EstadoMarioNormal;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
 import Fabricas.AbstractFactory;
@@ -27,15 +29,8 @@ public class KoopaTroopa extends Enemigo {
 
 		void tick();
 
-	}
+		String stringSprite();
 
-	public void setSprite(Sprite sprite) {
-		this.sprite = sprite;
-	}
-
-	@Override
-	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/EstadosKP/KPMoviendoseADerecha.gif");
 	}
 
 	@Override
@@ -48,9 +43,14 @@ public class KoopaTroopa extends Enemigo {
 		return posicionY;
 	}
 
-	// public void registrarObserver(Observer observerEntidad) {
-	// observer = observerEntidad;
-	// }
+	public void setSprite(Sprite sprite) {
+		this.sprite = sprite;
+	}
+
+	@Override
+	public Sprite getSprite() {
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/EstadosKP/" + estado.stringSprite());
+	}
 
 	public Observer getObserver() {
 		return observer;
@@ -66,13 +66,8 @@ public class KoopaTroopa extends Enemigo {
 		estado.tick();
 	}
 
-	public void cambiarDireccion() {
-		int rango = 32;
-		int recorrido = Math.abs(posicionInicial - posicionX);
+	// public void registrarObserver(Observer observerEntidad) {
+	// observer = observerEntidad;
+	// }
 
-		if (recorrido > rango) {
-			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
-		}
-
-	}
 }

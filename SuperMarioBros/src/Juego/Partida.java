@@ -106,7 +106,8 @@ public class Partida {
 				power.visitar(jugador);
 				panel.eliminarObserver((ObserverEntidades) power.getObserver());
 				powerUps.remove(power);
-				
+				panel.actualizarPuntos();
+				panel.actualizarVidas();
 			}
 		}
 	}

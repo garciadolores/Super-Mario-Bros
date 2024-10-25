@@ -71,7 +71,7 @@ public abstract class Enemigo extends EntidadDinamica {
 		// Mover en base a la velocidad y la dirección
 		posicionX += velocidadX;
 		posicionY += velocidadY;
-		partida.detectarColisionesEnemigosBloques();
+		
 		// Aplicar gravedad si no está en el suelo
 		gravedad();
 

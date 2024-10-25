@@ -40,4 +40,13 @@ public class KoopaTroopa extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
+
+
+	
+
+	@Override
+	public void cambiarDireccion() {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+	}
 }

@@ -9,6 +9,7 @@ import Entidades.EntidadesDinamicas.PowerUps.*;
 import Entidades.EntidadesEstaticas.*;
 import Vistas.Observer;
 import Vistas.ObserverEntidades;
+import Vistas.ObserverGrafico;
 import Vistas.PanelPantallaPartida;
 
 
@@ -19,7 +20,8 @@ public class Partida {
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
 	
-	private Enemigo enemigoEncolado;
+	private Enemigo enemigoEncolado = null;
+	private EntidadEstatica bloqueARemover = null;
 
 	public Partida() {
 		powerUps = new LinkedList<PowerUp>();
@@ -65,8 +67,13 @@ public class Partida {
 
 	// Actualiza el estado del juego en cada ciclo
 	public void tick(PanelPantallaPartida panel) {
+		
+
+
 		// Actualizar el jugador
 		jugador.tick();
+		
+		
 
 		// Actualizar los enemigos
 		for (Enemigo enemigo : enemigos) {
@@ -74,33 +81,49 @@ public class Partida {
 		}
 		if(enemigoEncolado != null) {
 			agregarEnemigo(enemigoEncolado);
-			
+			enemigoEncolado.registrarObserver(new ObserverEntidades(enemigoEncolado));
 			enemigoEncolado = null;
 		}
+
+		if(bloqueARemover != null){
+			getBloques().remove(bloqueARemover);
+			bloqueARemover = null;
+		}
+
+
+		//Chequeo de colisiones
+		detectarColisionesEstaticas();
+		detectarColisionesPowerUp();
+		detectarColisionesEnemigos();
+		
+
 	}
 	
 	public synchronized void detectarColisionesEstaticas() {
 	//List<EntidadEstatica> bloques = this.getBloques();
 
 	for (EntidadEstatica bloque : bloques) {
-		if (jugador.getBoundsRight().intersects(bloque.getBoundsLeft())) {
-			jugador.setPosX(bloque.getPosX() - jugador.ancho);
-		}
 
-		if (jugador.getBoundsLeft().intersects(bloque.getBoundsRight())) {
-			jugador.setPosX(bloque.getPosX() + jugador.ancho);
-		}
-
-		if (jugador.getBoundsBottom().intersects(bloque.getBoundsTop())) {
-			jugador.setPosY(bloque.getPosY() - jugador.alto);
+		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
 			jugador.setVelY(0);
+			jugador.setPosY((int)bloque.getPosY() - jugador.alto);
+			
 			jugador.setEnElAire(false);
 		}
 
-		if (jugador.getBoundsTop().intersects(bloque.getBoundsBottom())) {
+		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
 			jugador.setPosY(bloque.getPosY() + jugador.alto);
 			jugador.setVelY(0);
 		}
+
+		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
+			jugador.setPosX(bloque.getPosX() - jugador.alto);
+		}
+
+		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
+			jugador.setPosX(bloque.getPosX() + jugador.alto);
+		}
+		
 	}
 	}
 	
@@ -132,6 +155,10 @@ public class Partida {
 		//List<Enemigo> enemigos = this.getEnemigos();
 
 		for (Enemigo enemigo : enemigos){
+
+			
+
+
 			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft())){
 				//Mario muere
 			}
@@ -153,6 +180,10 @@ public class Partida {
 	public void agregarEnemigoALista(Enemigo enem) {
 		enemigoEncolado = enem;
 		
+	}
+
+	private void bloqueAEliminar(EntidadEstatica bloque){
+		bloqueARemover = bloque;
 	}
 
 	/*public synchronized void detectarColisionesEnemigosBloques(){

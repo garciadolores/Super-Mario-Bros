@@ -90,7 +90,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	private void actualizarCamara() {
 
-		int jugadorX = partidaActual.getJugador().getPosicionX();
+		int jugadorX = partidaActual.getJugador().getPosX();
 
 		// Mover el viewport para seguir al jugador
 		JViewport viewport = scrollPane.getViewport();

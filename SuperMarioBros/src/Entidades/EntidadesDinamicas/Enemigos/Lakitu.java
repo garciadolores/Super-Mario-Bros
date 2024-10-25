@@ -54,10 +54,10 @@ public class Lakitu extends Enemigo {
 			cambiarMovimiento();
 			
 			//corrige moviemiento en los margenes
-			if(posicionX < partida.getJugador().getPosicionX() - 200 - 32) {
-				posicionX = partida.getJugador().getPosicionX() - 200 - 32;
-			}else if(posicionX > partida.getJugador().getPosicionX() + 200 - 32) {
-				posicionX = partida.getJugador().getPosicionX() + 200 - 32;				
+			if(posicionX < partida.getJugador().getPosX() - 200 - 32) {
+				posicionX = partida.getJugador().getPosX() - 200 - 32;
+			}else if(posicionX > partida.getJugador().getPosX() + 200 - 32) {
+				posicionX = partida.getJugador().getPosX() + 200 - 32;				
 			}
 			
 			//modificacion de velocidad respecto a la del jugador
@@ -70,7 +70,7 @@ public class Lakitu extends Enemigo {
 			}else {
 				//reinicia el contador, genera un spiny
 				contador = 0;
-				Spiny nuevoSpiny = new Spiny(sprite, posicionX, (int)posicionY, partida, fabrica);
+				Spiny nuevoSpiny = new Spiny(new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Spiny.png"), posicionX, (int)posicionY+20, partida, fabrica);
 				nuevoSpiny.registrarObserver(getObserver());
 				partida.agregarEnemigoALista(nuevoSpiny);
 				System.out.println("crea un spiny---- Lakitu");
@@ -87,7 +87,7 @@ public class Lakitu extends Enemigo {
 	public void cambiarMovimiento() {
 		
 		int rango = 200;
-		int posJugador = partida.getJugador().getPosicionX();
+		int posJugador = partida.getJugador().getPosX();
 		
 		int recorrido = Math.abs(posJugador - posicionX - ancho);
 		
@@ -101,10 +101,18 @@ public class Lakitu extends Enemigo {
 	
 	private void entraEnRango() {
 		
-		if(posicionX < partida.getJugador().getPosicionX()) {
+		if(posicionX < partida.getJugador().getPosX()) {
 			enRango = true;
 		}
 		
 	} 
 	//----------------|-----------------------x-----------------------|---------
+
+	@Override
+	public void cambiarDireccion() {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+	}
+
+	
 }

@@ -46,4 +46,24 @@ public class BuzzyBeetle extends Enemigo {
     public Rectangle getBounds() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
+	
+	public void tick() {
+		// Mover en base a la velocidad y la dirección
+		cambiarDireccion();
+		posicionX += velocidadX;
+		posicionY += velocidadY;
+
+		// Actualizar observadores (UI, etc.)
+		this.observer.actualizar();
+	}
+
+	public void cambiarDireccion() {
+		int rango = 32;
+		int recorrido = Math.abs(posicionInicial - posicionX);
+
+		if (recorrido > rango) {
+			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
+		}
+
+	}
 }

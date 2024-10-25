@@ -78,7 +78,7 @@ public class Spiny extends Enemigo {
 
 	public void setearDireccion() {
 		//al contacto con el suelo determina su direccion
-		int distanciaAJugador = posicionX - partida.getJugador().getPosicionX();
+		int distanciaAJugador = posicionX - partida.getJugador().getPosX();
 		if(distanciaAJugador >= 0) {
 			irDerecha = true;
 		}else {
@@ -102,5 +102,11 @@ public class Spiny extends Enemigo {
 				velocidadY = 0;
 			}
 		}
+	}
+
+	@Override
+	public void cambiarDireccion() {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
 	}
 }

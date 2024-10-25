@@ -41,4 +41,9 @@ public class TuberiaTope extends EntidadEstatica {
 		return observer;
 	}
 
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
+
 }

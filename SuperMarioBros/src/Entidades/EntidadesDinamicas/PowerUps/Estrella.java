@@ -44,4 +44,9 @@ public class Estrella extends PowerUp implements Visitor {
 		jugador.serAfectadoPowerUp(this);
 	}
 
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
+
 }

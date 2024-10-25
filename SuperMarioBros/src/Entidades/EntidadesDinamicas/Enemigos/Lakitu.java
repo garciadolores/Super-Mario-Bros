@@ -40,4 +40,9 @@ public class Lakitu extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
 }

@@ -6,6 +6,8 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
+
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Point;
@@ -31,6 +33,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private Thread thread;
 	private boolean running;
 	private Partida partidaActual;
+	protected JLabel puntos = new JLabel();
+	protected JLabel vidas = new JLabel();
 
 	public PanelPantallaPartida(ControladorDeVistas controladorVistas) {
 		this.controladorVistas = controladorVistas;
@@ -88,12 +92,37 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	}
 	
 	public void etiquetaPuntos() {
-		JLabel puntos = new JLabel();
-		puntos.setText("score: "+jugador.getPuntos());
-		puntos.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 24));
+		puntos.setText("puntos: "+jugador.getPuntos());
+		puntos.setFont(new Font(Font.MONOSPACED, Font.BOLD, 24));
+		puntos.setForeground(Color.WHITE);
 		puntos.setVisible(true);
-		puntos.setBounds(100, 500, 65, 35);
+		puntos.setBounds(600, 10, 200, 50);
 		add(puntos, 0);
+		revalidate();
+		repaint();
+	}
+	
+	public void actualizarPuntos() {
+		puntos.setText("score: "+jugador.getPuntos());
+		revalidate();
+		repaint();
+	}
+	
+	public void actualizarVidas() {
+		vidas.setText("vidas: "+jugador.getVidas());
+		revalidate();
+		repaint();
+	}
+	
+	public void etiquetaVidas() {
+		vidas.setText("vidas: "+jugador.getVidas());
+		vidas.setFont(new Font(Font.MONOSPACED, Font.BOLD, 24));
+		vidas.setForeground(Color.WHITE);
+		vidas.setVisible(true);
+		vidas.setBounds(450, 10, 200, 50);
+		add(vidas, 0);
+		revalidate();
+		repaint();
 	}
 
 	public Observer agregarJugador(EntidadJugador entidadJugador) {
@@ -132,6 +161,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		}
 		this.requestFocus();
 		etiquetaPuntos();
+		etiquetaVidas();
 	}
 
 	private synchronized void start() {

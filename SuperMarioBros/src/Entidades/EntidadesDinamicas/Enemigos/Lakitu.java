@@ -5,11 +5,6 @@ import Fabricas.Sprite;
 import Vistas.Observer;
 import Juego.Partida;
 
-import Fabricas.AbstractFactory;
-import Fabricas.Sprite;
-import Vistas.Observer;
-import Juego.Partida;
-
 public class Lakitu extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;

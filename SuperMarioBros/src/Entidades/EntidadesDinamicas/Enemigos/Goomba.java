@@ -2,8 +2,10 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Vistas.Observer;
 import Juego.Partida;
+import Vistas.Observer;
+import java.awt.Rectangle;
+
 
 public class Goomba extends Enemigo {
 	protected Observer observer;
@@ -41,6 +43,7 @@ public class Goomba extends Enemigo {
 
 		// Actualizar observadores (UI, etc.)
 		this.observer.actualizar();
+		System.out.println("me muevo");
 	}
 
 	public void cambiarDireccion() {
@@ -60,5 +63,9 @@ public class Goomba extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
+
+    public Rectangle getBounds() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 
 }

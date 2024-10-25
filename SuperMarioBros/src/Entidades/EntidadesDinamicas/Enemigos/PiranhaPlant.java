@@ -2,6 +2,7 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
+import Juego.Partida;
 import Vistas.Observer;
 import Juego.Partida;
 

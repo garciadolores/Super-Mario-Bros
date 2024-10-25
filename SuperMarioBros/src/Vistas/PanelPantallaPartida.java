@@ -5,8 +5,7 @@ import Comportamiento.KeyInput;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
-
-import java.awt.BorderLayout;
+import java.awt.Canvas;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.image.BufferStrategy;
@@ -19,10 +18,7 @@ import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 import javax.swing.JViewport;
 
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-
-public class PanelPantallaPartida extends JLayeredPane implements Runnable {
+public class PanelPantallaPartida extends JLayeredPane implements Runnable{
 	private static final long serialVersionUID = 1L;
 	private ControladorDeVistas controladorVistas;
 	private JLabel imagenFondo;
@@ -46,11 +42,11 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		JLayeredPane layeredPane = new JLayeredPane();
 		layeredPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
-		// setupKeyBindings();
-		// Crear el panel que contiene el juego
-		panelPartida = new JPanel();
-		panelPartida.setLayout(null);
-		panelPartida.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
+		//setupKeyBindings();
+		// Crear el panel que contiene el juego 
+        panelPartida = new JPanel();
+        panelPartida.setLayout(null);
+        panelPartida.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 
 		// Crear la camara
 		scrollPane = new JScrollPane(panelPartida);
@@ -176,11 +172,11 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			long ahora = System.nanoTime();
 			delta += (ahora - lastTime) / ns;
 			lastTime = ahora;
-
-			while (delta >= 1) {
-				   tick();
-				   updates++;
-				   delta--;
+			
+			while(delta >= 1) {
+				tick();
+				updates++;
+				delta--;
 			}
 
 			if (running) {

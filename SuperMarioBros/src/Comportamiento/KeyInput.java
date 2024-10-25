@@ -24,16 +24,21 @@ public class KeyInput extends KeyAdapter{
 		}
     	
     	if(key == KeyEvent.VK_W) {
-			if (jugador.getEnElSuelo() && !jugador.getEnElAire()){
+			if (!jugador.getEnElAire()){
 				jugador.setVelY(-10);
 				presionada[0] = true;
 				jugador.getEstado().setSpriteSaltando();
 				jugador.setEnElAire(true);
+
+				if (presionada[1] == true){
+					//jugador.getEstado().setSpriteMoviendoseAIzquierda();
+				}else if (presionada[2] == true){
+					//jugador.getEstado().setSpriteMoviendoseADerecha();
+				}
 			}
     	}
     	
     	if(key == KeyEvent.VK_A) {
-    		System.out.println("A");
     		jugador.setVelX(-5);
     		jugador.getEstado().setSpriteMoviendoseAIzquierda();
     		presionada[1]= true;
@@ -53,13 +58,17 @@ public class KeyInput extends KeyAdapter{
     	
     	if(key == KeyEvent.VK_W) {
     		presionada[0]= false;
-    		jugador.getEstado().setSpriteSaltando();
+    		jugador.getEstado().setSpriteEstaticoDerecha();
+			if (presionada[1] == true)
+				jugador.getEstado().setSpriteMoviendoseAIzquierda();
+			else if (presionada[2] == true)
+				jugador.getEstado().setSpriteMoviendoseADerecha();
     	}
     	
     	if(key == KeyEvent.VK_A) {
     		jugador.setVelX(0);
     		presionada[1]= false;
-    		jugador.getEstado().setSpriteEstaticoIzquierda();
+    		jugador.getEstado().setSpriteEstaticoDerecha();
     	}
     	
     	if(key == KeyEvent.VK_D) {

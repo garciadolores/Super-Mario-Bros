@@ -2,8 +2,8 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Vistas.Observer;
 import Juego.Partida;
+import Vistas.Observer;
 
 public class BuzzyBeetle extends Enemigo {
 	protected Observer observer;
@@ -37,7 +37,12 @@ public class BuzzyBeetle extends Enemigo {
 		observer = observerEntidad;
 	}
 
-	public Observer getObserver() {
-		return observer;
+	public void cambiarDireccion() {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+	}
+
+	public void tick(){
+		
 	}
 }

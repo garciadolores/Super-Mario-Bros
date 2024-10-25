@@ -55,8 +55,8 @@ public class Spiny extends Enemigo {
             }
         }
 
-
-        gravedad();
+        //ver despues
+        //gravedad();
 
         if(velocidadY > 3){
             velocidadY = 3;
@@ -107,5 +107,11 @@ public class Spiny extends Enemigo {
 
 	public Observer getObserver() {
 		return observer;
+	}
+
+	@Override
+	public void cambiarDireccion() {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
 	}
 }

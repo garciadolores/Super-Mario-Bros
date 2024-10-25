@@ -91,6 +91,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		JLabel puntos = new JLabel();
 		puntos.setText("score: "+jugador.getPuntos());
 		puntos.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 24));
+		puntos.setVisible(true);
 		puntos.setBounds(100, 500, 65, 35);
 		add(puntos, 0);
 	}
@@ -130,6 +131,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			this.addKeyListener(new KeyInput(partidaActual));
 		}
 		this.requestFocus();
+		etiquetaPuntos();
 	}
 
 	private synchronized void start() {

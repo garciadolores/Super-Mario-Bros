@@ -44,5 +44,4 @@ public class TuberiaCuerpo extends EntidadEstatica {
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
-
 }

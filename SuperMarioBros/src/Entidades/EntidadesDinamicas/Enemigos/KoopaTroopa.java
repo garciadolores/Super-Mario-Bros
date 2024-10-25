@@ -1,5 +1,9 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import javax.swing.Spring;
+
+import Entidades.EntidadesDinamicas.EstadoMarioNormal;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
@@ -10,17 +14,23 @@ public class KoopaTroopa extends Enemigo {
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
+	protected EstadosKoopaTroopa estado;
 
 	public KoopaTroopa(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
+		this.estado = new EstadoKPNormal(this);
+
 	}
 
-	@Override
-	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/KoopaTroopa.png");
+	public interface EstadosKoopaTroopa {
+
+		void tick();
+
+		String stringSprite();
+
 	}
 
 	@Override
@@ -33,8 +43,13 @@ public class KoopaTroopa extends Enemigo {
 		return posicionY;
 	}
 
-	public void registrarObserver(Observer observerEntidad) {
-		observer = observerEntidad;
+	public void setSprite(Sprite sprite) {
+		this.sprite = sprite;
+	}
+
+	@Override
+	public Sprite getSprite() {
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/EstadosKP/" + estado.stringSprite());
 	}
 
 	public Observer getObserver() {
@@ -45,4 +60,9 @@ public class KoopaTroopa extends Enemigo {
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
+
+	public void tick() {
+		estado.tick();
+	}
+
 }

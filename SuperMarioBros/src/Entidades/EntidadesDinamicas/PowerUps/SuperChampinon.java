@@ -38,9 +38,9 @@ public class SuperChampinon extends PowerUp implements Visitor {
 		return observer;
 	}
 
-
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}	
+
 }

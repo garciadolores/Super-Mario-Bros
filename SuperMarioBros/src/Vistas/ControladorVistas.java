@@ -116,6 +116,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	@Override
 	public Observer registrarEntidadLogica(EntidadLogica entidadLogica) {
 		Observer observerEntidad = panelPantallaPartida.agregarEntidadesLogicas(entidadLogica);
+		entidadLogica.setObserver(observerEntidad);
 		refrescar();
 		return observerEntidad;
 	}

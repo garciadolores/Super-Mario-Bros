@@ -63,8 +63,12 @@ public class PiranhaPlant extends Enemigo {
 		//Llega al fondo y sube
 		if(posicionY == posicionInicial + alto) {
 			velocidadY -= delta;
-			System.out.println("Cambio de velocidad "+velocidadY);
 		}
 
+	}
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
 	}
 }

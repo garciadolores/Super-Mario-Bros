@@ -40,4 +40,10 @@ public class Tuberia extends EntidadEstatica {
 		return observer;
 	}
 
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

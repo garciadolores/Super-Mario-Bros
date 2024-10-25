@@ -41,4 +41,10 @@ public class FlorDeFuego extends PowerUp implements Visitor {
 	public void visitar(Jugador jugador) {
 		jugador.serAfectadoPowerUp(this);
 	}
+		
+	
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}	
 }

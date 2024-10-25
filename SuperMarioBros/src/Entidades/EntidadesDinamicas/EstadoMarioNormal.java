@@ -5,6 +5,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Fabricas.Sprite;
 
 public class EstadoMarioNormal implements Jugador.EstadosMario {
 	
@@ -16,50 +17,52 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 
 	@Override
 	public void consumirEstrella(Estrella estrella) {
-		jugador.setSpriteInvencible();
+		jugador.cambiarEstado(new EstadoEstrella(jugador));
+		jugador.sumarPuntos(20);
 	}
 
 	@Override
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
-		jugador.setSpriteSuperMario();
+		jugador.cambiarEstado(new EstadoSuperMario(jugador));
+		jugador.sumarPuntos(10);
 	}
 
 	@Override
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
-		// TODO Auto-generated method stub
-		
+		jugador.sumarVida();
+		jugador.sumarPuntos(100);
 	}
 
 	@Override
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
-		// TODO Auto-generated method stub
-		
+		jugador.cambiarEstado(new EstadoFlorDeFuego(jugador));
+		jugador.sumarPuntos(5);
 	}
-
-	@Override
-	public void actualizarSpriteDerecha() {
-		jugador.setSpriteDerecha();
-	}
-
+	
 	@Override
 	public void consumirMoneda(Moneda moneda) {
-		// TODO Auto-generated method stub
-		
+		jugador.sumarMoneda();
+		jugador.sumarPuntos(5);
 	}
 
 	@Override
-	public void actualizarSpriteEstaticoDerecha() {
-		jugador.setSpriteEstaticoDerecha();
+	public void setSpriteMoviendoseADerecha() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/derecha.gif"));
+	}
+	
+	public void setSpriteMoviendoseAIzquierda() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/izquierda.gif"));
+	}
+	
+	public void setSpriteEstaticoDerecha() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioDerecha.png"));
 	}
 
-	@Override
-	public void actualizarSpriteIzquierda() {
-		jugador.setSpriteIzquierda();
+	public void setSpriteEstaticoIzquierda() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioIzquierda.png"));
 	}
-
-	@Override
-	public void actualizarSpriteEstaticoIzquierda() {
-		jugador.setSpriteEstaticoIzquierda();
+	
+	public void setSpriteSaltando() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioSaltando.png"));
 	}
-
 }

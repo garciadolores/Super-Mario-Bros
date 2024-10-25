@@ -5,22 +5,14 @@ import Comportamiento.KeyInput;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
-
-import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Point;
-import java.awt.image.BufferStrategy;
-
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
-import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 import javax.swing.JViewport;
-
-import java.awt.Graphics;
-import java.awt.Graphics2D;
 
 public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private static final long serialVersionUID = 1L;
@@ -46,7 +38,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		JLayeredPane layeredPane = new JLayeredPane();
 		layeredPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
-		// setupKeyBindings();
 		// Crear el panel que contiene el juego
 		panelPartida = new JPanel();
 		panelPartida.setLayout(null);

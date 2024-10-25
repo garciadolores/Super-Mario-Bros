@@ -2,8 +2,8 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Vistas.Observer;
 import Juego.Partida;
+import Vistas.Observer;
 
 public class PiranhaPlant extends Enemigo {
 	protected Observer observer;

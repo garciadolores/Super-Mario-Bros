@@ -46,4 +46,16 @@ public class BuzzyBeetle extends Enemigo {
     public Rectangle getBounds() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'setObserver'");
+	}
+
+	@Override
+	public void cambiarDireccion() {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+	}
 }

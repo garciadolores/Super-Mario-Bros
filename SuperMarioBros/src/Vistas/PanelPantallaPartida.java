@@ -6,7 +6,6 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
-
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;

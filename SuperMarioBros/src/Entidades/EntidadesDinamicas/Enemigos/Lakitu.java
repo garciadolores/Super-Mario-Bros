@@ -105,7 +105,6 @@ public class Lakitu extends Enemigo {
 		}
 		
 	} 
-	//----------------|-----------------------x-----------------------|---------
 
 	@Override
 	public void cambiarDireccion() {
@@ -117,6 +116,4 @@ public class Lakitu extends Enemigo {
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
-
-	
 }

@@ -9,9 +9,10 @@ import java.awt.Rectangle;
 
 public abstract class EntidadEstatica extends Entidad {
 
-	//protected int posicionX;
-	//protected float posicionY;
-	
+
+	protected int posicionX;
+	protected float posicionY;
+
 	protected EntidadEstatica(Sprite sprite, int x, int y) {
 		super(sprite, x, y);
 	}
@@ -41,11 +42,11 @@ public abstract class EntidadEstatica extends Entidad {
 				alto);/// 2);
 	}
 
-	public Rectangle getBoundsRight(){
-		return new Rectangle((int) getPosX() + ancho/8,
-							(int) getPosY()+ alto/4,
-							ancho/8,
-							alto/2);
+	public Rectangle getBoundsRight() {
+		return new Rectangle((int) getPosX() + 7 * ancho / 8, //controlar el 7
+				(int) getPosY() + alto / 4,
+				ancho / 8,
+				alto / 2);
 	}
 
 	public Rectangle getBoundsLeft() {
@@ -60,5 +61,15 @@ public abstract class EntidadEstatica extends Entidad {
 				(int) getPosY() + alto - alto / 4,
 				ancho / 2,
 				alto / 4);
+	}
+
+	private void showBounds(Graphics g) {
+		Graphics2D g2d = (Graphics2D) g;
+
+		g.setColor(Color.RED);
+		g2d.draw(getBounds());
+		g2d.draw(getBoundsTop());
+		g2d.draw(getBoundsRight());
+		g2d.draw(getBoundsLeft());
 	}
 }

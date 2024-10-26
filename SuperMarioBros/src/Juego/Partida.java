@@ -7,7 +7,11 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
 import Entidades.EntidadesEstaticas.*;
+
+import Vistas.Observer;
 import Vistas.ObserverEntidades;
+import Vistas.ObserverGrafico;
+
 import Vistas.PanelPantallaPartida;
 
 
@@ -17,10 +21,13 @@ public class Partida {
 	protected LinkedList<PowerUp> powerUps;
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
+
 	
 	private Enemigo enemigoEncolado = null;
 	private EntidadEstatica bloqueARemover = null;
+
 	protected PanelPantallaPartida panel;
+
 
 	public Partida() {
 		powerUps = new LinkedList<PowerUp>();

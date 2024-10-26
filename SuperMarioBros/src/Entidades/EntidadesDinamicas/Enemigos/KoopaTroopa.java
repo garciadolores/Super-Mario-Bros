@@ -1,13 +1,10 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
-import javax.swing.Spring;
-
-import Entidades.EntidadesDinamicas.EstadoMarioNormal;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Vistas.Observer;
 import Juego.Partida;
+import Vistas.Observer;
 
 public class KoopaTroopa extends Enemigo {
 	protected Observer observer;

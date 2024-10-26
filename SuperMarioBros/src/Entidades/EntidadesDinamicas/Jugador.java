@@ -1,14 +1,11 @@
 package Entidades.EntidadesDinamicas;
 
-import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
-import Entidades.EntidadesDinamicas.PowerUps.Estrella;
-import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
-import Entidades.EntidadesDinamicas.PowerUps.Moneda;
-import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesDinamicas.PowerUps.*;
 import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.Partida;
 import Vistas.Observer;
+
 import java.awt.Rectangle;
 
 public class Jugador extends EntidadDinamica implements EntidadJugador {
@@ -164,7 +161,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		puntos -= resta;
 	}
 
-	public void gravedad() {
+	public void gravedad(){
 		setVelY(velocidadY + 0.5f);
 	}
 

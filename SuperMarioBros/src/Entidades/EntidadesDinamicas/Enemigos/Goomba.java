@@ -6,6 +6,7 @@ import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
 
+
 public class Goomba extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
@@ -16,6 +17,7 @@ public class Goomba extends Enemigo {
 		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
+		velocidadX = -1;
 		fabrica = factory;
 	}
 
@@ -36,15 +38,16 @@ public class Goomba extends Enemigo {
 
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
-		cambiarDireccion();
+		//cambiarDireccion();
 		posicionX += velocidadX;
 		posicionY += velocidadY;
-
+        
+		gravedad();
 		// Actualizar observadores (UI, etc.)
 		this.observer.actualizar();
 	}
 
-	public void cambiarDireccion() {
+	/*public void cambiarDireccion() {
 		int rango = 32;
 		int recorrido = Math.abs(posicionInicial - posicionX);
 
@@ -52,7 +55,7 @@ public class Goomba extends Enemigo {
 			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
 		}
 
-	}
+	}*/
 
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;

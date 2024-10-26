@@ -43,6 +43,34 @@ public class Spiny extends Enemigo {
 		return posicionY;
 	}
 
+	public void setearDireccion() {
+		//al contacto con el suelo determina su direccion
+		int distanciaAJugador = posicionX - partida.getJugador().getPosX();
+		if(distanciaAJugador <= 0) {
+			irDerecha = true;
+		}else {
+			irDerecha = false;
+		}
+
+	}
+
+	public Rectangle getBounds() {
+		return new Rectangle(posicionX,(int)posicionY,ancho,alto);
+	}
+	
+	public void colision() {
+		List<EntidadEstatica> bloques = partida.getBloques();
+		
+		for(EntidadEstatica bloque :bloques) {
+			if(getBounds().intersects(bloque.getBoundsTop())){
+				tocoSuelo = true;
+				posicionY = bloque.getPosY()-32;
+				velocidadY = 0;
+				System.out.println("hubo colison");
+			}
+		}
+	}
+
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
@@ -76,42 +104,15 @@ public class Spiny extends Enemigo {
 		observer.actualizar();
 	}
 
-	public void setearDireccion() {
-		//al contacto con el suelo determina su direccion
-		int distanciaAJugador = posicionX - partida.getJugador().getPosX();
-		if(distanciaAJugador >= 0) {
-			irDerecha = true;
-		}else {
-			irDerecha = false;
-		}
-
-	}
-	
-	
-	public Rectangle getBounds() {
-		return new Rectangle(posicionX,(int)posicionY,ancho,alto);
-	}
-	
-	public void colision() {
-		List<EntidadEstatica> bloques = partida.getBloques();
-		
-		for(EntidadEstatica bloque :bloques) {
-			if(getBounds().intersects(bloque.getBoundsTop())){
-				tocoSuelo = true;
-				posicionY = bloque.getPosY()-32;
-				velocidadY = 0;
-			}
-		}
-	}
-
 	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer=observerEntidad;
+	}
+
+	/*@Override
 	public void cambiarDireccion() {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
-	}
+	}*/
 
-	@Override
-	public void setObserver(Observer observerEntidad) {
-		observer = observerEntidad;
-	}
 }

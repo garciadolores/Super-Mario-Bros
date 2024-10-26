@@ -114,6 +114,7 @@ public class Lakitu extends Enemigo {
 
 	@Override
 	public void setObserver(Observer observerEntidad) {
-		observer = observerEntidad;
+		observer=observerEntidad;
 	}
+
 }

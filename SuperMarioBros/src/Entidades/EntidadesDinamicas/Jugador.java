@@ -294,7 +294,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
-            resetearPosicion(); // Restablece la posición después del retraso
         }).start();
     }
 }

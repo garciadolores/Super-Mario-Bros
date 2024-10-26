@@ -67,10 +67,4 @@ public class KoopaTroopa extends Enemigo {
 		estado.tick();
 	}
 
-	@Override
-	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
-	}
-
 }

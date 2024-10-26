@@ -164,22 +164,13 @@ public class Partida {
 
 		for (Enemigo enemigo : enemigos){
 
-			
-
-
-			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft())){
+			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft()) ||
+			 	jugador.getBoundsLeft().intersects(enemigo.getBoundsRight()) ||
+				jugador.getBoundsTop().intersects(enemigo.getBoundsBottom())){
 				//Mario muere
 				jugador.setVelY(-10);
 				jugador.morirConRetraso();
 				jugador.resetearPosicion();
-			}
-
-			if (jugador.getBoundsLeft().intersects(enemigo.getBoundsRight())){
-				//Mario muere
-			}
-
-			if (jugador.getBoundsTop().intersects(enemigo.getBoundsBottom())){
-				//Mario muere
 			}
 
 			if (jugador.getBoundsBottom().intersects(enemigo.getBoundsTop())){

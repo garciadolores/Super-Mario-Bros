@@ -4,22 +4,18 @@ import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
-import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
-import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
-import java.util.List;
-import Comportamiento.Visitor;
 
 public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	protected Observer observer;
-	protected int posicionX;
-	protected float posicionY;
+	//protected int posicionX;
+	//protected float posicionY;
 	protected int velocidadX;
 	protected float velocidadY;
 	protected Partida partida;
@@ -33,8 +29,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
-		posicionX = x;
-		posicionY = y;
+		//posicionX = x;
+		//posicionY = y;
 		this.partida = partida;
 		this.estadoActual = new EstadoMarioNormal(this);
 		vidas = 3;
@@ -101,13 +97,14 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	}
 
 	public int getPosX() {
-		return posicionX;
+		return x;
 	}
 
 	public float getPosY() {
-		return posicionY;
+		return y;
 	}
 	
+
 	public void cambiarAncho(int a) {
 		ancho = a;
 	}
@@ -119,7 +116,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public int getVelocidadX() {
 		return velocidadX;
 	}
-
+	@Override
 	public float getVelocidadY() {
 		return velocidadY;
 	}
@@ -127,7 +124,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public void setVelX(int velX) {
 		velocidadX = velX;
 	}
-
+	@Override
 	public void setVelY(float velY) {
 		velocidadY = velY;
 	}
@@ -193,24 +190,23 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	}
 
 	public void tick() {
-		posicionX = (getVelocidadX() + posicionX);
-		posicionY = (int) (getVelocidadY() + posicionY);
-		this.observer.actualizar();
-		partida.detectarColisionesEstaticas();
-		partida.detectarColisionesPowerUp();
-		// Hasta que no este implementada las colisiones no hay gravedad
+		setX(getVelocidadX() + getX());
+		setY((int) (getVelocidadY() + getY()));
+		
 		gravedad();
+
+		this.observer.actualizar();
 	}
 
-	@Override
+	
 	public void setPosX(int pos) {
-		posicionX = pos;
+		x = pos;
 	}
-
+	
 	public void setPosY(float pos) {
-		posicionY = pos;
+		y = pos;
 	}
-
+	
 	public Rectangle getBounds() {
 		return new Rectangle((int) (getPosX() + ancho / 2 - ancho / 4),
 				(int) (getPosY() + alto / 2),
@@ -219,29 +215,29 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	}
 
 	public Rectangle getBoundsTop() {
-		return new Rectangle(posicionX + 8,
-				(int) posicionY,
+		return new Rectangle(getX() + 8,
+				(int) getY(),
 				ancho / 2,
 				alto / 2);
 	}
 
 	public Rectangle getBoundsRight() {
-		return new Rectangle((int) getPosX() + ancho - 5,
-				(int) getPosY() + 5,
-				5,
-				alto - 10);
+		return new Rectangle((int) getPosX() + ancho - 4,
+				(int) getPosY() + 4,
+				4,
+				alto - 12);
 	}
 
 	public Rectangle getBoundsLeft() {
-		return new Rectangle(posicionX,
-				(int) posicionY + 4,
+		return new Rectangle(getX(),
+				(int) getY() + 4,
 				4,
 				alto - 10);
 	}
 
 	public Rectangle getBoundsBottom() {
-		return new Rectangle(posicionX + 8,
-				(int) posicionY + (alto / 2),
+		return new Rectangle(getX() + 8,
+				(int) getY() + (alto / 2),
 				16,
 				alto / 2);
 	}
@@ -250,10 +246,27 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		this.partida = partida;
 	}
 
+	/*
 	public int getPosicionX() {
 		return posicionX;
 	}
+	//prueba
+	public float getPosicionY() {
+		return posicionY;
+	}
 
+	public void setPosicionX(int posX) {
+		posicionX = posX;
+	}
+	
+	public void setPosicionY(float posY) {
+		posicionY = posY;
+	}
+
+
+	//fin prueba
+	*/
+  
 	public void cambiarEstadoActual(EstadosMario est) {
 		estadoAnterior = estadoActual;
 		estadoActual = est;
@@ -262,5 +275,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+
 	}
 }

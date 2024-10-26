@@ -20,7 +20,7 @@ public class Goomba extends Enemigo {
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Goomba.png");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Goomba.gif");
 	}
 
 	@Override

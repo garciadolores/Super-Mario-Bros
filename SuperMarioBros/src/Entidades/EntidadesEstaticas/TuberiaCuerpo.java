@@ -40,4 +40,8 @@ public class TuberiaCuerpo extends EntidadEstatica {
 		return observer;
 	}
 
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
 }

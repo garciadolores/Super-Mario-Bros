@@ -66,5 +66,9 @@ public class Goomba extends Enemigo {
     public Rectangle getBounds() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
 
 }

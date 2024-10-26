@@ -27,25 +27,29 @@ public class KeyInput extends KeyAdapter{
 			if (!jugador.getEnElAire()){
 				jugador.setVelY(-10);
 				presionada[0] = true;
-				jugador.getEstado().setSpriteSaltando();
+				jugador.getEstadoActual().setSpriteSaltando();
 				jugador.setEnElAire(true);
 				
-				if (presionada[1] == true){}
-					//jugador.getEstado().setSpriteSaltandoIzquierda();
+
+				if (presionada[1] == true)
+					jugador.getEstadoActual().setSpriteSaltandoIzquierda();
 				else if (presionada[2] == true)
-					jugador.getEstado().setSpriteSaltando();
+					jugador.getEstadoActual().setSpriteSaltando();
+
 			}
     	}
     	
     	if(key == KeyEvent.VK_A) {
     		jugador.setVelX(-5);
-    		jugador.getEstado().setSpriteMoviendoseAIzquierda();
+    		jugador.getEstadoActual().setSpriteMoviendoseAIzquierda();
     		presionada[1]= true;
     	}
     	
     	if(key == KeyEvent.VK_D) {
     		jugador.setVelX(5);
-    		jugador.getEstado().setSpriteMoviendoseADerecha();
+
+    		jugador.getEstadoActual().setSpriteMoviendoseADerecha();
+
     		presionada[2]= true;
     	}
     }
@@ -56,23 +60,25 @@ public class KeyInput extends KeyAdapter{
     	
     	if(key == KeyEvent.VK_W) {
     		presionada[0]= false;
-    		jugador.getEstado().setSpriteEstaticoDerecha();
+
+    		jugador.getEstadoActual().setSpriteEstaticoDerecha();
     		
     		if (presionada[1] == true)
-    			jugador.getEstado().setSpriteMoviendoseAIzquierda();
+    			jugador.getEstadoActual().setSpriteMoviendoseAIzquierda();
     		else if (presionada[2] == true)
-    			jugador.getEstado().setSpriteMoviendoseADerecha();
+    			jugador.getEstadoActual().setSpriteMoviendoseADerecha();
+
     	}
     	
     	if(key == KeyEvent.VK_A) {
     		jugador.setVelX(0);
     		presionada[1]= false;
-    		jugador.getEstado().setSpriteEstaticoDerecha();
+    		jugador.getEstadoActual().setSpriteEstaticoDerecha();
     	}
     	
     	if(key == KeyEvent.VK_D) {
     		jugador.setVelX(0);
-			jugador.getEstado().setSpriteEstaticoDerecha();
+			jugador.getEstadoActual().setSpriteEstaticoDerecha();
     		presionada[2]= false;
     	}
     	
@@ -80,4 +86,5 @@ public class KeyInput extends KeyAdapter{
     		jugador.setVelX(0);
 		}
     }
+
 }

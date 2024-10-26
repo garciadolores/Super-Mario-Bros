@@ -7,9 +7,11 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
 import Entidades.EntidadesEstaticas.*;
+
 import Vistas.Observer;
 import Vistas.ObserverEntidades;
 import Vistas.ObserverGrafico;
+
 import Vistas.PanelPantallaPartida;
 
 
@@ -19,9 +21,13 @@ public class Partida {
 	protected LinkedList<PowerUp> powerUps;
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
+
 	
 	private Enemigo enemigoEncolado = null;
 	private EntidadEstatica bloqueARemover = null;
+
+	protected PanelPantallaPartida panel;
+
 
 	public Partida() {
 		powerUps = new LinkedList<PowerUp>();
@@ -67,8 +73,8 @@ public class Partida {
 
 	// Actualiza el estado del juego en cada ciclo
 	public void tick(PanelPantallaPartida panel) {
-		
 
+		this.panel = panel;
 
 		// Actualizar el jugador
 		jugador.tick();
@@ -123,30 +129,19 @@ public class Partida {
 		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
 			jugador.setPosX(bloque.getPosX() + jugador.alto);
 		}
-		
-	}
+  }
 	}
 	
 	public synchronized void detectarColisionesPowerUp() {
 		//List<PowerUp> powerUps = this.getPowerUps();
 
 		for (PowerUp power : powerUps) {
-			if (jugador.getBoundsRight().intersects(power.getBoundsLeft())) {
+			if (jugador.getBounds().intersects(power.getBounds())) {
 				power.visitar(jugador);
-			}
-
-			if (jugador.getBoundsLeft().intersects(power.getBoundsRight())) {
-				// this.setPosX(power.getPosX() + 32 );
-			}
-
-			if (jugador.getBoundsBottom().intersects(power.getBoundsTop())) {
-				jugador.setPosY(power.getPosY() - jugador.getAlto());
-
-			}
-
-			if (jugador.getBoundsTop().intersects(power.getBoundsBottom())) {
-				jugador.setPosY(power.getPosY() + jugador.getAlto());
-
+				panel.eliminarObserver((ObserverEntidades) power.getObserver());
+				powerUps.remove(power);
+				panel.actualizarPuntos();
+				panel.actualizarVidas();
 			}
 		}
 	}

@@ -41,4 +41,9 @@ public class BloqueDePregunta extends EntidadEstatica {
 		return observer;
 	}
 
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
+
 }

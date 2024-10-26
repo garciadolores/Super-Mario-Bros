@@ -40,8 +40,11 @@ public class Estrella extends PowerUp implements Visitor {
 
 	@Override
 	public void visitar(Jugador jugador) {
-		jugador.cambiarEstado(new EstadoEstrella(jugador));
 		jugador.serAfectadoPowerUp(this);
 	}
 
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}	
 }

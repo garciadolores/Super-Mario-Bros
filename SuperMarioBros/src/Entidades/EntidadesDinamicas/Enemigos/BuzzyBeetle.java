@@ -41,7 +41,6 @@ public class BuzzyBeetle extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
-
     @Override
     public Rectangle getBounds() {
         throw new UnsupportedOperationException("Not supported yet.");
@@ -65,5 +64,9 @@ public class BuzzyBeetle extends Enemigo {
 			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
 		}
 
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
 	}
 }

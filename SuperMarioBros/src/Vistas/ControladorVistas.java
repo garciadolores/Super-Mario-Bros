@@ -4,6 +4,7 @@ import javax.swing.JFrame;
 
 import Comportamiento.GeneradorNivel;
 import Comportamiento.KeyInput;
+import Entidades.EntidadesDinamicas.EntidadDinamica;
 //import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;

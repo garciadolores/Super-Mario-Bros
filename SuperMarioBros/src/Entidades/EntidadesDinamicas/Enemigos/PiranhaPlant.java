@@ -46,8 +46,8 @@ public class PiranhaPlant extends Enemigo {
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
 		cambiarDireccion();
-
-		posicionY += (int) velocidadY;
+		
+		posicionY += ((int)velocidadY * 0.5f);
 		this.observer.actualizar();
 	}
 

@@ -17,7 +17,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 
 	@Override
 	public void consumirEstrella(Estrella estrella) {
-		jugador.cambiarEstado(new EstadoEstrella(jugador));
+		jugador.cambiarEstadoActual(new EstadoEstrella(jugador));
 	}
 
 	@Override
@@ -63,6 +63,11 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 	@Override
 	public void setSpriteSaltando() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoSaltando.png"));
+	}
+
+	@Override
+	public void setSpriteSaltandoIzquierda() {
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoSaltandoIzquierda.png"));
 	}
 
 }

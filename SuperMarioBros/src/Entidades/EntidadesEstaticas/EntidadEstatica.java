@@ -7,7 +7,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
-public abstract class EntidadEstatica extends Entidad{
+public abstract class EntidadEstatica extends Entidad {
 
 	//protected int posicionX;
 	//protected float posicionY;
@@ -34,11 +34,11 @@ public abstract class EntidadEstatica extends Entidad{
 		   					alto);
 	}
 
-	public Rectangle getBoundsTop(){
-		return new Rectangle((int) (getPosX()), //+ 32/4),
-							(int) getPosY(),
-							ancho,///2,
-							alto);///2);
+	public Rectangle getBoundsTop() {
+		return new Rectangle((int) (getPosX()), // + 32/4),
+				(int) getPosY(),
+				ancho, /// 2,
+				alto);/// 2);
 	}
 
 	public Rectangle getBoundsRight(){
@@ -48,17 +48,17 @@ public abstract class EntidadEstatica extends Entidad{
 							alto/2);
 	}
 
-	public Rectangle getBoundsLeft(){
+	public Rectangle getBoundsLeft() {
 		return new Rectangle((int) getPosX(),
-							(int) getPosY() + alto/4,
-							ancho/8,
-							alto/2);
+				(int) getPosY() + alto / 4,
+				ancho / 8,
+				alto / 2);
 	}
 
-	public Rectangle getBoundsBottom(){
-		return new Rectangle((int) getPosX() + ancho/4,
-							(int) getPosY() + alto - alto/4,
-							ancho/2,
-							alto/4);
+	public Rectangle getBoundsBottom() {
+		return new Rectangle((int) getPosX() + ancho / 4,
+				(int) getPosY() + alto - alto / 4,
+				ancho / 2,
+				alto / 4);
 	}
 }

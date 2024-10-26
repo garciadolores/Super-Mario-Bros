@@ -15,7 +15,7 @@ public class PiranhaPlant extends Enemigo {
 		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
-		velocidadY = 0; 
+		velocidadY = 0;
 		posicionInicial = y;
 		fabrica = factory;
 	}
@@ -42,7 +42,7 @@ public class PiranhaPlant extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
-	
+
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
 		cambiarDireccion();
@@ -50,20 +50,24 @@ public class PiranhaPlant extends Enemigo {
 		posicionY += ((int)velocidadY * 0.5f);
 		this.observer.actualizar();
 	}
-	
+
 	public void cambiarDireccion() {
-		//aceleracion
+		// aceleracion
 		float delta = 0.03f;
-		
-		
-		//Llega al tope y baja
-		if(posicionY == posicionInicial) {
+
+		// Llega al tope y baja
+		if (posicionY == posicionInicial) {
 			velocidadY += delta;
 		}
-		//Llega al fondo y sube
-		if(posicionY == posicionInicial + alto) {
+		// Llega al fondo y sube
+		if (posicionY == posicionInicial + alto) {
 			velocidadY -= delta;
 		}
 
+	}
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
 	}
 }

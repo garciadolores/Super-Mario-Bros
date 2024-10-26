@@ -2,8 +2,9 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Vistas.Observer;
 import Juego.Partida;
+import Vistas.Observer;
+import java.awt.Rectangle;
 
 public class Goomba extends Enemigo {
 	protected Observer observer;
@@ -60,6 +61,11 @@ public class Goomba extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
+
+    @Override
+    public Rectangle getBounds() {
+        return new Rectangle(x,(int)y,ancho,alto);
+    }
 
 	@Override
 	public void setObserver(Observer observerEntidad) {

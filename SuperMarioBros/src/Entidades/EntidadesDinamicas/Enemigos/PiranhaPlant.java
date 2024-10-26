@@ -2,8 +2,8 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Vistas.Observer;
 import Juego.Partida;
+import Vistas.Observer;
 
 public class PiranhaPlant extends Enemigo {
 	protected Observer observer;
@@ -46,8 +46,8 @@ public class PiranhaPlant extends Enemigo {
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
 		cambiarDireccion();
-
-		posicionY += (int) velocidadY;
+		
+		posicionY += ((int)velocidadY * 0.5f);
 		this.observer.actualizar();
 	}
 

@@ -7,7 +7,7 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
 import Entidades.EntidadesEstaticas.*;
-import Vistas.Observer;
+import Vistas.ObserverEntidades;
 import Vistas.PanelPantallaPartida;
 
 
@@ -17,8 +17,10 @@ public class Partida {
 	protected LinkedList<PowerUp> powerUps;
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
-
-	private Enemigo enemigoEncolado;
+	
+	private Enemigo enemigoEncolado = null;
+	private EntidadEstatica bloqueARemover = null;
+	protected PanelPantallaPartida panel;
 
 	public Partida() {
 		powerUps = new LinkedList<PowerUp>();
@@ -64,52 +66,75 @@ public class Partida {
 
 	// Actualiza el estado del juego en cada ciclo
 	public void tick(PanelPantallaPartida panel) {
+		this.panel = panel;
 		// Actualizar el jugador
 		jugador.tick();
+		
+		
 
 		// Actualizar los enemigos
 		for (Enemigo enemigo : enemigos) {
 			enemigo.tick(); // Pasar el panel a tick() de los enemigos
 		}
-
 		if(enemigoEncolado != null) {
-            agregarEnemigo(enemigoEncolado);
-            Observer observerEnemigo =  panel.agregarEntidadesLogicas(enemigoEncolado);
-            enemigoEncolado.registrarObserver(observerEnemigo);
-            //panel.agregarEntidadesLogicas(enemigoEncolado);
-            enemigoEncolado = null;
-        }
-    }
+			agregarEnemigo(enemigoEncolado);
+			panel.agregarEntidadesLogicas(enemigoEncolado);
+			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
+			enemigoEncolado.setObserver(observerEntidades);
+			observerEntidades.setVisible(true);
+			
+			enemigoEncolado = null;
 
-    public void agregarEnemigoALista(Enemigo enem){
-        enemigoEncolado = enem;
-    }
+			/*
+			power.visitar(jugador);
+			panel.eliminarObserver((ObserverEntidades) power.getObserver());
+			powerUps.remove(power);
+			panel.actualizarPuntos();
+			panel.actualizarVidas();*/
+
+
+
+		}
+
+		if(bloqueARemover != null){
+			getBloques().remove(bloqueARemover);
+			bloqueARemover = null;
+		}
+
+
+		//Chequeo de colisiones
+		detectarColisionesEstaticas();
+		detectarColisionesPowerUp();
+		detectarColisionesEnemigos();
+		
+
+	}
 	
 	public synchronized void detectarColisionesEstaticas() {
 	//List<EntidadEstatica> bloques = this.getBloques();
 
 	for (EntidadEstatica bloque : bloques) {
-		
+
 		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
-			jugador.setPosY(bloque.getPosY() - jugador.alto);
 			jugador.setVelY(0);
+			jugador.setPosY((int)bloque.getPosY() - jugador.alto);
+			
 			jugador.setEnElAire(false);
 		}
-		
-		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() - jugador.ancho);
-		}
-
-		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() + jugador.ancho);
-		}
-
-		
 
 		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
 			jugador.setPosY(bloque.getPosY() + jugador.alto);
 			jugador.setVelY(0);
 		}
+
+		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
+			jugador.setPosX(bloque.getPosX() - jugador.alto);
+		}
+
+		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
+			jugador.setPosX(bloque.getPosX() + jugador.alto);
+		}
+		
 	}
 	}
 	
@@ -117,22 +142,12 @@ public class Partida {
 		//List<PowerUp> powerUps = this.getPowerUps();
 
 		for (PowerUp power : powerUps) {
-			if (jugador.getBoundsRight().intersects(power.getBoundsLeft())) {
+			if (jugador.getBounds().intersects(power.getBounds())) {
 				power.visitar(jugador);
-			}
-
-			if (jugador.getBoundsLeft().intersects(power.getBoundsRight())) {
-				// this.setPosX(power.getPosX() + 32 );
-			}
-
-			if (jugador.getBoundsBottom().intersects(power.getBoundsTop())) {
-				jugador.setPosY(power.getPosY() - jugador.getAlto());
-
-			}
-
-			if (jugador.getBoundsTop().intersects(power.getBoundsBottom())) {
-				jugador.setPosY(power.getPosY() + jugador.getAlto());
-
+				panel.eliminarObserver((ObserverEntidades) power.getObserver());
+				powerUps.remove(power);
+				panel.actualizarPuntos();
+				panel.actualizarVidas();
 			}
 		}
 	}
@@ -141,6 +156,10 @@ public class Partida {
 		//List<Enemigo> enemigos = this.getEnemigos();
 
 		for (Enemigo enemigo : enemigos){
+
+			
+
+
 			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft())){
 				//Mario muere
 			}
@@ -157,6 +176,15 @@ public class Partida {
 				//Muere el enemigo
 			}
 		}
+	}
+	
+	public void agregarEnemigoALista(Enemigo enem) {
+		enemigoEncolado = enem;
+		
+	}
+
+	private void bloqueAEliminar(EntidadEstatica bloque){
+		bloqueARemover = bloque;
 	}
 
 	/*public synchronized void detectarColisionesEnemigosBloques(){
@@ -182,5 +210,6 @@ public class Partida {
 			}
 		}
 	}*/
+
 
 }

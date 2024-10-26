@@ -75,7 +75,7 @@ public class Spiny extends Enemigo {
 
 	public void setearDireccion() {
 		//al contacto con el suelo determina su direccion
-		int distanciaAJugador = posicionX - partida.getJugador().getPosicionX();
+		int distanciaAJugador = posicionX - partida.getJugador().getPosX();
 		if(distanciaAJugador >= 0) {
 			irDerecha = true;
 		}else {
@@ -107,6 +107,11 @@ public class Spiny extends Enemigo {
 
 	public Observer getObserver() {
 		return observer;
+	}
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer=observerEntidad;
 	}
 
 	@Override

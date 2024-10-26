@@ -16,7 +16,7 @@ import Juego.EntidadLogica;
 import Juego.Juego;
 import Juego.Partida;
 
-public class ControladorVistas implements ControladorDeVistas, ControladorEntreJuegoVista{
+public class ControladorVistas implements ControladorDeVistas, ControladorEntreJuegoVista {
 	protected JFrame ventana;
 	protected PanelPantallaPrincipal panelPantallaPrincipal;
 	protected PanelPantallaPartida panelPantallaPartida;
@@ -35,9 +35,9 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		configurarVentana();
 		registrarOyenteVentana();
 	}
-	
+
 	public void registrarOyenteVentana() {
-		
+
 	}
 
 	public void configurarVentana() {
@@ -52,27 +52,24 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	@Override
 	public void mostrarPantallaFinJuego() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void mostrarPantallaPartida() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void accionarInicioJuego(AbstractFactory factory) {
-		
-		//GeneradorNivel nuevoGen = new GeneradorNivel(factory);
-		//Partida partidaActual = nuevoGen.generarNivel();
-		
-		
-		
+
+		// GeneradorNivel nuevoGen = new GeneradorNivel(factory);
+		// Partida partidaActual = nuevoGen.generarNivel();
+
 		ventana.setContentPane(panelPantallaPartida);
 		Partida partidaActual = juego.iniciar(factory);
-		
-		
+
 		panelPantallaPartida.cargarNivel(partidaActual);
 		panelPantallaPartida.requestFocus();
 		refrescar();
@@ -106,7 +103,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	@Override
 	public void cambiarModoJuego(int modo) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	public void mostrarPantallaInicial() {
@@ -136,6 +133,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	@Override
 	public Observer registrarEntidadLogica(EntidadLogica entidadLogica) {
 		Observer observerEntidad = panelPantallaPartida.agregarEntidadesLogicas(entidadLogica);
+		entidadLogica.setObserver(observerEntidad);
 		refrescar();
 		return observerEntidad;
 	}

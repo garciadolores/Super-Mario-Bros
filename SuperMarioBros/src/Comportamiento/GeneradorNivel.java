@@ -74,16 +74,22 @@ public class GeneradorNivel {
                         	break;
                         case '0':
                         	crearBloquePregunta(x, y, partidaActual);   
+                        	break;
                         case '1':
                             crearChampinonVerde(x, y, partidaActual);
+                            break;
                         case '2':
                             crearSuperChampinon(x, y, partidaActual);
+                            break;
                         case '3':
                             crearFlorDeFuego(x, y, partidaActual);
+                            break;
                         case '4':
                             crearMoneda(x, y, partidaActual);
+                            break;
                         case '5':
                         	crearEstrella(x, y, partidaActual);
+                        	break;
                         	
                         default:
                             // No hacer nada para otros caracteres

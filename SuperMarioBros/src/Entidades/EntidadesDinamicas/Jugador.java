@@ -8,9 +8,8 @@ import Vistas.Observer;
 
 import java.awt.Rectangle;
 
-public class Jugador extends EntidadDinamica implements EntidadJugador{
+public class Jugador extends EntidadDinamica implements EntidadJugador {
 
-	protected int puntaje;
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -19,7 +18,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 	protected Partida partida;
 	protected boolean enElAire = false;
 	protected boolean enElSuelo = false;
-	protected EstadosMario estado;
+	protected EstadosMario estadoActual;
+	protected EstadosMario estadoAnterior;
 	protected int vidas;
 	protected int monedas;
 	protected int puntos;
@@ -28,10 +28,9 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
-		puntaje = 0;
 		//alturaSuelo = y;
 		this.partida = partida;
-		this.estado = new EstadoMarioNormal(this);
+		this.estadoActual = new EstadoMarioNormal(this);
 		vidas = 3;
 		monedas = 0;
 		puntos = 0;
@@ -58,30 +57,37 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 		void setSpriteEstaticoIzquierda();
 
 		void setSpriteSaltando();
+
+		void setSpriteSaltandoIzquierda();
+
 	}
 
-	public EstadosMario getEstado() {
-		return estado;
+	public EstadosMario getEstadoActual() {
+		return estadoActual;
+	}
+	
+	public EstadosMario getEstadoAnterior() {
+		return estadoAnterior;
 	}
 
 	public void serAfectadoPowerUp(Estrella estrella) {
-		estado.consumirEstrella(estrella);
+		estadoActual.consumirEstrella(estrella);
 	}
 
 	public void serAfectadoPowerUp(SuperChampinon superChampi) {
-		estado.consumirSuperChampinon(superChampi);
+		estadoActual.consumirSuperChampinon(superChampi);
 	}
 
 	public void serAfectadoPowerUp(ChampinonVerde champiVerde) {
-		estado.consumirChampinonVerde(champiVerde);
+		estadoActual.consumirChampinonVerde(champiVerde);
 	}
 
 	public void serAfectadoPowerUp(FlorDeFuego flor) {
-		estado.consumirFlorDeFuego(flor);
+		estadoActual.consumirFlorDeFuego(flor);
 	}
 
 	public void serAfectadoPowerUp(Moneda moneda) {
-		estado.consumirMoneda(moneda);
+		estadoActual.consumirMoneda(moneda);
 	}
 
 	public void registrarObserver(Observer observerJugador) {
@@ -94,6 +100,14 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 
 	public float getPosY() {
 		return posicionY;
+	}
+	
+	public void cambiarAncho(int a) {
+		ancho = a;
+	}
+	
+	public void cambiarAlto(int a) {
+		alto = a;
 	}
 
 	public int getVelocidadX() {
@@ -115,38 +129,38 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 	public void setSprite(Sprite sprite) {
 		this.sprite = sprite;
 	}
-	
+
 	public Sprite getSprite() {
 		return sprite;
 	}
-	
-    public int getVidas() {
-        return vidas;
-    }
 
-    public void sumarVida() {
-        vidas++;
-    }
+	public int getVidas() {
+		return vidas;
+	}
 
-    public int getMonedas() {
-        return monedas;
-    }
+	public void sumarVida() {
+		vidas++;
+	}
 
-    public void sumarMoneda() {
-        monedas++;
-    }
+	public int getMonedas() {
+		return monedas;
+	}
 
-    public void sumarPuntos(int suma) {
-        puntos += suma;
-    }
+	public void sumarMoneda() {
+		monedas++;
+	}
 
-    public int getPuntos() {
-        return puntos;
-    }
+	public void sumarPuntos(int suma) {
+		puntos += suma;
+	}
 
-    public void restarPuntos(int resta) {
-        puntos -= resta;
-    }
+	public int getPuntos() {
+		return puntos;
+	}
+
+	public void restarPuntos(int resta) {
+		puntos -= resta;
+	}
 
 	public void gravedad(){
 		setVelY(velocidadY + 0.5f);
@@ -171,15 +185,15 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 	public Observer getObserver() {
 		return observer;
 	}
-	
+
 	public void tick() {
 		posicionX = (getVelocidadX() + posicionX);
 		posicionY = (int) (getVelocidadY() + posicionY);
-		this.observer.actualizar();
 		partida.detectarColisionesEstaticas();
 		partida.detectarColisionesPowerUp();
 		//Hasta que no este implementada las colisiones no hay gravedad
 		gravedad();
+		this.observer.actualizar();
 	}
 
 	@Override
@@ -234,7 +248,13 @@ public class Jugador extends EntidadDinamica implements EntidadJugador{
 		return posicionX;
 	}
 
-	public void cambiarEstado(EstadosMario estado) {
-		this.estado = estado;
+	public void cambiarEstadoActual(EstadosMario est) {
+		estadoAnterior = estadoActual;
+		estadoActual = est;
+	}
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
 	}
 }

@@ -54,10 +54,10 @@ public class Lakitu extends Enemigo {
 			cambiarMovimiento();
 			
 			//corrige moviemiento en los margenes
-			if(posicionX < partida.getJugador().getPosicionX() - 200 - 32) {
-				posicionX = partida.getJugador().getPosicionX() - 200 - 32;
-			}else if(posicionX > partida.getJugador().getPosicionX() + 200 - 32) {
-				posicionX = partida.getJugador().getPosicionX() + 200 - 32;				
+			if(posicionX < partida.getJugador().getPosX() - 200 - 32) {
+				posicionX = partida.getJugador().getPosX() - 200 - 32;
+			}else if(posicionX > partida.getJugador().getPosX() + 200 - 32) {
+				posicionX = partida.getJugador().getPosX() + 200 - 32;				
 			}
 			
 			//modificacion de velocidad respecto a la del jugador
@@ -88,7 +88,7 @@ public class Lakitu extends Enemigo {
 	public void cambiarMovimiento() {
 		
 		int rango = 200;
-		int posJugador = partida.getJugador().getPosicionX();
+		int posJugador = partida.getJugador().getPosX();
 		
 		int recorrido = Math.abs(posJugador - posicionX - ancho);
 		
@@ -102,10 +102,21 @@ public class Lakitu extends Enemigo {
 	
 	private void entraEnRango() {
 		
-		if(posicionX < partida.getJugador().getPosicionX()) {
+		if(posicionX < partida.getJugador().getPosX()) {
 			enRango = true;
 		}
 		
 	} 
 	//----------------|-----------------------x-----------------------|---------
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer=observerEntidad;
+	}
+
+	@Override
+	public void cambiarDireccion() {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+	}
 }

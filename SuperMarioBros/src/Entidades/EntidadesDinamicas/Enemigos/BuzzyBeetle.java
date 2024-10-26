@@ -45,4 +45,9 @@ public class BuzzyBeetle extends Enemigo {
 	public void tick(){
 		
 	}
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
 }

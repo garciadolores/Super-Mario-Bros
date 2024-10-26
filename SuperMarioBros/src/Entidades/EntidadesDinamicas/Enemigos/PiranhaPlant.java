@@ -68,4 +68,9 @@ public class PiranhaPlant extends Enemigo {
 		}
 
 	}
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer=observerEntidad;
+	}
 }

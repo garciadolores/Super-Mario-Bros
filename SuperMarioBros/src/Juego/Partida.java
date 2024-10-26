@@ -78,8 +78,22 @@ public class Partida {
 		}
 		if(enemigoEncolado != null) {
 			agregarEnemigo(enemigoEncolado);
-			enemigoEncolado.registrarObserver(new ObserverEntidades(enemigoEncolado));
+			panel.agregarEntidadesLogicas(enemigoEncolado);
+			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
+			enemigoEncolado.setObserver(observerEntidades);
+			observerEntidades.setVisible(true);
+			
 			enemigoEncolado = null;
+
+			/*
+			power.visitar(jugador);
+			panel.eliminarObserver((ObserverEntidades) power.getObserver());
+			powerUps.remove(power);
+			panel.actualizarPuntos();
+			panel.actualizarVidas();*/
+
+
+
 		}
 
 		if(bloqueARemover != null){
@@ -197,63 +211,5 @@ public class Partida {
 		}
 	}*/
 
-	public synchronized void detectarColisionesEnemigos(){
-		//List<Enemigo> enemigos = this.getEnemigos();
-
-		for (Enemigo enemigo : enemigos){
-
-			
-
-
-			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft())){
-				//Mario muere
-			}
-
-			if (jugador.getBoundsLeft().intersects(enemigo.getBoundsRight())){
-				//Mario muere
-			}
-
-			if (jugador.getBoundsTop().intersects(enemigo.getBoundsBottom())){
-				//Mario muere
-			}
-
-			if (jugador.getBoundsBottom().intersects(enemigo.getBoundsTop())){
-				//Muere el enemigo
-			}
-		}
-	}
-	
-	public void agregarEnemigoALista(Enemigo enem) {
-		enemigoEncolado = enem;
-		
-	}
-
-	private void bloqueAEliminar(EntidadEstatica bloque){
-		bloqueARemover = bloque;
-	}
-
-	/*public synchronized void detectarColisionesEnemigosBloques(){
-		//List<Enemigo> enemigos = this.getEnemigos();
-		//List<EntidadEstatica> bloques = this.getBloques();
-
-		for(Enemigo enemigo : enemigos){
-			for (EntidadEstatica bloque : bloques){
-				if (enemigo.getBoundsRight().intersects(bloque.getBoundsLeft())){
-					//enemigo.setPosX(bloque.getPosX() - enemigo.ancho);
-					enemigo.cambiarDireccion();
-				}
-
-				if (enemigo.getBoundsLeft().intersects(bloque.getBoundsRight())){
-					//enemigo.setPosX(bloque.getPosX() + enemigo.ancho);
-					enemigo.cambiarDireccion();
-				}
-
-				if (enemigo.getBoundsBottom().intersects(bloque.getBoundsTop())){
-					enemigo.setPosY(bloque.getPosY() - enemigo.alto);
-					enemigo.setVelY(0);
-				}
-			}
-		}
-	}*/
 
 }

@@ -73,7 +73,6 @@ public class Lakitu extends Enemigo {
 				Spiny nuevoSpiny = new Spiny(new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Spiny.png"), posicionX, (int)posicionY+20, partida, fabrica);
 				nuevoSpiny.registrarObserver(getObserver());
 				partida.agregarEnemigoALista(nuevoSpiny);
-				System.out.println("crea un spiny---- Lakitu");
 			}
 			
 		}else {
@@ -112,6 +111,11 @@ public class Lakitu extends Enemigo {
 	public void cambiarDireccion() {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+	}
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
 	}
 
 	

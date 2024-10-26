@@ -73,9 +73,7 @@ public class Partida {
 
 	// Actualiza el estado del juego en cada ciclo
 	public void tick(PanelPantallaPartida panel) {
-
 		this.panel = panel;
-
 		// Actualizar el jugador
 		jugador.tick();
 		
@@ -87,8 +85,22 @@ public class Partida {
 		}
 		if(enemigoEncolado != null) {
 			agregarEnemigo(enemigoEncolado);
-			enemigoEncolado.registrarObserver(new ObserverEntidades(enemigoEncolado));
+			panel.agregarEntidadesLogicas(enemigoEncolado);
+			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
+			enemigoEncolado.setObserver(observerEntidades);
+			observerEntidades.setVisible(true);
+			
 			enemigoEncolado = null;
+
+			/*
+			power.visitar(jugador);
+			panel.eliminarObserver((ObserverEntidades) power.getObserver());
+			powerUps.remove(power);
+			panel.actualizarPuntos();
+			panel.actualizarVidas();*/
+
+
+
 		}
 
 		if(bloqueARemover != null){
@@ -129,7 +141,8 @@ public class Partida {
 		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
 			jugador.setPosX(bloque.getPosX() + jugador.alto);
 		}
-  }
+		
+	}
 	}
 	
 	public synchronized void detectarColisionesPowerUp() {
@@ -204,5 +217,6 @@ public class Partida {
 			}
 		}
 	}*/
+
 
 }

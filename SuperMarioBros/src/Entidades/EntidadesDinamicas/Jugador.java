@@ -104,7 +104,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		return y;
 	}
 	
-
 	public void cambiarAncho(int a) {
 		ancho = a;
 	}
@@ -245,28 +244,18 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public void setPartida(Partida partida) {
 		this.partida = partida;
 	}
+/* 
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'setObserver'");
+	}
 
-	/*
+	/* 
 	public int getPosicionX() {
 		return posicionX;
 	}
-	//prueba
-	public float getPosicionY() {
-		return posicionY;
-	}
-
-	public void setPosicionX(int posX) {
-		posicionX = posX;
-	}
-	
-	public void setPosicionY(float posY) {
-		posicionY = posY;
-	}
-
-
-	//fin prueba
-	*/
-  
+*/
 	public void cambiarEstadoActual(EstadosMario est) {
 		estadoAnterior = estadoActual;
 		estadoActual = est;
@@ -275,6 +264,5 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
-
 	}
 }

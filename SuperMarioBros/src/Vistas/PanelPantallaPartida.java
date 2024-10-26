@@ -8,7 +8,6 @@ import Juego.EntidadLogica;
 import Juego.Partida;
 
 import java.awt.Color;
-
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Point;
@@ -45,7 +44,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		JLayeredPane layeredPane = new JLayeredPane();
 		layeredPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
-
 		// Crear el panel que contiene el juego
 		panelPartida = new JPanel();
 		panelPartida.setLayout(null);
@@ -90,7 +88,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 		// Mover el viewport para seguir al jugador
 
-		int jugadorX = partidaActual.getJugador().getPosicionX();
+		int jugadorX = partidaActual.getJugador().getPosX();
 
 		JViewport viewport = scrollPane.getViewport();
 		int nuevaVistaX = Math.max(0, jugadorX - viewport.getWidth() / 2);

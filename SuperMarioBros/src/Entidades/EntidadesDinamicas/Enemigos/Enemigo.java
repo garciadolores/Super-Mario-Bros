@@ -79,9 +79,15 @@ public abstract class Enemigo extends EntidadDinamica {
 		// Actualizar observadores (UI, etc.)
 		//this.observer.actualizar();
 	}
-
-	public abstract void cambiarDireccion();
-
+    
+	public void cambiarDireccion(){
+         velocidadX= velocidadX*(-1);
+	}
+    
+	public Rectangle getBoundsLateral(){
+        return new Rectangle( getPosX()-2,(int) getPosY(),ancho+4,alto/2);
+	}
+	
         @Override
 	public Rectangle getBounds() {
 		return new Rectangle((int) (getPosX() + ancho / 2 - ancho / 4),
@@ -122,6 +128,10 @@ public abstract class Enemigo extends EntidadDinamica {
 		this.partida = partida;
 	}
 
+    public void reacomodar(int altBloque){
+		posicionY = altBloque - alto;
+		velocidadY=0;
+	}
 	// public void registrarObserver(Observer observer) {
 	// this.observer = observer;
 	// }

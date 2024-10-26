@@ -15,7 +15,7 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
     @Override
     public void tick() {
         // Mover en base a la velocidad y la dirección
-        cambiarDireccion();
+        //cambiarDireccion();
         koopaTroopa.posicionX += koopaTroopa.velocidadX;
         koopaTroopa.posicionY += koopaTroopa.velocidadY;
 
@@ -24,7 +24,7 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
 
     }
 
-    public void cambiarDireccion() {
+    /*public void cambiarDireccion() {
         int rango = 32;
         int recorrido = Math.abs(koopaTroopa.posicionInicial - koopaTroopa.posicionX);
 
@@ -33,7 +33,7 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
 
         }
 
-    }
+    }*/
 
     public String stringSprite() {
         if (koopaTroopa.velocidadX == 1) {

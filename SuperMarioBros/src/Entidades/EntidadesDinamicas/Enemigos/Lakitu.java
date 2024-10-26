@@ -70,11 +70,9 @@ public class Lakitu extends Enemigo {
 			}else {
 				//reinicia el contador, genera un spiny
 				contador = 0;
-				Spiny nuevoSpiny = new Spiny(sprite, posicionX, (int)posicionY, partida, fabrica);
+				Spiny nuevoSpiny = new Spiny(new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Spiny.png"), posicionX, (int)posicionY+20, partida, fabrica);
 				nuevoSpiny.registrarObserver(getObserver());
-				
 				partida.agregarEnemigoALista(nuevoSpiny);
-				System.out.println("crea un spiny---- Lakitu");
 			}
 			
 		}else {
@@ -94,7 +92,7 @@ public class Lakitu extends Enemigo {
 		
 
 		if (recorrido >= rango) {
-			velocidadX *= -1; // Cambia la direcciÃ³n en X cuando colisiona
+			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
 		}
 	}
 	
@@ -107,16 +105,16 @@ public class Lakitu extends Enemigo {
 		}
 		
 	} 
-	//----------------|-----------------------x-----------------------|---------
-
-	@Override
-	public void setObserver(Observer observerEntidad) {
-		observer=observerEntidad;
-	}
 
 	@Override
 	public void cambiarDireccion() {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
 	}
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer=observerEntidad;
+	}
+
 }

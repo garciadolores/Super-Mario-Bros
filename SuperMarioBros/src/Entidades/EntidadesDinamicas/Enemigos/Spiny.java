@@ -43,40 +43,10 @@ public class Spiny extends Enemigo {
 		return posicionY;
 	}
 
-	public void tick() {
-        // Mover en base a la velocidad y la dirección
-        if(tocoSuelo && recienCreado) {
-            recienCreado = false;
-            setearDireccion();
-            if(irDerecha) {
-                velocidadX = 1;
-            }else {
-                velocidadX = -1;
-            }
-        }
-
-        //ver despues
-        //gravedad();
-
-        if(velocidadY > 3){
-            velocidadY = 3;
-        }
-
-        //Actualziar posicion
-        posicionX += velocidadX;
-        posicionY += velocidadY;
-
-        colision();
-
-        System.out.println("Spiny: "+posicionX+", "+posicionY+", VelocidadY:"+velocidadY);
-        // Actualizar observadores (UI, etc.)
-        observer.actualizar();
-    }
-
 	public void setearDireccion() {
 		//al contacto con el suelo determina su direccion
 		int distanciaAJugador = posicionX - partida.getJugador().getPosX();
-		if(distanciaAJugador >= 0) {
+		if(distanciaAJugador <= 0) {
 			irDerecha = true;
 		}else {
 			irDerecha = false;
@@ -108,15 +78,41 @@ public class Spiny extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
+	
+	public void tick() {
+		// Mover en base a la velocidad y la dirección
+		if(tocoSuelo && recienCreado) {
+			recienCreado = false;
+			setearDireccion();
+			if(irDerecha) {
+				velocidadX = 1;
+			}else {
+				velocidadX = -1;
+			}
+		}
+		
+		colision();
+		
+		//Actualziar posicion
+		posicionX += velocidadX;
+		posicionY += velocidadY;
+		
+		gravedad();
+		
+
+		// Actualizar observadores (UI, etc.)
+		observer.actualizar();
+	}
 
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer=observerEntidad;
 	}
 
-	@Override
+	/*@Override
 	public void cambiarDireccion() {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
-	}
+	}*/
+
 }

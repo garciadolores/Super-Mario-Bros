@@ -7,7 +7,11 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
 import Entidades.EntidadesEstaticas.*;
+
+import Vistas.Observer;
 import Vistas.ObserverEntidades;
+import Vistas.ObserverGrafico;
+
 import Vistas.PanelPantallaPartida;
 
 
@@ -17,10 +21,13 @@ public class Partida {
 	protected LinkedList<PowerUp> powerUps;
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
+
 	
 	private Enemigo enemigoEncolado = null;
 	private EntidadEstatica bloqueARemover = null;
+
 	protected PanelPantallaPartida panel;
+
 
 	public Partida() {
 		powerUps = new LinkedList<PowerUp>();
@@ -102,11 +109,11 @@ public class Partida {
 		}
 
 
-		//Chequeo de colisiones
+		//Chequeo de colisione
 		detectarColisionesEstaticas();
 		detectarColisionesPowerUp();
 		detectarColisionesEnemigos();
-		
+		detectarColisionesEnemigosBloques();
 
 	}
 	
@@ -187,29 +194,22 @@ public class Partida {
 		bloqueARemover = bloque;
 	}
 
-	/*public synchronized void detectarColisionesEnemigosBloques(){
+	public synchronized void detectarColisionesEnemigosBloques(){
 		//List<Enemigo> enemigos = this.getEnemigos();
 		//List<EntidadEstatica> bloques = this.getBloques();
 
 		for(Enemigo enemigo : enemigos){
 			for (EntidadEstatica bloque : bloques){
-				if (enemigo.getBoundsRight().intersects(bloque.getBoundsLeft())){
-					//enemigo.setPosX(bloque.getPosX() - enemigo.ancho);
-					enemigo.cambiarDireccion();
-				}
-
-				if (enemigo.getBoundsLeft().intersects(bloque.getBoundsRight())){
-					//enemigo.setPosX(bloque.getPosX() + enemigo.ancho);
-					enemigo.cambiarDireccion();
-				}
-
-				if (enemigo.getBoundsBottom().intersects(bloque.getBoundsTop())){
-					enemigo.setPosY(bloque.getPosY() - enemigo.alto);
+				 if( enemigo.getBounds().intersects(bloque.getBounds()) ){
 					enemigo.setVelY(0);
-				}
+                    enemigo.reacomodar((int) bloque.getPosY());
+				 }
+				 if( enemigo.getBoundsLateral().intersects(bloque.getBounds()) ){
+					enemigo.cambiarDireccion();
+				 }
 			}
 		}
-	}*/
+	}
 
 
 }

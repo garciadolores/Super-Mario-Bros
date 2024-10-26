@@ -11,8 +11,8 @@ import java.awt.Rectangle;
 public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	protected Observer observer;
-	protected int posicionX;
-	protected float posicionY;
+	//protected int posicionX;
+	//protected float posicionY;
 	protected int velocidadX;
 	protected float velocidadY;
 	protected Partida partida;
@@ -26,9 +26,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
-		posicionX = x;
-		posicionY = y;
-		//alturaSuelo = y;
+		//posicionX = x;
+		//posicionY = y;
 		this.partida = partida;
 		this.estadoActual = new EstadoMarioNormal(this);
 		vidas = 3;
@@ -95,11 +94,11 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	}
 
 	public int getPosX() {
-		return posicionX;
+		return x;
 	}
 
 	public float getPosY() {
-		return posicionY;
+		return y;
 	}
 	
 	public void cambiarAncho(int a) {
@@ -113,7 +112,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public int getVelocidadX() {
 		return velocidadX;
 	}
-
+	@Override
 	public float getVelocidadY() {
 		return velocidadY;
 	}
@@ -121,7 +120,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public void setVelX(int velX) {
 		velocidadX = velX;
 	}
-
+	@Override
 	public void setVelY(float velY) {
 		velocidadY = velY;
 	}
@@ -187,67 +186,73 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	}
 
 	public void tick() {
-		posicionX = (getVelocidadX() + posicionX);
-		posicionY = (int) (getVelocidadY() + posicionY);
-		partida.detectarColisionesEstaticas();
-		partida.detectarColisionesPowerUp();
-		//Hasta que no este implementada las colisiones no hay gravedad
+		setX(getVelocidadX() + getX());
+		setY((int) (getVelocidadY() + getY()));
+		
 		gravedad();
+
 		this.observer.actualizar();
 	}
 
-	@Override
+	
 	public void setPosX(int pos) {
-		posicionX = pos;
+		x = pos;
 	}
-
+	
 	public void setPosY(float pos) {
-		posicionY = pos;
+		y = pos;
 	}
-
-	public Rectangle getBounds(){
-		return new Rectangle((int)(getPosX() + 32/2 - 32/4),
-		 					(int)(getPosY() + 32/2),
-							32/2,
-		   					32/2);
+	
+	public Rectangle getBounds() {
+		return new Rectangle((int) (getPosX() + ancho / 2 - ancho / 4),
+				(int) (getPosY() + alto / 2),
+				ancho / 2,
+				alto / 2);
 	}
 
 	public Rectangle getBoundsTop() {
-		return new Rectangle(posicionX + 8,
-				(int) posicionY,
+		return new Rectangle(getX() + 8,
+				(int) getY(),
 				ancho / 2,
 				alto / 2);
 	}
 
 	public Rectangle getBoundsRight() {
-		return new Rectangle((int) getPosX() + ancho - 5,
-				(int) getPosY() + 5,
-				5,
-				alto - 10);
+		return new Rectangle((int) getPosX() + ancho - 4,
+				(int) getPosY() + 4,
+				4,
+				alto - 12);
 	}
 
 	public Rectangle getBoundsLeft() {
-		return new Rectangle(posicionX,
-				(int) posicionY + 4,
+		return new Rectangle(getX(),
+				(int) getY() + 4,
 				4,
 				alto - 10);
 	}
 
 	public Rectangle getBoundsBottom() {
-		return new Rectangle(posicionX + 8,
-							(int)posicionY + (32/2),
-							16,
-							32/2);
+		return new Rectangle(getX() + 8,
+				(int) getY() + (alto / 2),
+				16,
+				alto / 2);
 	}
 
 	public void setPartida(Partida partida) {
 		this.partida = partida;
 	}
+/* 
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'setObserver'");
+	}
 
+	/* 
 	public int getPosicionX() {
 		return posicionX;
 	}
-
+*/
 	public void cambiarEstadoActual(EstadosMario est) {
 		estadoAnterior = estadoActual;
 		estadoActual = est;

@@ -4,6 +4,7 @@ import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
+import java.awt.Rectangle;
 
 public class BuzzyBeetle extends Enemigo {
 	protected Observer observer;
@@ -37,14 +38,35 @@ public class BuzzyBeetle extends Enemigo {
 		observer = observerEntidad;
 	}
 
-	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+	public Observer getObserver() {
+		return observer;
 	}
 
-	public void tick(){
-		
+    @Override
+    public Rectangle getBounds() {
+        return new Rectangle(x,(int)y,ancho,alto);
+    }
+	
+	public void tick() {
+		// Mover en base a la velocidad y la dirección
+		//cambiarDireccion();
+		posicionX += velocidadX;
+		posicionY += velocidadY;
+        
+		gravedad();
+		// Actualizar observadores (UI, etc.)
+		this.observer.actualizar();
 	}
+
+	/*public void cambiarDireccion() {
+		int rango = 32;
+		int recorrido = Math.abs(posicionInicial - posicionX);
+
+		if (recorrido > rango) {
+			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
+		}
+
+	}*/
 
 	@Override
 	public void setObserver(Observer observerEntidad) {

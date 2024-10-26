@@ -44,6 +44,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		JLayeredPane layeredPane = new JLayeredPane();
 		layeredPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
+		// Crear el panel que contiene el juego
 		panelPartida = new JPanel();
 		panelPartida.setLayout(null);
 		panelPartida.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
@@ -84,7 +85,11 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	}
 
 	private void actualizarCamara() {
-		int jugadorX = partidaActual.getJugador().getPosicionX();
+
+		// Mover el viewport para seguir al jugador
+
+		int jugadorX = partidaActual.getJugador().getPosX();
+
 		JViewport viewport = scrollPane.getViewport();
 		int nuevaVistaX = Math.max(0, jugadorX - viewport.getWidth() / 2);
 		viewport.setViewPosition(new Point(nuevaVistaX, viewport.getViewPosition().y));

@@ -42,18 +42,6 @@ public class GeneradorNivel {
                         case '#':
                            crearBloqueSolido(x, y, partidaActual);
                             break;
-                        case 'S':
-                           crearLadrilloSolido(x, y, partidaActual);
-                            break;
-                        case 'C':
-                            crearTuberiaCuerpo(x, y, partidaActual);
-                            break;
-                        case 'T':
-                            crearTuberiaTope(x, y, partidaActual);
-                            break;
-                        case 'G':
-                            crearGoomba(x, y, partidaActual);
-                            break;
                         case 'P':
                             crearPiranhaPlant(x, y, partidaActual);
                             break;
@@ -72,6 +60,18 @@ public class GeneradorNivel {
                         case 'Y':
                         	crearSpiny(x, y, partidaActual);
                         	break;
+                        case 'S':
+                           crearLadrilloSolido(x, y, partidaActual);
+                            break;
+                        case 'C':
+                            crearTuberiaCuerpo(x, y, partidaActual);
+                            break;
+                        case 'T':
+                            crearTuberiaTope(x, y, partidaActual);
+                            break;
+                        case 'G':
+                            crearGoomba(x, y, partidaActual);
+                            break;
                         case '0':
                         	crearBloquePregunta(x, y, partidaActual);   
                         	break;
@@ -118,6 +118,10 @@ public class GeneradorNivel {
 				partida.getEnemigos().addLast(fabrica.crearSpiny(x, y, partida));
 			}
 			
+			public void crearPiranhaPlant(int x, int y, Partida partida) {
+				partida.getEnemigos().addLast(fabrica.crearPiranhaPlant(x, y, partida));
+			}
+			
 			public void crearJugador(int x, int y, Partida partida) {
 			    partida.agregarJugador(fabrica.crearJugador(x, y, partida));
 			}
@@ -140,10 +144,6 @@ public class GeneradorNivel {
 			
 			public void crearGoomba(int x, int y, Partida partida) {
 			    partida.getEnemigos().addLast(fabrica.crearGoomba(x, y, partida));
-			}
-			
-			public void crearPiranhaPlant(int x, int y, Partida partida) {
-				partida.getEnemigos().addLast(fabrica.crearPiranhaPlant(x, y, partida));
 			}
 			
 			public void crearKoopaTroopa(int x, int y, Partida partida) {

@@ -82,8 +82,8 @@ public class Spiny extends Enemigo {
 		if(distanciaAJugador >= 0) {
 			irDerecha = true;
 		}else {
-			
-		}irDerecha = false;
+			irDerecha = false;
+		}
 
 	}
 	

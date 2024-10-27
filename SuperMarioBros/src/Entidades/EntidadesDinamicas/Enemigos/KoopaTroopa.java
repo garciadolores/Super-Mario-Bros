@@ -1,12 +1,14 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import Comportamiento.Visitor;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
+import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
 
-public class KoopaTroopa extends Enemigo {
+public class KoopaTroopa extends Enemigo implements Visitor{
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -65,6 +67,11 @@ public class KoopaTroopa extends Enemigo {
 
 	public void tick() {
 		estado.tick();
+	}
+
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.recibirDanio(this);
 	}
 
 }

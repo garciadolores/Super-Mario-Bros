@@ -21,11 +21,8 @@ public class Partida {
 	protected LinkedList<PowerUp> powerUps;
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
-
-	
 	private Enemigo enemigoEncolado = null;
 	private EntidadEstatica bloqueARemover = null;
-
 	protected PanelPantallaPartida panel;
 
 
@@ -71,14 +68,16 @@ public class Partida {
 		enemigos.addLast(enemigo);
 	}
 
+	public PanelPantallaPartida getPanel(){
+		return panel;
+	}
+
 	// Actualiza el estado del juego en cada ciclo
 	public void tick(PanelPantallaPartida panel) {
 		this.panel = panel;
 		// Actualizar el jugador
 		jugador.tick();
 		
-		
-
 		// Actualizar los enemigos
 		for (Enemigo enemigo : enemigos) {
 			enemigo.tick(); // Pasar el panel a tick() de los enemigos
@@ -91,15 +90,6 @@ public class Partida {
 			observerEntidades.setVisible(true);
 			
 			enemigoEncolado = null;
-
-			/*
-			power.visitar(jugador);
-			panel.eliminarObserver((ObserverEntidades) power.getObserver());
-			powerUps.remove(power);
-			panel.actualizarPuntos();
-			panel.actualizarVidas();*/
-
-
 
 		}
 
@@ -163,19 +153,7 @@ public class Partida {
 		//List<Enemigo> enemigos = this.getEnemigos();
 
 		for (Enemigo enemigo : enemigos){
-
-			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft()) ||
-			 	jugador.getBoundsLeft().intersects(enemigo.getBoundsRight()) ||
-				jugador.getBoundsTop().intersects(enemigo.getBoundsBottom())){
-				//Mario muere
-				jugador.setVelY(-10);
-				jugador.morirConRetraso();
-				jugador.resetearPosicion();
-			}
-
-			if (jugador.getBoundsBottom().intersects(enemigo.getBoundsTop())){
-				//Muere el enemigo
-			}
+			enemigo.visitar(jugador);
 		}
 	}
 	

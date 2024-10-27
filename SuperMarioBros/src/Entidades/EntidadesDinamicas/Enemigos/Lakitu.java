@@ -1,5 +1,6 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
@@ -118,8 +119,7 @@ public class Lakitu extends Enemigo {
 	}
 
 	@Override
-	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+	public void visitar(Jugador jugador) {
+		jugador.recibirDanio(this);
 	}
 }

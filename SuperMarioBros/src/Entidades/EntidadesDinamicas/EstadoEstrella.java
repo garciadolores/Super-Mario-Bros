@@ -2,15 +2,20 @@ package Entidades.EntidadesDinamicas;
 
 
 
-import java.util.Timer;
-import java.util.TimerTask;
-
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
 import Fabricas.Sprite;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class EstadoEstrella implements Jugador.EstadosMario {
 
@@ -91,4 +96,40 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void setSpriteSaltandoIzquierda() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
 	}
+
+
+    @Override
+    public void recibirDanio(Goomba goomba) {
+        //Los enemigos reciben daño
+    }
+
+
+    @Override
+    public void recibirDanio(KoopaTroopa koopa) {
+        //Los enemigos reciben daño
+    }
+
+
+    @Override
+    public void recibirDanio(Lakitu lakitu) {
+        //Los enemigos reciben daño
+    }
+
+
+    @Override
+    public void recibirDanio(PiranhaPlant plant) {
+        //Los enemigos reciben daño
+    }
+
+
+    @Override
+    public void recibirDanio(Spiny spiny) {
+       //Los enemigos reciben daño
+    }
+
+
+    @Override
+    public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+        //Los enemigos reciben daño
+    }
 }

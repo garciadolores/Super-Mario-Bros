@@ -1,12 +1,14 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
 
-public class BuzzyBeetle extends Enemigo {
+public class BuzzyBeetle extends Enemigo implements Visitor{
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -72,4 +74,9 @@ public class BuzzyBeetle extends Enemigo {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'setObserver'");
 	}
+
+    @Override
+    public void visitar(Jugador jugador) {
+        jugador.recibirDanio(this);
+    }
 }

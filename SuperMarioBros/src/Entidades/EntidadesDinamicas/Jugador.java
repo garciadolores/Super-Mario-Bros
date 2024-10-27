@@ -38,7 +38,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	protected int puntos;
 	private int posicionInicialX;
     private int posicionInicialY;
-    private boolean estaMuerto = false;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
@@ -86,6 +85,18 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		void recibirDanio(Spiny spiny);
 
 		void recibirDanio(BuzzyBeetle buzzyBeetle);
+
+		void golpear(BloqueDePregunta bloqueDePregunta);
+
+		void golpear(BloqueSolido bloque);
+
+		void golpear(LadrilloSolido ladrillo);
+
+		void golpear(TuberiaCuerpo tuberia);
+
+		void golpear(TuberiaTope tuberia);
+
+		void golpear(Vacio vacio);
 	}
 
 	public EstadosMario getEstadoActual() {
@@ -301,13 +312,9 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public void resetearPosicion() {
         this.x = posicionInicialX;
         this.y = posicionInicialY;
-        estaMuerto = false;
-        //setVelX(0);
-        //setVelY(0);
     }
 
     public void morir() {
-        estaMuerto = true;
         setVelX(0); // Detiene el movimiento
         setVelY(0);
     }
@@ -337,119 +344,26 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	}
 
 	public void golpear(BloqueDePregunta bloqueDePregunta){
-		if (this.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
-			this.setVelY(0);
-			this.setPosY((int)bloqueDePregunta.getPosY() - this.alto);
-			
-			this.setEnElAire(false);
-		}
-
-		if (this.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			this.setPosY(bloqueDePregunta.getPosY() + this.alto);
-			this.setVelY(0);
-		}
-
-		if (this.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
-			this.setPosX(bloqueDePregunta.getPosX() - this.alto);
-		}
-
-		if (this.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
-			this.setPosX(bloqueDePregunta.getPosX() + this.alto);
-		}
+		estadoActual.golpear(bloqueDePregunta);
 	}
 	
 	public void golpear(BloqueSolido bloque){
-		if (this.getBoundsBottom().intersects(bloque.getBounds())) {
-			this.setVelY(0);
-			this.setPosY((int)bloque.getPosY() - this.alto);
-			
-			this.setEnElAire(false);
-		}
-
-		if (this.getBoundsTop().intersects(bloque.getBounds())) {
-			this.setPosY(bloque.getPosY() + this.alto);
-			this.setVelY(0);
-		}
-
-		if (this.getBoundsRight().intersects(bloque.getBounds())) {
-			this.setPosX(bloque.getPosX() - this.alto);
-		}
-
-		if (this.getBoundsLeft().intersects(bloque.getBounds())) {
-			this.setPosX(bloque.getPosX() + this.alto);
-		}
+		estadoActual.golpear(bloque);
 	}
 
 	public void golpear(LadrilloSolido ladrillo){
-		if (this.getBoundsBottom().intersects(ladrillo.getBounds())) {
-			this.setVelY(0);
-			this.setPosY((int)ladrillo.getPosY() - this.alto);
-			
-			this.setEnElAire(false);
-		}
-
-		if (this.getBoundsTop().intersects(ladrillo.getBounds())) {
-			this.setPosY(ladrillo.getPosY() + this.alto);
-			//this.setVelY(0);
-		}
-
-		if (this.getBoundsRight().intersects(ladrillo.getBounds())) {
-			this.setPosX(ladrillo.getPosX() - this.alto);
-		}
-
-		if (this.getBoundsLeft().intersects(ladrillo.getBounds())) {
-			this.setPosX(ladrillo.getPosX() + this.alto);
-		}
+		estadoActual.golpear(ladrillo);
 	}
 
 	public void golpear(TuberiaCuerpo tuberia){
-		if (this.getBoundsBottom().intersects(tuberia.getBounds())) {
-			this.setVelY(0);
-			this.setPosY((int)tuberia.getPosY() - this.alto);
-			
-			this.setEnElAire(false);
-		}
-
-		if (this.getBoundsTop().intersects(tuberia.getBounds())) {
-			this.setPosY(tuberia.getPosY() + this.alto);
-			this.setVelY(0);
-		}
-
-		if (this.getBoundsRight().intersects(tuberia.getBounds())) {
-			this.setPosX(tuberia.getPosX() - this.alto);
-		}
-
-		if (this.getBoundsLeft().intersects(tuberia.getBounds())) {
-			this.setPosX(tuberia.getPosX() + this.alto);
-		}
+		estadoActual.golpear(tuberia);
 	}
 
 	public void golpear(TuberiaTope tuberia){
-		if (this.getBoundsBottom().intersects(tuberia.getBounds())) {
-			this.setVelY(0);
-			this.setPosY((int)tuberia.getPosY() - this.alto);
-			
-			this.setEnElAire(false);
-		}
-
-		if (this.getBoundsTop().intersects(tuberia.getBounds())) {
-			this.setPosY(tuberia.getPosY() + this.alto);
-			this.setVelY(0);
-		}
-
-		if (this.getBoundsRight().intersects(tuberia.getBounds())) {
-			this.setPosX(tuberia.getPosX() - this.alto);
-		}
-
-		if (this.getBoundsLeft().intersects(tuberia.getBounds())) {
-			this.setPosX(tuberia.getPosX() + this.alto);
-		}
+		estadoActual.golpear(tuberia);
 	}
 
 	public void golpear(Vacio vacio){
-		//no hace nada
-		if (this.getBounds().intersects(vacio.getBounds())){
-			this.resetearPosicion();
-		}
+		estadoActual.golpear(vacio);
 	}
 }

@@ -121,4 +121,8 @@ public class Spiny extends Enemigo implements Visitor{
 	public void visitar(Jugador jugador) {
 		jugador.recibirDanio(this);
 	}
+
+	public void visitar(EntidadEstatica bloque) {
+		bloque.tocar(this);
+	}
 }

@@ -2,6 +2,7 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import Comportamiento.Visitor;
 import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
@@ -42,6 +43,7 @@ public class Goomba extends Enemigo implements Visitor{
 		posicionX += velocidadX;
 		posicionY += velocidadY;
 
+		//gravedad();
 		// Actualizar observadores (UI, etc.)
 		this.observer.actualizar();
 	}
@@ -78,5 +80,9 @@ public class Goomba extends Enemigo implements Visitor{
     public void visitar(Jugador jugador) {
         jugador.recibirDanio(this);
     }
+
+	public void visitar(EntidadEstatica bloque) {
+		bloque.tocar(this);
+	}
 
 }

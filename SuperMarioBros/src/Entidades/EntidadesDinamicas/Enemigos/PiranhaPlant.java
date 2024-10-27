@@ -19,6 +19,7 @@ public class PiranhaPlant extends Enemigo {
 		velocidadY = 0; 
 		posicionInicial = y;
 		fabrica = factory;
+		atravieza = true;
 	}
 
 	@Override

@@ -41,11 +41,11 @@ public class BuzzyBeetle extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
-
+	/*
     @Override
     public Rectangle getBounds() {
         return new Rectangle(x,(int)y,ancho,alto);
-    }
+    }*/
 	
 	public void tick() {
 		// Mover en base a la velocidad y la dirección

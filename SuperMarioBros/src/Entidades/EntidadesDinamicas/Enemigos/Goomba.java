@@ -35,7 +35,7 @@ public class Goomba extends Enemigo {
 	public float getPosY() {
 		return posicionY;
 	}
-
+	@Override
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
 		//cambiarDireccion();
@@ -65,10 +65,11 @@ public class Goomba extends Enemigo {
 		return observer;
 	}
 
+	/*
     @Override
     public Rectangle getBounds() {
         return new Rectangle(x,(int)y,ancho,alto);
-    }
+    }*/
 
 	@Override
 	public void setObserver(Observer observerEntidad) {

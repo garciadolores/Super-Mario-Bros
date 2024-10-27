@@ -17,6 +17,8 @@ public abstract class Enemigo extends EntidadDinamica {
 	protected int direccionX = 1;
 	protected float direccionY = 1;
 
+	protected boolean atravieza = false;
+
 	public Enemigo(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
 		posicionX = x;
@@ -67,7 +69,7 @@ public abstract class Enemigo extends EntidadDinamica {
 		// Lógica para detectar si está en el suelo
 		return false; // Implementar colisión con el suelo
 	}
-
+	
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
 		posicionX += velocidadX;
@@ -77,7 +79,7 @@ public abstract class Enemigo extends EntidadDinamica {
 		gravedad();
 
 		// Actualizar observadores (UI, etc.)
-		//this.observer.actualizar();
+		this.observer.actualizar();
 	}
     
 	public void cambiarDireccion(){
@@ -90,10 +92,10 @@ public abstract class Enemigo extends EntidadDinamica {
 	
         @Override
 	public Rectangle getBounds() {
-		return new Rectangle((int) (getPosX() + ancho / 2 - ancho / 4),
-				(int) (getPosY() + alto / 2),
-				ancho / 2,
-				alto / 2);
+		return new Rectangle(getPosX(),
+				(int) getPosY(),
+				ancho,
+				alto);
 	}
 
 	public Rectangle getBoundsTop() {
@@ -127,13 +129,14 @@ public abstract class Enemigo extends EntidadDinamica {
 	public void setPartida(Partida partida) {
 		this.partida = partida;
 	}
-
+	
     public void reacomodar(int altBloque){
-		posicionY = altBloque - alto;
-		velocidadY=0;
+		if(!atravieza){
+			posicionY = altBloque - alto;
+			velocidadY=0;
+		}
 	}
 	// public void registrarObserver(Observer observer) {
 	// this.observer = observer;
 	// }
-
 }

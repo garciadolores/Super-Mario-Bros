@@ -66,7 +66,6 @@ public class Spiny extends Enemigo {
 				tocoSuelo = true;
 				posicionY = bloque.getPosY()-32;
 				velocidadY = 0;
-				System.out.println("hubo colison");
 			}
 		}
 	}

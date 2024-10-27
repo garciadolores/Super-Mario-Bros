@@ -112,25 +112,8 @@ public class Partida {
 
 	for (EntidadEstatica bloque : bloques) {
 
-		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
-			jugador.setVelY(0);
-			jugador.setPosY((int)bloque.getPosY() - jugador.alto);
-			
-			jugador.setEnElAire(false);
-		}
+		bloque.visitar(jugador);
 
-		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
-			jugador.setPosY(bloque.getPosY() + jugador.alto);
-			jugador.setVelY(0);
-		}
-
-		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() - jugador.alto);
-		}
-
-		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() + jugador.alto);
-		}
 		
 	}
 	}
@@ -166,29 +149,14 @@ public class Partida {
 		bloqueARemover = bloque;
 	}
 
-	/*public synchronized void detectarColisionesEnemigosBloques(){
-		//List<Enemigo> enemigos = this.getEnemigos();
-		//List<EntidadEstatica> bloques = this.getBloques();
+	public synchronized void detectarColisionesEnemigosBloques(){
 
 		for(Enemigo enemigo : enemigos){
 			for (EntidadEstatica bloque : bloques){
-				if (enemigo.getBoundsRight().intersects(bloque.getBoundsLeft())){
-					//enemigo.setPosX(bloque.getPosX() - enemigo.ancho);
-					enemigo.cambiarDireccion();
-				}
-
-				if (enemigo.getBoundsLeft().intersects(bloque.getBoundsRight())){
-					//enemigo.setPosX(bloque.getPosX() + enemigo.ancho);
-					enemigo.cambiarDireccion();
-				}
-
-				if (enemigo.getBoundsBottom().intersects(bloque.getBoundsTop())){
-					enemigo.setPosY(bloque.getPosY() - enemigo.alto);
-					enemigo.setVelY(0);
-				}
+				enemigo.visitar(bloque);
 			}
 		}
-	}*/
+	}
 
 
 }

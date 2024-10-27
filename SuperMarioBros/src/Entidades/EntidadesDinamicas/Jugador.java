@@ -11,6 +11,12 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.BloqueDePregunta;
+import Entidades.EntidadesEstaticas.BloqueSolido;
+import Entidades.EntidadesEstaticas.LadrilloSolido;
+import Entidades.EntidadesEstaticas.TuberiaCuerpo;
+import Entidades.EntidadesEstaticas.TuberiaTope;
+import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.Partida;
@@ -329,5 +335,118 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
 		estadoActual.recibirDanio(buzzyBeetle);
 	}
+
+	public void golpear(BloqueDePregunta bloqueDePregunta){
+		if (this.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
+			this.setVelY(0);
+			this.setPosY((int)bloqueDePregunta.getPosY() - this.alto);
+			
+			this.setEnElAire(false);
+		}
+
+		if (this.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
+			this.setPosY(bloqueDePregunta.getPosY() + this.alto);
+			this.setVelY(0);
+		}
+
+		if (this.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
+			this.setPosX(bloqueDePregunta.getPosX() - this.alto);
+		}
+
+		if (this.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
+			this.setPosX(bloqueDePregunta.getPosX() + this.alto);
+		}
+	}
 	
+	public void golpear(BloqueSolido bloque){
+		if (this.getBoundsBottom().intersects(bloque.getBounds())) {
+			this.setVelY(0);
+			this.setPosY((int)bloque.getPosY() - this.alto);
+			
+			this.setEnElAire(false);
+		}
+
+		if (this.getBoundsTop().intersects(bloque.getBounds())) {
+			this.setPosY(bloque.getPosY() + this.alto);
+			this.setVelY(0);
+		}
+
+		if (this.getBoundsRight().intersects(bloque.getBounds())) {
+			this.setPosX(bloque.getPosX() - this.alto);
+		}
+
+		if (this.getBoundsLeft().intersects(bloque.getBounds())) {
+			this.setPosX(bloque.getPosX() + this.alto);
+		}
+	}
+
+	public void golpear(LadrilloSolido ladrillo){
+		if (this.getBoundsBottom().intersects(ladrillo.getBounds())) {
+			this.setVelY(0);
+			this.setPosY((int)ladrillo.getPosY() - this.alto);
+			
+			this.setEnElAire(false);
+		}
+
+		if (this.getBoundsTop().intersects(ladrillo.getBounds())) {
+			this.setPosY(ladrillo.getPosY() + this.alto);
+			this.setVelY(0);
+		}
+
+		if (this.getBoundsRight().intersects(ladrillo.getBounds())) {
+			this.setPosX(ladrillo.getPosX() - this.alto);
+		}
+
+		if (this.getBoundsLeft().intersects(ladrillo.getBounds())) {
+			this.setPosX(ladrillo.getPosX() + this.alto);
+		}
+	}
+
+	public void golpear(TuberiaCuerpo tuberia){
+		if (this.getBoundsBottom().intersects(tuberia.getBounds())) {
+			this.setVelY(0);
+			this.setPosY((int)tuberia.getPosY() - this.alto);
+			
+			this.setEnElAire(false);
+		}
+
+		if (this.getBoundsTop().intersects(tuberia.getBounds())) {
+			this.setPosY(tuberia.getPosY() + this.alto);
+			this.setVelY(0);
+		}
+
+		if (this.getBoundsRight().intersects(tuberia.getBounds())) {
+			this.setPosX(tuberia.getPosX() - this.alto);
+		}
+
+		if (this.getBoundsLeft().intersects(tuberia.getBounds())) {
+			this.setPosX(tuberia.getPosX() + this.alto);
+		}
+	}
+
+	public void golpear(TuberiaTope tuberia){
+		if (this.getBoundsBottom().intersects(tuberia.getBounds())) {
+			this.setVelY(0);
+			this.setPosY((int)tuberia.getPosY() - this.alto);
+			
+			this.setEnElAire(false);
+		}
+
+		if (this.getBoundsTop().intersects(tuberia.getBounds())) {
+			this.setPosY(tuberia.getPosY() + this.alto);
+			this.setVelY(0);
+		}
+
+		if (this.getBoundsRight().intersects(tuberia.getBounds())) {
+			this.setPosX(tuberia.getPosX() - this.alto);
+		}
+
+		if (this.getBoundsLeft().intersects(tuberia.getBounds())) {
+			this.setPosX(tuberia.getPosX() + this.alto);
+		}
+	}
+
+	public void golpear(Vacio vacio){
+		//no hace nada
+	}
 }

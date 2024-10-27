@@ -1,5 +1,6 @@
 package Entidades.EntidadesEstaticas;
 
+import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.Sprite;
 import Juego.Entidad;
 import java.awt.Color;
@@ -72,4 +73,6 @@ public abstract class EntidadEstatica extends Entidad {
 		g2d.draw(getBoundsRight());
 		g2d.draw(getBoundsLeft());
 	}
+
+    public abstract void visitar(Jugador jugador);
 }

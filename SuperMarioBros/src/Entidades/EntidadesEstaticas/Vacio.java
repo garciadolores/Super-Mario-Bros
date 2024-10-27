@@ -1,5 +1,6 @@
 package Entidades.EntidadesEstaticas;
 
+import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
@@ -43,6 +44,11 @@ public class Vacio extends EntidadEstatica {
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.golpear(this);
 	}
 
 }

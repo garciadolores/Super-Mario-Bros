@@ -1,12 +1,15 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
 
-public class BuzzyBeetle extends Enemigo {
+public class BuzzyBeetle extends Enemigo implements Visitor{
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -49,14 +52,16 @@ public class BuzzyBeetle extends Enemigo {
 	
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
-		cambiarDireccion();
+		//cambiarDireccion();
 		posicionX += velocidadX;
 		posicionY += velocidadY;
+		gravedad();
 
 		// Actualizar observadores (UI, etc.)
 		this.observer.actualizar();
 	}
 
+        @Override
 	public void cambiarDireccion() {
 		int rango = 32;
 		int recorrido = Math.abs(posicionInicial - posicionX);
@@ -71,5 +76,15 @@ public class BuzzyBeetle extends Enemigo {
 	public void setObserver(Observer observerEntidad) {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'setObserver'");
+	}
+
+    @Override
+    public void visitar(Jugador jugador) {
+        jugador.recibirDanio(this);
+    }
+
+	@Override
+	public void visitar(EntidadEstatica bloque) {
+		bloque.tocar(this);
 	}
 }

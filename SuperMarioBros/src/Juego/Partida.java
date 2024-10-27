@@ -21,11 +21,8 @@ public class Partida {
 	protected LinkedList<PowerUp> powerUps;
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
-
-	
 	private Enemigo enemigoEncolado = null;
 	private EntidadEstatica bloqueARemover = null;
-
 	protected PanelPantallaPartida panel;
 
 
@@ -71,14 +68,16 @@ public class Partida {
 		enemigos.addLast(enemigo);
 	}
 
+	public PanelPantallaPartida getPanel(){
+		return panel;
+	}
+
 	// Actualiza el estado del juego en cada ciclo
 	public void tick(PanelPantallaPartida panel) {
 		this.panel = panel;
 		// Actualizar el jugador
 		jugador.tick();
 		
-		
-
 		// Actualizar los enemigos
 		for (Enemigo enemigo : enemigos) {
 			enemigo.tick(); // Pasar el panel a tick() de los enemigos
@@ -91,15 +90,6 @@ public class Partida {
 			observerEntidades.setVisible(true);
 			
 			enemigoEncolado = null;
-
-			/*
-			power.visitar(jugador);
-			panel.eliminarObserver((ObserverEntidades) power.getObserver());
-			powerUps.remove(power);
-			panel.actualizarPuntos();
-			panel.actualizarVidas();*/
-
-
 
 		}
 
@@ -118,30 +108,13 @@ public class Partida {
 	}
 	
 	public synchronized void detectarColisionesEstaticas() {
-	//List<EntidadEstatica> bloques = this.getBloques();
 
 	for (EntidadEstatica bloque : bloques) {
 
-		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
-			jugador.setVelY(0);
-			jugador.setPosY((int)bloque.getPosY() - jugador.alto);
-			
-			jugador.setEnElAire(false);
-		}
+		bloque.visitar(jugador);
+		panel.actualizarPuntos();
+		panel.actualizarVidas();
 
-		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
-			jugador.setPosY(bloque.getPosY() + jugador.alto);
-			jugador.setVelY(0);
-		}
-
-		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() - jugador.alto);
-		}
-
-		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() + jugador.alto);
-		}
-		
 	}
 	}
 	
@@ -160,22 +133,9 @@ public class Partida {
 	}
 
 	public synchronized void detectarColisionesEnemigos(){
-		//List<Enemigo> enemigos = this.getEnemigos();
 
 		for (Enemigo enemigo : enemigos){
-
-			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft()) ||
-			 	jugador.getBoundsLeft().intersects(enemigo.getBoundsRight()) ||
-				jugador.getBoundsTop().intersects(enemigo.getBoundsBottom())){
-				//Mario muere
-				jugador.setVelY(-10);
-				jugador.morirConRetraso();
-				jugador.resetearPosicion();
-			}
-
-			if (jugador.getBoundsBottom().intersects(enemigo.getBoundsTop())){
-				//Muere el enemigo
-			}
+			enemigo.visitar(jugador);
 		}
 	}
 	
@@ -188,29 +148,19 @@ public class Partida {
 		bloqueARemover = bloque;
 	}
 
-	/*public synchronized void detectarColisionesEnemigosBloques(){
-		//List<Enemigo> enemigos = this.getEnemigos();
-		//List<EntidadEstatica> bloques = this.getBloques();
+	public synchronized void detectarColisionesEnemigosBloques(){
 
 		for(Enemigo enemigo : enemigos){
 			for (EntidadEstatica bloque : bloques){
-				if (enemigo.getBoundsRight().intersects(bloque.getBoundsLeft())){
-					//enemigo.setPosX(bloque.getPosX() - enemigo.ancho);
+				 if( enemigo.getBounds().intersects(bloque.getBounds()) ){
+					enemigo.reacomodar((int)bloque.getPosY());
+				 }
+				 if( enemigo.getBoundsLateral().intersects(bloque.getBounds())){
 					enemigo.cambiarDireccion();
-				}
-
-				if (enemigo.getBoundsLeft().intersects(bloque.getBoundsRight())){
-					//enemigo.setPosX(bloque.getPosX() + enemigo.ancho);
-					enemigo.cambiarDireccion();
-				}
-
-				if (enemigo.getBoundsBottom().intersects(bloque.getBoundsTop())){
-					enemigo.setPosY(bloque.getPosY() - enemigo.alto);
-					enemigo.setVelY(0);
-				}
+				 }
 			}
 		}
-	}*/
+	}
 
 
 }

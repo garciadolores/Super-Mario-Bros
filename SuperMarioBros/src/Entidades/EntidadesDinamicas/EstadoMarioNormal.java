@@ -11,6 +11,12 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.BloqueDePregunta;
+import Entidades.EntidadesEstaticas.BloqueSolido;
+import Entidades.EntidadesEstaticas.LadrilloSolido;
+import Entidades.EntidadesEstaticas.TuberiaCuerpo;
+import Entidades.EntidadesEstaticas.TuberiaTope;
+import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
 
 public class EstadoMarioNormal implements Jugador.EstadosMario {
@@ -89,38 +95,200 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		jugador.resetearPosicion();
 	}
 
-
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
-		jugador.morirConRetraso();
-		jugador.resetearPosicion();
+		if (jugador.getBoundsRight().intersects(koopa.getBoundsLeft()) ||
+			jugador.getBoundsLeft().intersects(koopa.getBoundsRight()) ||
+			jugador.getBoundsTop().intersects(koopa.getBoundsBottom())){
+			//Mario muere
+			jugador.morir();
+			jugador.resetearPosicion();
+			jugador.restarVidas();
+
+		} else if (jugador.getBoundsBottom().intersects(koopa.getBoundsTop())){
+			//koopa muere (aunque habria que hacerle un contador de golpes porque tienen que ser 2 por lo menos)
+
+		}
 	}
 
 
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
-		jugador.morirConRetraso();
-		jugador.resetearPosicion();
+		if (jugador.getBoundsRight().intersects(lakitu.getBoundsLeft()) ||
+		 	jugador.getBoundsLeft().intersects(lakitu.getBoundsRight()) ||
+			jugador.getBoundsTop().intersects(lakitu.getBoundsBottom())){
+			//Mario muere
+			jugador.morir();
+			jugador.resetearPosicion();
+			jugador.restarVidas();
+
+		} else if (jugador.getBoundsBottom().intersects(lakitu.getBoundsTop())){
+			//Lakitu muere
+
+		}
 	}
 
 
 	@Override
 	public void recibirDanio(PiranhaPlant plant) {
-		jugador.morirConRetraso();
-		jugador.resetearPosicion();
+		if (jugador.getBounds().intersects(plant.getBounds())){
+			//Mario muere
+			jugador.morir();
+			jugador.resetearPosicion();
+			jugador.restarVidas();
+		}
 	}
 
 
 	@Override
 	public void recibirDanio(Spiny spiny) {
-		jugador.morirConRetraso();
-		jugador.resetearPosicion();
+		if (jugador.getBounds().intersects(spiny.getBounds())){
+				//Mario muere
+				jugador.morir();
+				jugador.resetearPosicion();
+				jugador.restarVidas();
+		}
 	}
 
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		jugador.morirConRetraso();
-		jugador.resetearPosicion();
+		if (jugador.getBoundsRight().intersects(buzzyBeetle.getBoundsLeft()) ||
+		 	jugador.getBoundsLeft().intersects(buzzyBeetle.getBoundsRight()) ||
+			jugador.getBoundsTop().intersects(buzzyBeetle.getBoundsBottom())){
+			//Mario muere
+			jugador.morir();
+			jugador.resetearPosicion();
+			jugador.restarVidas();
+			
+		} else if (jugador.getBoundsBottom().intersects(buzzyBeetle.getBoundsTop())){
+			//Muere el buzzy beetle
+
+		}
+	}
+
+		@Override
+	public void golpear(BloqueDePregunta bloqueDePregunta) {
+		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
+			jugador.setVelY(0);
+			jugador.setPosY((int)bloqueDePregunta.getPosY() - jugador.getAlto());
+			
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
+			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
+			jugador.setVelY(0);
+		}
+
+		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
+			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAlto());
+		}
+
+		if (jugador.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
+			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAlto());
+		}
+	}
+
+	@Override
+	public void golpear(BloqueSolido bloque) {
+		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
+			jugador.setVelY(0);
+			jugador.setPosY((int)bloque.getPosY() - jugador.getAlto());
+			
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
+			jugador.setPosY(bloque.getPosY() + jugador.getAlto());
+			jugador.setVelY(0);
+		}
+
+		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
+			jugador.setPosX(bloque.getPosX() - jugador.getAlto());
+		}
+
+		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
+			jugador.setPosX(bloque.getPosX() + jugador.getAlto());
+		}
+	}
+
+	@Override
+	public void golpear(LadrilloSolido ladrillo) {
+		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
+			jugador.setVelY(0);
+			jugador.setPosY((int)ladrillo.getPosY() - jugador.getAlto());
+			
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(ladrillo.getBounds())) {
+			jugador.setPosY(ladrillo.getPosY() + jugador.getAlto());
+			jugador.setVelY(0);
+		}
+
+		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
+			jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
+		}
+
+		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
+			jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
+		}
+	}
+
+	@Override
+	public void golpear(TuberiaCuerpo tuberia) {
+		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
+			jugador.setVelY(0);
+			jugador.setPosY((int)tuberia.getPosY() - jugador.getAlto());
+			
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(tuberia.getBounds())) {
+			jugador.setPosY(tuberia.getPosY() + jugador.getAlto());
+			jugador.setVelY(0);
+		}
+
+		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
+			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+		}
+
+		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
+			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+		}
+	}
+
+	@Override
+	public void golpear(TuberiaTope tuberia) {
+		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
+			jugador.setVelY(0);
+			jugador.setPosY((int)tuberia.getPosY() - jugador.getAlto());
+			
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(tuberia.getBounds())) {
+			jugador.setPosY(tuberia.getPosY() + jugador.getAlto());
+			jugador.setVelY(0);
+		}
+
+		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
+			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+		}
+
+		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
+			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+		}
+	}
+
+	@Override
+	public void golpear(Vacio vacio) {
+		if (jugador.getBounds().intersects(vacio.getBounds())){
+			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+			jugador.restarVidas();
+			jugador.restarPuntos(15);
+			jugador.resetearPosicion();
+		}
 	}
 }

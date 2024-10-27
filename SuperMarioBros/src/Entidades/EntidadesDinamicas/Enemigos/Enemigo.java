@@ -2,6 +2,7 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
@@ -18,6 +19,7 @@ public abstract class Enemigo extends EntidadDinamica {
 	protected Partida partida;
 	protected int direccionX = 1;
 	protected float direccionY = 1;
+	protected boolean atravieza = false;
 
 	public Enemigo(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
@@ -79,10 +81,12 @@ public abstract class Enemigo extends EntidadDinamica {
 		gravedad();
 
 		// Actualizar observadores (UI, etc.)
-		//this.observer.actualizar();
+		this.observer.actualizar();
 	}
 
-	public abstract void cambiarDireccion();
+	public void cambiarDireccion(){
+		velocidadX= velocidadX*(-1);
+	}
 
         @Override
 	public Rectangle getBounds() {
@@ -120,6 +124,17 @@ public abstract class Enemigo extends EntidadDinamica {
 				alto / 2);
 	}
 
+	public Rectangle getBoundsLateral(){
+        return new Rectangle( getPosX()-2,(int) getPosY(),ancho+4,alto/2);
+	}
+
+	public void reacomodar(int altBloque){
+		if(!atravieza){
+			posicionY = altBloque - alto;
+			velocidadY=0;
+		}
+	}
+
 	public void setPartida(Partida partida) {
 		this.partida = partida;
 	}
@@ -127,5 +142,7 @@ public abstract class Enemigo extends EntidadDinamica {
 	public abstract Observer getObserver();
 
 	public abstract void visitar(Jugador jugador);
+
+	public abstract void visitar(EntidadEstatica bloque);
 
 }

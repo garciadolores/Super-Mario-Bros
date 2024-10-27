@@ -11,6 +11,12 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.BloqueDePregunta;
+import Entidades.EntidadesEstaticas.BloqueSolido;
+import Entidades.EntidadesEstaticas.LadrilloSolido;
+import Entidades.EntidadesEstaticas.TuberiaCuerpo;
+import Entidades.EntidadesEstaticas.TuberiaTope;
+import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.Partida;
@@ -22,8 +28,6 @@ import java.util.TimerTask;
 public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	protected Observer observer;
-	//protected int posicionX;
-	//protected float posicionY;
 	protected int velocidadX;
 	protected float velocidadY;
 	protected Partida partida;
@@ -73,7 +77,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		void setSpriteSaltando();
 
 		void setSpriteSaltandoIzquierda();
-
+		
 		void recibirDanio(Goomba goomba);
 
 		void recibirDanio(KoopaTroopa koopa);
@@ -86,6 +90,17 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 		void recibirDanio(BuzzyBeetle buzzyBeetle);
 
+		void golpear(BloqueDePregunta bloqueDePregunta);
+
+		void golpear(BloqueSolido bloque);
+
+		void golpear(LadrilloSolido ladrillo);
+
+		void golpear(TuberiaCuerpo tuberia);
+
+		void golpear(TuberiaTope tuberia);
+
+		void golpear(Vacio vacio);
 	}
 
 	public EstadosMario getEstadoActual() {
@@ -139,6 +154,10 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public void serAfectadoPowerUp(Moneda moneda) {
 		estadoActual.consumirMoneda(moneda);
 	}
+	
+	public Partida getPartida(){
+		return partida;
+	}
 
 	public void registrarObserver(Observer observerJugador) {
 		observer = observerJugador;
@@ -186,6 +205,10 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public int getVidas() {
 		return vidas;
+	}
+
+	public void restarVidas(){
+		vidas--;
 	}
 
 	public void sumarVida() {
@@ -353,5 +376,36 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	            }
 	        }).start();
     	}
+        this.x = posicionInicialX;
+        this.y = posicionInicialY;
     }
+
+    public void morir() {
+        setVelX(0); // Detiene el movimiento
+        setVelY(0);
+    }
+
+	public void golpear(BloqueDePregunta bloqueDePregunta){
+		estadoActual.golpear(bloqueDePregunta);
+	}
+	
+	public void golpear(BloqueSolido bloque){
+		estadoActual.golpear(bloque);
+	}
+
+	public void golpear(LadrilloSolido ladrillo){
+		estadoActual.golpear(ladrillo);
+	}
+
+	public void golpear(TuberiaCuerpo tuberia){
+		estadoActual.golpear(tuberia);
+	}
+
+	public void golpear(TuberiaTope tuberia){
+		estadoActual.golpear(tuberia);
+	}
+
+	public void golpear(Vacio vacio){
+		estadoActual.golpear(vacio);
+	}
 }

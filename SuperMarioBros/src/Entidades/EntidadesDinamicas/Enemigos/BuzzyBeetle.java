@@ -1,11 +1,13 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
-
 import Comportamiento.Visitor;
 import Entidades.EntidadesDinamicas.Jugador;
 
@@ -52,14 +54,16 @@ public class BuzzyBeetle extends Enemigo implements Visitor {
 	
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
-		cambiarDireccion();
+		//cambiarDireccion();
 		posicionX += velocidadX;
 		posicionY += velocidadY;
+		gravedad();
 
 		// Actualizar observadores (UI, etc.)
 		this.observer.actualizar();
 	}
 
+        @Override
 	public void cambiarDireccion() {
 		int rango = 32;
 		int recorrido = Math.abs(posicionInicial - posicionX);
@@ -78,5 +82,10 @@ public class BuzzyBeetle extends Enemigo implements Visitor {
 	@Override
 	public void visitar(Jugador jugador) {
 		jugador.recibirDanio(this);
+	}
+
+	@Override
+	public void visitar(EntidadEstatica bloque) {
+		bloque.tocar(this);
 	}
 }

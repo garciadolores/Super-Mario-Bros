@@ -1,5 +1,12 @@
 package Entidades.EntidadesEstaticas;
 
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
+import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.Observer;
@@ -43,6 +50,47 @@ public class Vacio extends EntidadEstatica {
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.golpear(this);
+	}
+
+	@Override
+	public void tocar(BuzzyBeetle buzzyBeetle) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+	}
+
+	@Override
+	public void tocar(Goomba goomba) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+	}
+
+	@Override
+	public void tocar(KoopaTroopa koopa) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+	}
+
+	@Override
+	public void tocar(Lakitu lakitu) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+	}
+
+	@Override
+	public void tocar(PiranhaPlant plant) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+	}
+
+	@Override
+	public void tocar(Spiny spiny) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
 	}
 
 }

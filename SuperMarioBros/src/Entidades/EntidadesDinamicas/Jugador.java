@@ -22,8 +22,6 @@ import Juego.EntidadJugador;
 import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
-import java.util.Timer;
-import java.util.TimerTask;
 
 public class Jugador extends EntidadDinamica implements EntidadJugador {
 
@@ -40,8 +38,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	protected int puntos;
 	private int posicionInicialX;
     private int posicionInicialY;
-    private boolean estaMuerto = false;
-    private boolean esInvencible = false;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
@@ -111,30 +107,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		return estadoAnterior;
 	}
 
-	public void recibirDanio(Goomba goomba) {
-		estadoActual.recibirDanio(goomba);
-	}
-	
-	public void recibirDanio(KoopaTroopa koopa) {
-		estadoActual.recibirDanio(koopa);
-	}
-	
-	public void recibirDanio(Lakitu lakitu) {
-		estadoActual.recibirDanio(lakitu);
-	}
-	
-	public void recibirDanio(PiranhaPlant plant) {
-		estadoActual.recibirDanio(plant);
-	}
-	
-	public void recibirDanio(Spiny spiny) {
-		estadoActual.recibirDanio(spiny);
-	}
-	
-	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		estadoActual.recibirDanio(buzzyBeetle);
-	}
-	
 	public void serAfectadoPowerUp(Estrella estrella) {
 		estadoActual.consumirEstrella(estrella);
 	}
@@ -327,7 +299,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		return posicionX;
 	}
 */
-	
 	public void cambiarEstadoActual(EstadosMario est) {
 		estadoAnterior = estadoActual;
 		estadoActual = est;
@@ -339,31 +310,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	}
 
 	public void resetearPosicion() {
-		if (!esInvencible) {
-	        this.x = posicionInicialX;
-	        this.y = posicionInicialY;
-	        estaMuerto = false;
-	        //setVelX(0);
-	        //setVelY(0);
-		}
-    }
-
-    public void morirConRetraso() {
-    	if (!esInvencible) {
-	        estaMuerto = true;
-	        setVelX(0); // Detiene el movimiento
-	        setVelY(0);
-	
-	        // Crear un nuevo Thread para el retraso
-	        new Thread(() -> {
-	            try {
-	                // Pausa para la animación de muerte
-	                Thread.sleep(200);
-	            } catch (InterruptedException e) {
-	                Thread.currentThread().interrupt();
-	            }
-	        }).start();
-    	}
         this.x = posicionInicialX;
         this.y = posicionInicialY;
     }
@@ -372,6 +318,30 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
         setVelX(0); // Detiene el movimiento
         setVelY(0);
     }
+
+	public void recibirDanio(Goomba goomba) {
+		estadoActual.recibirDanio(goomba);
+	}
+	
+	public void recibirDanio(KoopaTroopa koopa) {
+		estadoActual.recibirDanio(koopa);
+	}
+	
+	public void recibirDanio(Lakitu lakitu) {
+		estadoActual.recibirDanio(lakitu);
+	}
+	
+	public void recibirDanio(PiranhaPlant plant) {
+		estadoActual.recibirDanio(plant);
+	}
+	
+	public void recibirDanio(Spiny spiny) {
+		estadoActual.recibirDanio(spiny);
+	}
+	
+	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+		estadoActual.recibirDanio(buzzyBeetle);
+	}
 
 	public void golpear(BloqueDePregunta bloqueDePregunta){
 		estadoActual.golpear(bloqueDePregunta);

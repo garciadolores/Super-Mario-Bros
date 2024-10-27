@@ -91,7 +91,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 
 	@Override
 	public void recibirDanio(Goomba goomba) {
-		jugador.morirConRetraso();
+		jugador.morir();
 		jugador.resetearPosicion();
 	}
 

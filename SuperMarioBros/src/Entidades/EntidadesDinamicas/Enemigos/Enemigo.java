@@ -67,7 +67,7 @@ public abstract class Enemigo extends EntidadDinamica {
 
 	public boolean estaEnElSuelo() {
 		// Lógica para detectar si está en el suelo
-		return false; // Implementar colisión con el suelo
+		return false;
 	}
 	
 	public void tick() {

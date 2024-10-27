@@ -108,10 +108,4 @@ public class Spiny extends Enemigo {
 		observer=observerEntidad;
 	}
 
-	/*@Override
-	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
-	}*/
-
 }

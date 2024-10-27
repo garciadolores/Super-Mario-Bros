@@ -18,7 +18,6 @@ public class EstadoKPRetraido implements KoopaTroopa.EstadosKoopaTroopa {
 
         // Si es golpeado debo actualizar su direccion (dependiendo desde donde sea
         // colisionado)
-        // cambiarDireccion();
 
         // Actualizar observadores (UI, etc.)
         koopaTroopa.getObserver().actualizar();
@@ -29,6 +28,10 @@ public class EstadoKPRetraido implements KoopaTroopa.EstadosKoopaTroopa {
 
         return "KPRetraido.gif";
 
+    }
+
+    public void setEstado(){
+        
     }
 
 }

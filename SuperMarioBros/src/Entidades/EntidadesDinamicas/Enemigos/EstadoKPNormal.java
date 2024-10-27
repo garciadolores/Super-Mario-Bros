@@ -24,17 +24,6 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
 
     }
 
-    /*public void cambiarDireccion() {
-        int rango = 32;
-        int recorrido = Math.abs(koopaTroopa.posicionInicial - koopaTroopa.posicionX);
-
-        if (recorrido > rango) {
-            koopaTroopa.velocidadX *= -1; // Cambia la dirección en X cuando colisiona
-
-        }
-
-    }*/
-
     public String stringSprite() {
         if (koopaTroopa.velocidadX == 1) {
             return "KPMoviendoseADerecha.gif";

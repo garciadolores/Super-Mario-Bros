@@ -47,16 +47,6 @@ public class Goomba extends Enemigo {
 		this.observer.actualizar();
 	}
 
-	/*public void cambiarDireccion() {
-		int rango = 32;
-		int recorrido = Math.abs(posicionInicial - posicionX);
-
-		if (recorrido > rango) {
-			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
-		}
-
-	}*/
-
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
@@ -64,12 +54,6 @@ public class Goomba extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
-
-	/*
-    @Override
-    public Rectangle getBounds() {
-        return new Rectangle(x,(int)y,ancho,alto);
-    }*/
 
 	@Override
 	public void setObserver(Observer observerEntidad) {

@@ -41,11 +41,6 @@ public class BuzzyBeetle extends Enemigo {
 	public Observer getObserver() {
 		return observer;
 	}
-	/*
-    @Override
-    public Rectangle getBounds() {
-        return new Rectangle(x,(int)y,ancho,alto);
-    }*/
 	
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
@@ -57,16 +52,6 @@ public class BuzzyBeetle extends Enemigo {
 		// Actualizar observadores (UI, etc.)
 		this.observer.actualizar();
 	}
-
-	/*public void cambiarDireccion() {
-		int rango = 32;
-		int recorrido = Math.abs(posicionInicial - posicionX);
-
-		if (recorrido > rango) {
-			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
-		}
-
-	}*/
 
 	@Override
 	public void setObserver(Observer observerEntidad) {

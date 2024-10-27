@@ -1,10 +1,22 @@
 package Entidades.EntidadesDinamicas;
 
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.BloqueDePregunta;
+import Entidades.EntidadesEstaticas.BloqueSolido;
+import Entidades.EntidadesEstaticas.LadrilloSolido;
+import Entidades.EntidadesEstaticas.TuberiaCuerpo;
+import Entidades.EntidadesEstaticas.TuberiaTope;
+import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.Partida;
@@ -14,8 +26,6 @@ import java.awt.Rectangle;
 public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	protected Observer observer;
-	//protected int posicionX;
-	//protected float posicionY;
 	protected int velocidadX;
 	protected float velocidadY;
 	protected Partida partida;
@@ -28,7 +38,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	protected int puntos;
 	private int posicionInicialX;
     private int posicionInicialY;
-    private boolean estaMuerto = false;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
@@ -64,7 +73,30 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		void setSpriteSaltando();
 
 		void setSpriteSaltandoIzquierda();
+		
+		void recibirDanio(Goomba goomba);
 
+		void recibirDanio(KoopaTroopa koopa);
+
+		void recibirDanio(Lakitu lakitu);
+
+		void recibirDanio(PiranhaPlant plant);
+
+		void recibirDanio(Spiny spiny);
+
+		void recibirDanio(BuzzyBeetle buzzyBeetle);
+
+		void golpear(BloqueDePregunta bloqueDePregunta);
+
+		void golpear(BloqueSolido bloque);
+
+		void golpear(LadrilloSolido ladrillo);
+
+		void golpear(TuberiaCuerpo tuberia);
+
+		void golpear(TuberiaTope tuberia);
+
+		void golpear(Vacio vacio);
 	}
 
 	public EstadosMario getEstadoActual() {
@@ -93,6 +125,10 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public void serAfectadoPowerUp(Moneda moneda) {
 		estadoActual.consumirMoneda(moneda);
+	}
+	
+	public Partida getPartida(){
+		return partida;
 	}
 
 	public void registrarObserver(Observer observerJugador) {
@@ -141,6 +177,10 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public int getVidas() {
 		return vidas;
+	}
+
+	public void restarVidas(){
+		vidas--;
 	}
 
 	public void sumarVida() {
@@ -272,28 +312,58 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public void resetearPosicion() {
         this.x = posicionInicialX;
         this.y = posicionInicialY;
-        estaMuerto = false;
-        //setVelX(0);
-        //setVelY(0);
     }
 
-    private boolean isMuerto() {
-        return estaMuerto;
-    }
-
-    public void morirConRetraso() {
-        estaMuerto = true;
+    public void morir() {
         setVelX(0); // Detiene el movimiento
         setVelY(0);
-
-        // Crear un nuevo Thread para el retraso
-        new Thread(() -> {
-            try {
-                // Pausa para la animación de muerte
-                Thread.sleep(200);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        }).start();
     }
+
+	public void recibirDanio(Goomba goomba) {
+		estadoActual.recibirDanio(goomba);
+	}
+	
+	public void recibirDanio(KoopaTroopa koopa) {
+		estadoActual.recibirDanio(koopa);
+	}
+	
+	public void recibirDanio(Lakitu lakitu) {
+		estadoActual.recibirDanio(lakitu);
+	}
+	
+	public void recibirDanio(PiranhaPlant plant) {
+		estadoActual.recibirDanio(plant);
+	}
+	
+	public void recibirDanio(Spiny spiny) {
+		estadoActual.recibirDanio(spiny);
+	}
+	
+	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+		estadoActual.recibirDanio(buzzyBeetle);
+	}
+
+	public void golpear(BloqueDePregunta bloqueDePregunta){
+		estadoActual.golpear(bloqueDePregunta);
+	}
+	
+	public void golpear(BloqueSolido bloque){
+		estadoActual.golpear(bloque);
+	}
+
+	public void golpear(LadrilloSolido ladrillo){
+		estadoActual.golpear(ladrillo);
+	}
+
+	public void golpear(TuberiaCuerpo tuberia){
+		estadoActual.golpear(tuberia);
+	}
+
+	public void golpear(TuberiaTope tuberia){
+		estadoActual.golpear(tuberia);
+	}
+
+	public void golpear(Vacio vacio){
+		estadoActual.golpear(vacio);
+	}
 }

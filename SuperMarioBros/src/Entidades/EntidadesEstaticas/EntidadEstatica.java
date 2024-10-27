@@ -1,5 +1,12 @@
 package Entidades.EntidadesEstaticas;
 
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
+import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.Sprite;
 import Juego.Entidad;
 import java.awt.Color;
@@ -72,4 +79,21 @@ public abstract class EntidadEstatica extends Entidad {
 		g2d.draw(getBoundsRight());
 		g2d.draw(getBoundsLeft());
 	}
+
+    public abstract void visitar(Jugador jugador);
+
+	public abstract void tocar(BuzzyBeetle buzzyBeetle);
+
+	public abstract void tocar(Goomba goomba);
+
+	public abstract void tocar(KoopaTroopa koopa);
+
+	public abstract void tocar(Lakitu lakitu);
+
+	public abstract void tocar(PiranhaPlant plant);
+
+	public abstract void tocar(Spiny spiny);
+
+	
+
 }

@@ -108,13 +108,11 @@ public class Partida {
 	}
 	
 	public synchronized void detectarColisionesEstaticas() {
-	//List<EntidadEstatica> bloques = this.getBloques();
 
 	for (EntidadEstatica bloque : bloques) {
 
 		bloque.visitar(jugador);
 
-		
 	}
 	}
 	

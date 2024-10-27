@@ -390,7 +390,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 		if (this.getBoundsTop().intersects(ladrillo.getBounds())) {
 			this.setPosY(ladrillo.getPosY() + this.alto);
-			this.setVelY(0);
+			//this.setVelY(0);
 		}
 
 		if (this.getBoundsRight().intersects(ladrillo.getBounds())) {
@@ -448,5 +448,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public void golpear(Vacio vacio){
 		//no hace nada
+		if (this.getBounds().intersects(vacio.getBounds())){
+			this.resetearPosicion();
+		}
 	}
 }

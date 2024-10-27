@@ -109,13 +109,13 @@ public class Partida {
 	
 	public synchronized void detectarColisionesEstaticas() {
 
-	for (EntidadEstatica bloque : bloques) {
+		for (EntidadEstatica bloque : bloques) {
 
-		bloque.visitar(jugador);
-		panel.actualizarPuntos();
-		panel.actualizarVidas();
+			bloque.visitar(jugador);
+			panel.actualizarPuntos();
+			panel.actualizarVidas();
 
-	}
+		}
 	}
 	
 	public synchronized void detectarColisionesPowerUp() {

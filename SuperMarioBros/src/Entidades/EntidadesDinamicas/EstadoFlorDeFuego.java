@@ -1,5 +1,11 @@
 package Entidades.EntidadesDinamicas;
 
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -199,5 +205,35 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 			jugador.restarPuntos(15);
 			jugador.resetearPosicion();
 		}
+	}
+
+	@Override
+	public void recibirDanio(Goomba goomba) {
+		
+	}
+
+	@Override
+	public void recibirDanio(KoopaTroopa koopa) {
+		
+	}
+
+	@Override
+	public void recibirDanio(Lakitu lakitu) {
+		
+	}
+
+	@Override
+	public void recibirDanio(PiranhaPlant plant) {
+		
+	}
+
+	@Override
+	public void recibirDanio(Spiny spiny) {
+		
+	}
+
+	@Override
+	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+		
 	}
 }

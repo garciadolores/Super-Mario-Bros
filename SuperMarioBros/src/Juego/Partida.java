@@ -167,10 +167,7 @@ public class Partida {
 			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft()) ||
 			 	jugador.getBoundsLeft().intersects(enemigo.getBoundsRight()) ||
 				jugador.getBoundsTop().intersects(enemigo.getBoundsBottom())){
-				//Mario muere
-				jugador.setVelY(-10);
-				jugador.morirConRetraso();
-				jugador.resetearPosicion();
+				enemigo.visitar(jugador);
 			}
 
 			if (jugador.getBoundsBottom().intersects(enemigo.getBoundsTop())){

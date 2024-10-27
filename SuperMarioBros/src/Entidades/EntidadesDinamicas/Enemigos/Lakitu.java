@@ -1,11 +1,13 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
 
-public class Lakitu extends Enemigo {
+public class Lakitu extends Enemigo implements Visitor{
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -107,12 +109,6 @@ public class Lakitu extends Enemigo {
 	} 
 
 	@Override
-	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
-	}
-
-	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
@@ -121,5 +117,10 @@ public class Lakitu extends Enemigo {
 	public void cambiarDireccion() {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+	}
+
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.recibirDanio(this);
 	}
 }

@@ -1,5 +1,11 @@
 package Entidades.EntidadesDinamicas;
 
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -70,5 +76,46 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	@Override
 	public void setSpriteSaltandoIzquierda() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioSaltandoIzquierda.png"));
+	}
+
+
+	@Override
+	public void recibirDanio(Goomba goomba) {
+		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+		jugador.serInvencible();
+	}
+
+
+	@Override
+	public void recibirDanio(KoopaTroopa koopa) {
+		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+		jugador.serInvencible();
+	}
+
+
+	@Override
+	public void recibirDanio(Lakitu lakitu) {
+		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+		jugador.serInvencible();
+	}
+
+
+	@Override
+	public void recibirDanio(PiranhaPlant plant) {
+		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+		jugador.serInvencible();
+	}
+
+
+	@Override
+	public void recibirDanio(Spiny spiny) {
+		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+		jugador.serInvencible();
+	}
+
+	@Override
+	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+		jugador.serInvencible();
 	}
 }

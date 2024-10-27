@@ -5,6 +5,12 @@ package Entidades.EntidadesDinamicas;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -90,5 +96,47 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	@Override
 	public void setSpriteSaltandoIzquierda() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
+	}
+
+
+	@Override
+	public void recibirDanio(Goomba goomba) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void recibirDanio(KoopaTroopa koopa) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void recibirDanio(Lakitu lakitu) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void recibirDanio(PiranhaPlant plant) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void recibirDanio(Spiny spiny) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+		// TODO Auto-generated method stub
+		
 	}
 }

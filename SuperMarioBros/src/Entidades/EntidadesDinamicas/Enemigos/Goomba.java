@@ -6,7 +6,10 @@ import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
 
-public class Goomba extends Enemigo {
+import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.Jugador;
+
+public class Goomba extends Enemigo implements Visitor{
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -70,6 +73,11 @@ public class Goomba extends Enemigo {
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.recibirDanio(this);
 	}
 
 }

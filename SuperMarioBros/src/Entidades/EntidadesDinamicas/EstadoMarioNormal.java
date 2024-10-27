@@ -1,5 +1,11 @@
 package Entidades.EntidadesDinamicas;
 
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -13,6 +19,8 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	
 	public EstadoMarioNormal(Jugador jugador) {
 		this.jugador = jugador;
+		jugador.cambiarAlto(32);
+		jugador.cambiarAncho(32);
 	}
 
 	
@@ -72,5 +80,47 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	
 	public void setSpriteSaltandoIzquierda() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioSaltandoIzquierda.png"));
+	}
+
+
+	@Override
+	public void recibirDanio(Goomba goomba) {
+		jugador.morirConRetraso();
+		jugador.resetearPosicion();
+	}
+
+
+	@Override
+	public void recibirDanio(KoopaTroopa koopa) {
+		jugador.morirConRetraso();
+		jugador.resetearPosicion();
+	}
+
+
+	@Override
+	public void recibirDanio(Lakitu lakitu) {
+		jugador.morirConRetraso();
+		jugador.resetearPosicion();
+	}
+
+
+	@Override
+	public void recibirDanio(PiranhaPlant plant) {
+		jugador.morirConRetraso();
+		jugador.resetearPosicion();
+	}
+
+
+	@Override
+	public void recibirDanio(Spiny spiny) {
+		jugador.morirConRetraso();
+		jugador.resetearPosicion();
+	}
+
+
+	@Override
+	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+		jugador.morirConRetraso();
+		jugador.resetearPosicion();
 	}
 }

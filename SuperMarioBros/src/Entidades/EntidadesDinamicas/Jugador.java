@@ -26,6 +26,9 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	protected int vidas;
 	protected int monedas;
 	protected int puntos;
+	private int posicionInicialX;
+    private int posicionInicialY;
+    private boolean estaMuerto = false;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
@@ -265,4 +268,32 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
+
+	public void resetearPosicion() {
+        this.x = posicionInicialX;
+        this.y = posicionInicialY;
+        estaMuerto = false;
+        //setVelX(0);
+        //setVelY(0);
+    }
+
+    private boolean isMuerto() {
+        return estaMuerto;
+    }
+
+    public void morirConRetraso() {
+        estaMuerto = true;
+        setVelX(0); // Detiene el movimiento
+        setVelY(0);
+
+        // Crear un nuevo Thread para el retraso
+        new Thread(() -> {
+            try {
+                // Pausa para la animación de muerte
+                Thread.sleep(200);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }).start();
+    }
 }

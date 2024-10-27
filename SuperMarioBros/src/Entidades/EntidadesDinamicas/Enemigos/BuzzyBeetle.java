@@ -69,6 +69,7 @@ public class BuzzyBeetle extends Enemigo {
 
 	@Override
 	public void setObserver(Observer observerEntidad) {
-		observer = observerEntidad;
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'setObserver'");
 	}
 }

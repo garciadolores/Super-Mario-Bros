@@ -146,7 +146,7 @@ public class Partida {
 	}
 	
 	public synchronized void detectarColisionesPowerUp() {
-		//List<PowerUp> powerUps = this.getPowerUps();
+		List<PowerUp> powerUps = this.getPowerUps();
 
 		for (PowerUp power : powerUps) {
 			if (jugador.getBounds().intersects(power.getBounds())) {
@@ -164,19 +164,13 @@ public class Partida {
 
 		for (Enemigo enemigo : enemigos){
 
-			
-
-
-			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft())){
+			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft()) ||
+			 	jugador.getBoundsLeft().intersects(enemigo.getBoundsRight()) ||
+				jugador.getBoundsTop().intersects(enemigo.getBoundsBottom())){
 				//Mario muere
-			}
-
-			if (jugador.getBoundsLeft().intersects(enemigo.getBoundsRight())){
-				//Mario muere
-			}
-
-			if (jugador.getBoundsTop().intersects(enemigo.getBoundsBottom())){
-				//Mario muere
+				jugador.setVelY(-10);
+				jugador.morirConRetraso();
+				jugador.resetearPosicion();
 			}
 
 			if (jugador.getBoundsBottom().intersects(enemigo.getBoundsTop())){

@@ -327,18 +327,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		return posicionX;
 	}
 */
-	public void serInvencible() {
-		esInvencible = true;
-        Timer timer = new Timer();
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-            	esInvencible = false;
-            	setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/marioTemporalmenteInvencible.gif"));
-            	observer.actualizar();
-            }
-        }, 3000); 
-	}
 	
 	public void cambiarEstadoActual(EstadosMario est) {
 		estadoAnterior = estadoActual;

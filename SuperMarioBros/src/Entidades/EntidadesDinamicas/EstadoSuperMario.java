@@ -88,41 +88,35 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(Goomba goomba) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
-		jugador.serInvencible();
 	}
 
 
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
-		jugador.serInvencible();
 	}
 
 
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
-		jugador.serInvencible();
 	}
 
 
 	@Override
 	public void recibirDanio(PiranhaPlant plant) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
-		jugador.serInvencible();
 	}
 
 
 	@Override
 	public void recibirDanio(Spiny spiny) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
-		jugador.serInvencible();
 	}
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
-		jugador.serInvencible();
 	}
 
 		@Override

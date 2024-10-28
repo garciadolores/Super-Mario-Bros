@@ -7,8 +7,9 @@ import Juego.Partida;
 import Vistas.Observer;
 
 import java.awt.Rectangle;
+import java.io.Serializable;
 
-public class Jugador extends EntidadDinamica implements EntidadJugador {
+public class Jugador extends EntidadDinamica implements EntidadJugador, Serializable{
 
 	protected Observer observer;
 	//protected int posicionX;

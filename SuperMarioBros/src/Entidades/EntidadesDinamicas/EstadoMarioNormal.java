@@ -7,7 +7,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
 import Fabricas.Sprite;
 
-public class EstadoMarioNormal implements Jugador.EstadosMario {
+public class EstadoMarioNormal implements Jugador.EstadosMario{
 	
 	private Jugador jugador;
 	

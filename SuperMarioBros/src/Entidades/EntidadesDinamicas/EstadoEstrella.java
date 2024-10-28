@@ -1,7 +1,5 @@
 package Entidades.EntidadesDinamicas;
 
-
-
 import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
 import Entidades.EntidadesDinamicas.Enemigos.Goomba;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
@@ -25,63 +23,57 @@ import java.util.TimerTask;
 
 public class EstadoEstrella implements Jugador.EstadosMario {
 
-    private Jugador jugador;
-    private Timer timer;
+	private Jugador jugador;
+	private Timer timer;
 
-    public EstadoEstrella(Jugador jugador) {
-        this.jugador = jugador;
-        iniciarTemporizador();
-    }
+	public EstadoEstrella(Jugador jugador) {
+		this.jugador = jugador;
+		iniciarTemporizador();
+	}
 
-
-    private void iniciarTemporizador() {
-        timer = new Timer();
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-            	cambiarAEstadoAnterior();  
-            }
+	private void iniciarTemporizador() {
+		timer = new Timer();
+		timer.schedule(new TimerTask() {
+			@Override
+			public void run() {
+				cambiarAEstadoAnterior();
+			}
 
 			private void cambiarAEstadoAnterior() {
-				jugador.cambiarEstadoActual(jugador.getEstadoAnterior());  // Cambia el estado de Mario a normal
-		        timer.cancel();  // Cancela el temporizador
-		        jugador.getObserver().actualizar();
-				
+				jugador.cambiarEstadoActual(jugador.getEstadoAnterior()); // Cambia el estado de Mario a normal
+				timer.cancel(); // Cancela el temporizador
+				jugador.getObserver().actualizar();
+
 			}
-        }, 10000); 
-    }
+		}, 10000);
+	}
 
+	public void consumirEstrella(Estrella estrella) {
+		jugador.sumarPuntos(35);
+	}
 
-    public void consumirEstrella(Estrella estrella) {
-        jugador.sumarPuntos(35);
-    }
+	public void consumirSuperChampinon(SuperChampinon superChampi) {
+		jugador.sumarPuntos(50);
+	}
 
+	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
+		jugador.sumarVida();
+		jugador.sumarPuntos(100);
+	}
 
-    public void consumirSuperChampinon(SuperChampinon superChampi) {
-        jugador.sumarPuntos(50);
-    }
+	public void consumirFlorDeFuego(FlorDeFuego flor) {
+		jugador.sumarPuntos(30);
+	}
 
-
-    public void consumirChampinonVerde(ChampinonVerde champiVerde) {
-        jugador.sumarVida();
-        jugador.sumarPuntos(100);
-    }
-
-
-    public void consumirFlorDeFuego(FlorDeFuego flor) {
-        jugador.sumarPuntos(30);
-    }
-
-
-    public void consumirMoneda(Moneda moneda) {
-        jugador.sumarMoneda();
-        jugador.sumarPuntos(5);
-    }
+	public void consumirMoneda(Moneda moneda) {
+		jugador.sumarMoneda();
+		jugador.sumarPuntos(5);
+	}
 
 	public void setSpriteMoviendoseADerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioDerechaInvencible.gif"));
 	}
-	
+
 	public void setSpriteEstaticoDerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencible.gif"));
 	}
@@ -103,55 +95,55 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
 	}
 
+	@Override
+	public void recibirDanio(Goomba goomba) {
+		// Los enemigos reciben daño
 
-    @Override
-    public void recibirDanio(Goomba goomba) {
-        //Los enemigos reciben daño
-		
-    }
+	}
 
+	@Override
+	public void recibirDanio(KoopaTroopa koopa) {
+		// Los enemigos reciben daño
+	}
 
-    @Override
-    public void recibirDanio(KoopaTroopa koopa) {
-        //Los enemigos reciben daño
-    }
+	@Override
+	public void recibirDanio(Lakitu lakitu) {
+		// Los enemigos reciben daño
+	}
 
+	@Override
+	public void recibirDanio(PiranhaPlant plant) {
+		// Los enemigos reciben daño
+	}
 
-    @Override
-    public void recibirDanio(Lakitu lakitu) {
-        //Los enemigos reciben daño
-    }
+	@Override
+	public void recibirDanio(Spiny spiny) {
+		// Los enemigos reciben daño
+	}
 
+	@Override
+	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+		// Los enemigos reciben daño
+	}
 
-    @Override
-    public void recibirDanio(PiranhaPlant plant) {
-        //Los enemigos reciben daño
-    }
-
-
-    @Override
-    public void recibirDanio(Spiny spiny) {
-       //Los enemigos reciben daño
-    }
-
-
-    @Override
-    public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-        //Los enemigos reciben daño
-    }
-
-    @Override
+	@Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)bloqueDePregunta.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
 			jugador.setVelY(0);
+
+			bloqueDePregunta.liberarPowerUp();
+
+			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
+			bloqueDePregunta.visitar(jugador);
+			bloqueDePregunta.getPowerUp().getObserver().actualizar();
 		}
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
@@ -167,8 +159,8 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void golpear(BloqueSolido bloque) {
 		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)bloque.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -190,8 +182,8 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void golpear(LadrilloSolido ladrillo) {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)ladrillo.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -213,8 +205,8 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void golpear(TuberiaCuerpo tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)tuberia.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -236,8 +228,8 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void golpear(TuberiaTope tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)tuberia.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -257,8 +249,8 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 
 	@Override
 	public void golpear(Vacio vacio) {
-		if (jugador.getBounds().intersects(vacio.getBounds())){
-            timer.cancel();
+		if (jugador.getBounds().intersects(vacio.getBounds())) {
+			timer.cancel();
 			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 			jugador.restarVidas();
 			jugador.restarPuntos(15);

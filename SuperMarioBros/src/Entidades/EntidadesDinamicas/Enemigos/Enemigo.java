@@ -5,6 +5,9 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.Sprite;
 import Juego.Partida;
+import Vistas.Observer;
+import Vistas.ObserverEntidades;
+
 import java.awt.Rectangle;
 
 public abstract class Enemigo extends EntidadDinamica {
@@ -140,6 +143,8 @@ public abstract class Enemigo extends EntidadDinamica {
     public abstract void visitar(Jugador jugador);
 
 	public abstract void visitar(EntidadEstatica bloque);
+
+	public abstract Observer getObserver();
 
 	// public void registrarObserver(Observer observer) {
 	// this.observer = observer;

@@ -110,11 +110,7 @@ public class Partida {
 	public synchronized void detectarColisionesEstaticas() {
 
 		for (EntidadEstatica bloque : bloques) {
-
 			bloque.visitar(jugador);
-			panel.actualizarPuntos();
-			panel.actualizarVidas();
-
 		}
 	}
 	
@@ -133,9 +129,10 @@ public class Partida {
 	}
 
 	public synchronized void detectarColisionesEnemigos(){
-
 		for (Enemigo enemigo : enemigos){
 			enemigo.visitar(jugador);
+			panel.actualizarPuntos();
+			panel.actualizarVidas();
 		}
 	}
 	

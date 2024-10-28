@@ -38,6 +38,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	protected int puntos;
 	private int posicionInicialX;
     private int posicionInicialY;
+    private boolean esInvencible = false;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
@@ -211,6 +212,14 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		setVelY(velocidadY + 0.5f);
 	}
 
+	public boolean esInvencible() {
+		return esInvencible;
+	}
+	
+	public void setEsInvencible(boolean inv) {
+		esInvencible = inv;
+	}
+	
 	public void setEnElAire(boolean a) {
 		enElAire = a;
 	}

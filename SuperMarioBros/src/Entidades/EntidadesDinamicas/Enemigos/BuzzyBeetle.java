@@ -61,8 +61,7 @@ public class BuzzyBeetle extends Enemigo implements Visitor{
 		this.observer.actualizar();
 	}
 
-        @Override
-	public void cambiarDireccion() {
+	/*public void cambiarDireccion() {
 		int rango = 32;
 		int recorrido = Math.abs(posicionInicial - posicionX);
 
@@ -70,7 +69,7 @@ public class BuzzyBeetle extends Enemigo implements Visitor{
 			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
 		}
 
-	}
+	}*/
 
 	@Override
 	public void setObserver(Observer observerEntidad) {

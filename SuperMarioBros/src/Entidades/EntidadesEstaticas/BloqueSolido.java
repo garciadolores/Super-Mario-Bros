@@ -72,7 +72,7 @@ public class BloqueSolido extends EntidadEstatica {
 
 	@Override
 	public void tocar(Goomba goomba) {
-		if (goomba.getBoundsBottom().intersects(this.getBoundsTop())){
+		if (goomba.getBoundsBottom().intersects(this.getBounds())){
 			goomba.setVelY(0);
 			goomba.setPosY((int)this.getPosY() - goomba.getAlto());
 		}

@@ -37,9 +37,17 @@ public class Goomba extends Enemigo implements Visitor{
 		return posicionY;
 	}
 
+        @Override
+	public Rectangle getBoundsBottom(){
+		return new Rectangle(getPosX() + 8,
+							(int) getPosY() + (getAlto() / 2),
+							getAncho()/2,
+							getAlto()-12);
+	}
+
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
-		cambiarDireccion();
+		//cambiarDireccion();
 		posicionX += velocidadX;
 		posicionY += velocidadY;
 
@@ -55,7 +63,6 @@ public class Goomba extends Enemigo implements Visitor{
 		if (recorrido > rango) {
 			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
 		}
-
 	}
 
 	public void registrarObserver(Observer observerEntidad) {
@@ -65,11 +72,6 @@ public class Goomba extends Enemigo implements Visitor{
 	public Observer getObserver() {
 		return observer;
 	}
-
-    @Override
-    public Rectangle getBounds() {
-        return new Rectangle(x,(int)y,ancho,alto);
-    }
 
 	@Override
 	public void setObserver(Observer observerEntidad) {

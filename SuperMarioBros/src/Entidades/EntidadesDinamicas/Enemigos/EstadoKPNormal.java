@@ -1,3 +1,5 @@
+
+
 package Entidades.EntidadesDinamicas.Enemigos;
 
 public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
@@ -22,7 +24,7 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
 
     }
 
-    public void cambiarDireccion() {
+    /*public void cambiarDireccion() {
         int rango = 32;
         int recorrido = Math.abs(koopaTroopa.posicionInicial - koopaTroopa.posicionX);
 
@@ -31,7 +33,7 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
 
         }
 
-    }
+    }*/
 
     public String stringSprite() {
         if (koopaTroopa.velocidadX == 1) {

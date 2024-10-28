@@ -109,9 +109,11 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 
     @Override
     public void recibirDanio(Goomba goomba) {
+
     	if (jugador.getBounds().intersects(goomba.getBounds())){
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
 			jugador.sumarPuntos(60);
+			jugador.getPartida().getPanel().actualizarPuntos();
 		}
     }
 

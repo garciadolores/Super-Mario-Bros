@@ -18,6 +18,8 @@ import Entidades.EntidadesEstaticas.TuberiaCuerpo;
 import Entidades.EntidadesEstaticas.TuberiaTope;
 import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
+import Vistas.ObserverEntidades;
+
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -28,6 +30,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	public EstadoSuperMarioInvencible(Jugador jugador) {
 		this.jugador = jugador;
+		jugador.setEsInvencible(true);
 		jugador.cambiarAlto(59);
 		jugador.cambiarAncho(36);
 		iniciarTemporizador();
@@ -112,35 +115,57 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	}
 
-	@Override
-	public void recibirDanio(Goomba goomba) {
-		// Los enemigos mueren
-	}
+    @Override
+    public void recibirDanio(Goomba goomba) {
+    	if (jugador.getBounds().intersects(goomba.getBounds())){
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
+			jugador.sumarPuntos(60);
+		}
+    }
 
-	@Override
-	public void recibirDanio(KoopaTroopa koopa) {
-		// Los enemigos mueren
-	}
+    @Override
+    public void recibirDanio(KoopaTroopa koopa) {
+    	if (jugador.getBounds().intersects(koopa.getBounds())){
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
+			jugador.sumarPuntos(90);
+		}
+    }
 
-	@Override
-	public void recibirDanio(Lakitu lakitu) {
-		// Los enemigos mueren
-	}
+    @Override
+    public void recibirDanio(Lakitu lakitu) {
+    	if (jugador.getBounds().intersects(lakitu.getBounds())){
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
+			jugador.sumarPuntos(60);
+		}
+    }
 
-	@Override
-	public void recibirDanio(PiranhaPlant plant) {
-		// Los enemigos mueren
-	}
+    @Override
+    public void recibirDanio(PiranhaPlant plant) {
+    	if (jugador.getBounds().intersects(plant.getBounds())){
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) plant.getObserver());
+			jugador.sumarPuntos(30);
+		}
+    }
 
-	@Override
-	public void recibirDanio(Spiny spiny) {
-		// Los enemigos mueren
-	}
 
-	@Override
-	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		// Los enemigos mueren
-	}
+    @Override
+    public void recibirDanio(Spiny spiny) {
+		if (jugador.getBounds().intersects(spiny.getBounds())){
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) spiny.getObserver());
+			jugador.sumarPuntos(60);
+		}	
+
+    }
+
+
+    @Override
+    public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+    	if (jugador.getBounds().intersects(buzzyBeetle.getBounds())){
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
+			jugador.sumarPuntos(30);
+		}
+    }
+
 
 	@Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {

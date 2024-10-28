@@ -20,6 +20,7 @@ public class Partida {
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
 	private Enemigo enemigoEncolado = null;
+	private Enemigo enemigoEliminado = null;
 	private EntidadEstatica bloqueARemover = null;
 	private PowerUp powUpRemover = null;
 	protected PanelPantallaPartida panel;
@@ -94,7 +95,6 @@ public class Partida {
 			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
 			enemigoEncolado.setObserver(observerEntidades);
 			observerEntidades.setVisible(true);
-
 			enemigoEncolado = null;
 		}
 
@@ -108,17 +108,15 @@ public class Partida {
 		detectarColisionesPowerUp();
 		detectarColisionesEnemigos();
 		detectarColisionesEnemigosBloques();
+		
+		panel.actualizarPuntos();
 
 	}
 
 	public synchronized void detectarColisionesEstaticas() {
 
 		for (EntidadEstatica bloque : bloques) {
-
 			bloque.visitar(jugador);
-			panel.actualizarPuntos();
-			panel.actualizarVidas();
-
 		}
 	}
 
@@ -146,6 +144,11 @@ public class Partida {
 		for (Enemigo enemigo : enemigos) {
 			enemigo.visitar(jugador);
 		}
+		if(enemigoEliminado != null) {
+			enemigos.remove(enemigoEliminado);
+			enemigoEliminado = null;
+			
+		}
 	}
 
 	public void powerUpAEliminar(PowerUp powerUp) {
@@ -158,6 +161,17 @@ public class Partida {
 
 	private void bloqueAEliminar(EntidadEstatica bloque) {
 		bloqueARemover = bloque;
+	}
+	
+	public void enemigoAEliminar(Enemigo enem) {
+		enemigoEliminado = enem;
+		
+	}
+	
+	public void agregarEnemigoAEliminar(Enemigo enem) {
+		List<Enemigo> enemigosAEliminar = new LinkedList<>();
+		enemigosAEliminar.add(enem);
+		enemigos.remove(enem);
 	}
 
 	public synchronized void detectarColisionesEnemigosBloques() {

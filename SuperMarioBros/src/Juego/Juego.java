@@ -6,13 +6,10 @@ import Comportamiento.GeneradorNivel;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.MarioFactory;
-//import Fabricas.SpiderManFactory;
-//import Comportamiento.GeneradorNivel;
 import Vistas.ControladorEntreJuegoVista;
 import Vistas.ControladorVistas;
 import Vistas.Observer;
 import Vistas.ObserverJugador;
-//import java.awt.Rectangle;
 
 public class Juego {
 

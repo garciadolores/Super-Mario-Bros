@@ -222,7 +222,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 	@Override
 	public void recibirDanio(Goomba goomba) {
-
+		
 	}
 
 	@Override

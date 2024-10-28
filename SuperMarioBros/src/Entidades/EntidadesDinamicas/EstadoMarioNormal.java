@@ -87,6 +87,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 				jugador.getBoundsTop().intersects(goomba.getBoundsBottom())) {
 			// Mario muere
 			jugador.morir();
+			jugador.restarPuntos(30);
 			jugador.resetearPosicion();
 			jugador.restarVidas();
 
@@ -103,6 +104,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 				jugador.getBoundsTop().intersects(koopa.getBoundsBottom())) {
 			// Mario muere
 			jugador.morir();
+			jugador.restarPuntos(45);
 			jugador.resetearPosicion();
 			jugador.restarVidas();
 
@@ -134,6 +136,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		if (jugador.getBounds().intersects(plant.getBounds())) {
 			// Mario muere
 			jugador.morir();
+			jugador.restarPuntos(30);
 			jugador.resetearPosicion();
 			jugador.restarVidas();
 		}
@@ -144,6 +147,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		if (jugador.getBounds().intersects(spiny.getBounds())) {
 			// Mario muere
 			jugador.morir();
+			jugador.restarPuntos(30);
 			jugador.resetearPosicion();
 			jugador.restarVidas();
 		}
@@ -156,6 +160,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 				jugador.getBoundsTop().intersects(buzzyBeetle.getBoundsBottom())) {
 			// Mario muere
 			jugador.morir();
+			jugador.restarPuntos(15);
 			jugador.resetearPosicion();
 			jugador.restarVidas();
 

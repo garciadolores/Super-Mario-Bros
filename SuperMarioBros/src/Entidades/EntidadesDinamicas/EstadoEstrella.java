@@ -18,6 +18,8 @@ import Entidades.EntidadesEstaticas.TuberiaCuerpo;
 import Entidades.EntidadesEstaticas.TuberiaTope;
 import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
+import Vistas.ObserverEntidades;
+
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -26,10 +28,12 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	private Jugador jugador;
 	private Timer timer;
 
-	public EstadoEstrella(Jugador jugador) {
-		this.jugador = jugador;
-		iniciarTemporizador();
-	}
+
+    public EstadoEstrella(Jugador jugador) {
+        this.jugador = jugador;
+        jugador.setEsInvencible(true);
+        iniciarTemporizador();
+    }
 
 	private void iniciarTemporizador() {
 		timer = new Timer();
@@ -95,38 +99,64 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
 	}
 
-	@Override
-	public void recibirDanio(Goomba goomba) {
-		// Los enemigos reciben daño
+    @Override
+    public void recibirDanio(Goomba goomba) {
 
-	}
+    	if (jugador.getBounds().intersects(goomba.getBounds()) && goomba.estaActivo()){
+    		jugador.sumarPuntos(60);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
+			goomba.setEstaActivo(false);
+		}
+    }
 
-	@Override
-	public void recibirDanio(KoopaTroopa koopa) {
-		// Los enemigos reciben daño
-	}
+    @Override
+    public void recibirDanio(KoopaTroopa koopa) {
+    	if (jugador.getBounds().intersects(koopa.getBounds()) && koopa.estaActivo()){
+    		jugador.sumarPuntos(90);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
+			koopa.setEstaActivo(false);
+		}
+    }
+    @Override
+    public void recibirDanio(Lakitu lakitu) {
+    	if (jugador.getBounds().intersects(lakitu.getBounds()) && lakitu.estaActivo()){
+    		jugador.sumarPuntos(60);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
+			lakitu.setEstaActivo(false);
+		}
+    }
 
-	@Override
-	public void recibirDanio(Lakitu lakitu) {
-		// Los enemigos reciben daño
-	}
+    @Override
+    public void recibirDanio(PiranhaPlant plant) {
+    	if (jugador.getBounds().intersects(plant.getBounds()) && plant.estaActivo()){
+    		jugador.sumarPuntos(30);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) plant.getObserver());
+			plant.setEstaActivo(false);
+		}
+    }
 
-	@Override
-	public void recibirDanio(PiranhaPlant plant) {
-		// Los enemigos reciben daño
-	}
 
-	@Override
-	public void recibirDanio(Spiny spiny) {
-		// Los enemigos reciben daño
-	}
+    @Override
+    public void recibirDanio(Spiny spiny) {
+		if (jugador.getBounds().intersects(spiny.getBounds()) && spiny.estaActivo()){
+			jugador.sumarPuntos(60);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) spiny.getObserver());
+			spiny.setEstaActivo(false);
+		}	
 
-	@Override
-	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		// Los enemigos reciben daño
-	}
+    }
 
-	@Override
+
+    @Override
+    public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+    	if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && buzzyBeetle.estaActivo()){
+    		jugador.sumarPuntos(30);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());		
+			buzzyBeetle.setEstaActivo(false);
+		}
+    }
+
+    @Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);

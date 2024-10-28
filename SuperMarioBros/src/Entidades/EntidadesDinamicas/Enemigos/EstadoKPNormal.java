@@ -15,6 +15,8 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
         koopaTroopa.posicionX += koopaTroopa.velocidadX;
         koopaTroopa.posicionY += koopaTroopa.velocidadY;
 
+        koopaTroopa.gravedad();
+
         // Actualizar observadores (UI, etc.)
         koopaTroopa.getObserver().actualizar();
 

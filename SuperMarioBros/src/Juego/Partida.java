@@ -152,12 +152,7 @@ public class Partida {
 
 		for(Enemigo enemigo : enemigos){
 			for (EntidadEstatica bloque : bloques){
-				 if( enemigo.getBounds().intersects(bloque.getBounds()) ){
-					enemigo.reacomodar((int)bloque.getPosY());
-				 }
-				 if( enemigo.getBoundsLateral().intersects(bloque.getBounds())){
-					enemigo.cambiarDireccion();
-				 }
+				 enemigo.visitar(bloque);
 			}
 		}
 	}

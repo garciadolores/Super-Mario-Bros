@@ -11,6 +11,7 @@ import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
+import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
 import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
@@ -36,7 +37,7 @@ public class SpiderManFactory implements AbstractFactory {
 	}
 
 	@Override
-	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida) {
+	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida, PowerUp powerUp) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -52,7 +53,7 @@ public class SpiderManFactory implements AbstractFactory {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	public TuberiaTope crearTuberiaTope(int x, int y, Partida partida) {
 		return null;
 	}

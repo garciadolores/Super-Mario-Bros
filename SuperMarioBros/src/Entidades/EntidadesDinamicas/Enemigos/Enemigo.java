@@ -30,7 +30,7 @@ public abstract class Enemigo extends EntidadDinamica {
 		velocidadX = -1;
 		this.partida = partida;
 	}
-
+	
 	public void setPosX(int pos) {
 		posicionX = pos;
 	}

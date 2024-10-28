@@ -24,7 +24,6 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	private Jugador jugador;
 
 	public EstadoSuperMario(Jugador jugador) {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/TransformacionASuperMario.gif"));
 		this.jugador = jugador;
 	}
 

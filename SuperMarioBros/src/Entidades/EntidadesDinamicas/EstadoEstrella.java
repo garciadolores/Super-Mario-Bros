@@ -110,46 +110,50 @@ public class EstadoEstrella implements Jugador.EstadosMario {
     @Override
     public void recibirDanio(Goomba goomba) {
 
-    	if (jugador.getBounds().intersects(goomba.getBounds())){
+    	if (jugador.getBounds().intersects(goomba.getBounds()) && goomba.estaActivo()){
+    		jugador.sumarPuntos(60);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
-			jugador.sumarPuntos(60);
-			jugador.getPartida().getPanel().actualizarPuntos();
+			goomba.setEstaActivo(false);
 		}
     }
 
 
     @Override
     public void recibirDanio(KoopaTroopa koopa) {
-    	if (jugador.getBounds().intersects(koopa.getBounds())){
+    	if (jugador.getBounds().intersects(koopa.getBounds()) && koopa.estaActivo()){
+    		jugador.sumarPuntos(90);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
-			jugador.sumarPuntos(90);
+			koopa.setEstaActivo(false);
 		}
     }
 
 
     @Override
     public void recibirDanio(Lakitu lakitu) {
-    	if (jugador.getBounds().intersects(lakitu.getBounds())){
+    	if (jugador.getBounds().intersects(lakitu.getBounds()) && lakitu.estaActivo()){
+    		jugador.sumarPuntos(60);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
-			jugador.sumarPuntos(60);
+			lakitu.setEstaActivo(false);
 		}
     }
 
 
     @Override
     public void recibirDanio(PiranhaPlant plant) {
-    	if (jugador.getBounds().intersects(plant.getBounds())){
+    	if (jugador.getBounds().intersects(plant.getBounds()) && plant.estaActivo()){
+    		jugador.sumarPuntos(30);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) plant.getObserver());
-			jugador.sumarPuntos(30);
+			plant.setEstaActivo(false);
 		}
     }
 
 
     @Override
     public void recibirDanio(Spiny spiny) {
-		if (jugador.getBounds().intersects(spiny.getBounds())){
-			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) spiny.getObserver());
+		if (jugador.getBounds().intersects(spiny.getBounds()) && spiny.estaActivo()){
 			jugador.sumarPuntos(60);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) spiny.getObserver());
+			spiny.setEstaActivo(false);
 		}	
 
     }
@@ -157,9 +161,10 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 
     @Override
     public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-    	if (jugador.getBounds().intersects(buzzyBeetle.getBounds())){
-			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
-			jugador.sumarPuntos(30);
+    	if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && buzzyBeetle.estaActivo()){
+    		jugador.sumarPuntos(30);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());		
+			buzzyBeetle.setEstaActivo(false);
 		}
     }
 

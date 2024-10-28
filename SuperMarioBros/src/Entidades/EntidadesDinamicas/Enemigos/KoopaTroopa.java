@@ -15,6 +15,7 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 	protected float posicionY;
 	protected AbstractFactory fabrica;
 	protected EstadosKoopaTroopa estado;
+	protected boolean activo = true;
 
 	public KoopaTroopa(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -33,6 +34,14 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 
 	}
 
+	public void setEstaActivo(boolean esta) {
+		activo = esta;
+	}
+	
+	public boolean estaActivo() {
+		return activo;
+	}
+	
 	@Override
 	public int getPosX() {
 		return posicionX;

@@ -13,6 +13,7 @@ public class PiranhaPlant extends Enemigo implements Visitor{
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
+	protected boolean activo = true;
 
 	public PiranhaPlant(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -28,6 +29,14 @@ public class PiranhaPlant extends Enemigo implements Visitor{
 		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/PiranhaPlant.png");
 	}
 
+	public void setEstaActivo(boolean esta) {
+		activo = esta;
+	}
+	
+	public boolean estaActivo() {
+		return activo;
+	}
+	
 	@Override
 	public int getPosX() {
 		return posicionX;

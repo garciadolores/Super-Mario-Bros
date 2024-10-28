@@ -114,6 +114,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public void serAfectadoPowerUp(SuperChampinon superChampi) {
 		estadoActual.consumirSuperChampinon(superChampi);
+		estadoActual = new EstadoSuperMario(this);
 	}
 
 	public void serAfectadoPowerUp(ChampinonVerde champiVerde) {

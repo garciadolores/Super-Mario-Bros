@@ -6,6 +6,12 @@ import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
 import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -19,10 +25,10 @@ import Entidades.EntidadesEstaticas.TuberiaTope;
 import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
 
-public class EstadoFlorDeFuego implements Jugador.EstadosMario{
-	
+public class EstadoFlorDeFuego implements Jugador.EstadosMario {
+
 	private Jugador jugador;
-	
+
 	public EstadoFlorDeFuego(Jugador jugador) {
 		this.jugador = jugador;
 	}
@@ -79,15 +85,16 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 
 	@Override
 	public void setSpriteSaltandoIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoSaltandoIzquierda.png"));
+		jugador.setSprite(
+				new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoSaltandoIzquierda.png"));
 	}
 
-		@Override
+	@Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)bloqueDePregunta.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -109,8 +116,8 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 	public void golpear(BloqueSolido bloque) {
 		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)bloque.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -132,8 +139,8 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 	public void golpear(LadrilloSolido ladrillo) {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)ladrillo.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -155,8 +162,8 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 	public void golpear(TuberiaCuerpo tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)tuberia.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -178,8 +185,8 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 	public void golpear(TuberiaTope tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)tuberia.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -199,7 +206,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 
 	@Override
 	public void golpear(Vacio vacio) {
-		if (jugador.getBounds().intersects(vacio.getBounds())){
+		if (jugador.getBounds().intersects(vacio.getBounds())) {
 			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 			jugador.restarVidas();
 			jugador.restarPuntos(15);
@@ -214,26 +221,26 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
-		
+
 	}
 
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
-		
+
 	}
 
 	@Override
 	public void recibirDanio(PiranhaPlant plant) {
-		
+
 	}
 
 	@Override
 	public void recibirDanio(Spiny spiny) {
-		
+
 	}
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		
+
 	}
 }

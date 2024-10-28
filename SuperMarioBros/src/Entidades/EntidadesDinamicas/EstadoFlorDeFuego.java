@@ -82,42 +82,6 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoSaltandoIzquierda.png"));
 	}
 
-	@Override
-	public void recibirDanio(Goomba goomba) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void recibirDanio(KoopaTroopa koopa) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void recibirDanio(Lakitu lakitu) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void recibirDanio(PiranhaPlant plant) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void recibirDanio(Spiny spiny) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		// TODO Auto-generated method stub
-		
-	}
-
 		@Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
@@ -241,5 +205,36 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 			jugador.restarPuntos(15);
 			jugador.resetearPosicion();
 		}
+
+	}
+
+	@Override
+	public void recibirDanio(Goomba goomba) {
+		
+	}
+
+	@Override
+	public void recibirDanio(KoopaTroopa koopa) {
+		
+	}
+
+	@Override
+	public void recibirDanio(Lakitu lakitu) {
+		
+	}
+
+	@Override
+	public void recibirDanio(PiranhaPlant plant) {
+		
+	}
+
+	@Override
+	public void recibirDanio(Spiny spiny) {
+		
+	}
+
+	@Override
+	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+		
 	}
 }

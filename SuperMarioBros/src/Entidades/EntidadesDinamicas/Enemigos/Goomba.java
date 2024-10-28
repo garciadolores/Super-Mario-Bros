@@ -45,7 +45,7 @@ public class Goomba extends Enemigo implements Visitor{
 		posicionX += velocidadX;
 		posicionY += velocidadY;
 
-		//gravedad();
+		gravedad();
 		// Actualizar observadores (UI, etc.)
 		this.observer.actualizar();
 	}

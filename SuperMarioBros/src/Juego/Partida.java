@@ -105,13 +105,13 @@ public class Partida {
 	
 	public synchronized void detectarColisionesEstaticas() {
 
-	for (EntidadEstatica bloque : bloques) {
+		for (EntidadEstatica bloque : bloques) {
 
-		bloque.visitar(jugador);
-		panel.actualizarPuntos();
-		panel.actualizarVidas();
+			bloque.visitar(jugador);
+			panel.actualizarPuntos();
+			panel.actualizarVidas();
 
-	}
+		}
 	}
 	
 	public synchronized void detectarColisionesPowerUp() {
@@ -158,12 +158,7 @@ public class Partida {
 
 		for(Enemigo enemigo : enemigos){
 			for (EntidadEstatica bloque : bloques){
-				 if( enemigo.getBounds().intersects(bloque.getBounds()) ){
-					enemigo.reacomodar((int)bloque.getPosY());
-				 }
-				 if( enemigo.getBoundsLateral().intersects(bloque.getBounds())){
-					enemigo.cambiarDireccion();
-				 }
+				 enemigo.visitar(bloque);
 			}
 		}
 	}

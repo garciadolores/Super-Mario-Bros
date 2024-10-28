@@ -103,7 +103,7 @@ public class Partida {
 		detectarColisionesEstaticas();
 		detectarColisionesPowerUp();
 		detectarColisionesEnemigos();
-		
+		detectarColisionesEnemigosBloques();
 
 	}
 	
@@ -156,6 +156,5 @@ public class Partida {
 			}
 		}
 	}
-
 
 }

@@ -107,8 +107,7 @@ public class Spiny extends Enemigo implements Visitor{
 
 	@Override
 	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+		
 	}
 
 	@Override

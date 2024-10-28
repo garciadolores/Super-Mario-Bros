@@ -21,6 +21,7 @@ public class Partida {
 	protected LinkedList<Enemigo> enemigos;
 	private Enemigo enemigoEncolado = null;
 	private EntidadEstatica bloqueARemover = null;
+	private PowerUp powUpRemover = null;
 	protected PanelPantallaPartida panel;
 	protected AbstractFactory fabrica;
 	protected ControladorVistas controladorVistas;
@@ -126,12 +127,18 @@ public class Partida {
 
 		for (PowerUp power : powerUps) {
 			if (jugador.getBounds().intersects(power.getBounds())) {
+				powUpRemover = power;
 				power.visitar(jugador);
 				panel.eliminarObserver((ObserverEntidades) power.getObserver());
-				powerUps.remove(power);
+				// powerUps.remove(power);
 				panel.actualizarPuntos();
 				panel.actualizarVidas();
 			}
+		}
+
+		if (powUpRemover != null) {
+			powerUps.remove(powUpRemover);
+			powUpRemover = null;
 		}
 	}
 
@@ -139,6 +146,10 @@ public class Partida {
 		for (Enemigo enemigo : enemigos) {
 			enemigo.visitar(jugador);
 		}
+	}
+
+	public void powerUpAEliminar(PowerUp powerUp) {
+		powUpRemover = powerUp;
 	}
 
 	public void agregarEnemigoALista(Enemigo enem) {

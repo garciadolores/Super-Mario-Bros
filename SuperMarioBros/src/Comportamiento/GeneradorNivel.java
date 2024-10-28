@@ -88,19 +88,19 @@ public class GeneradorNivel {
 
 						// bloques de pregunta con power ups
 						case 'A':
-							crearBloquePregunta(x, y, partidaActual, crearChampinonVerde(x, y - 30, partidaActual));
+							crearBloquePregunta(x, y, partidaActual, crearChampinonVerde(x, y, partidaActual));
 							break;
 						case 'E':
-							crearBloquePregunta(x, y, partidaActual, crearSuperChampinon(x, y - 30, partidaActual));
+							crearBloquePregunta(x, y, partidaActual, crearSuperChampinon(x, y, partidaActual));
 							break;
 						case 'I':
-							crearBloquePregunta(x, y, partidaActual, crearFlorDeFuego(x, y - 30, partidaActual));
+							crearBloquePregunta(x, y, partidaActual, crearFlorDeFuego(x, y, partidaActual));
 							break;
 						case 'O':
-							crearBloquePregunta(x, y, partidaActual, crearMoneda(x, y - 30, partidaActual));
+							crearBloquePregunta(x, y, partidaActual, crearMoneda(x, y, partidaActual));
 							break;
 						case 'U':
-							crearBloquePregunta(x, y, partidaActual, crearEstrella(x, y - 30, partidaActual));
+							crearBloquePregunta(x, y, partidaActual, crearEstrella(x, y, partidaActual));
 							break;
 
 						// power ups

@@ -16,7 +16,6 @@ import java.awt.Rectangle;
 
 public abstract class EntidadEstatica extends Entidad {
 
-
 	protected int posicionX;
 	protected float posicionY;
 
@@ -25,21 +24,20 @@ public abstract class EntidadEstatica extends Entidad {
 	}
 
 	/*
-	public int getPosX() {
-		return posicionX;
-	}
+	 * public int getPosX() {
+	 * return posicionX;
+	 * }
+	 * 
+	 * public float getPosY() {
+	 * return posicionY;
+	 * }
+	 */
 
-	public float getPosY() {
-		return posicionY;
-	}
-	*/
-	
-
-	public Rectangle getBounds(){
-		return new Rectangle((int)getPosX(),
-		 					(int)(getPosY() ),
-							ancho,
-		   					alto);
+	public Rectangle getBounds() {
+		return new Rectangle((int) getPosX(),
+				(int) (getPosY()),
+				ancho,
+				alto);
 	}
 
 	public Rectangle getBoundsTop() {
@@ -50,7 +48,7 @@ public abstract class EntidadEstatica extends Entidad {
 	}
 
 	public Rectangle getBoundsRight() {
-		return new Rectangle((int) getPosX() + 7 * ancho / 8, //controlar el 7
+		return new Rectangle((int) getPosX() + 7 * ancho / 8, // controlar el 7
 				(int) getPosY() + alto / 4,
 				ancho / 8,
 				alto / 2);
@@ -80,7 +78,7 @@ public abstract class EntidadEstatica extends Entidad {
 		g2d.draw(getBoundsLeft());
 	}
 
-    public abstract void visitar(Jugador jugador);
+	public abstract void visitar(Jugador jugador);
 
 	public abstract void tocar(BuzzyBeetle buzzyBeetle);
 
@@ -93,7 +91,5 @@ public abstract class EntidadEstatica extends Entidad {
 	public abstract void tocar(PiranhaPlant plant);
 
 	public abstract void tocar(Spiny spiny);
-
-	
 
 }

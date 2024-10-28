@@ -2,18 +2,16 @@ package Juego;
 
 import java.util.LinkedList;
 import java.util.List;
-
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
 import Entidades.EntidadesEstaticas.*;
-
+import Fabricas.AbstractFactory;
+import Vistas.ControladorVistas;
 import Vistas.Observer;
 import Vistas.ObserverEntidades;
 import Vistas.ObserverGrafico;
-
 import Vistas.PanelPantallaPartida;
-
 
 public class Partida {
 	protected int numero;
@@ -24,12 +22,19 @@ public class Partida {
 	private Enemigo enemigoEncolado = null;
 	private EntidadEstatica bloqueARemover = null;
 	protected PanelPantallaPartida panel;
-
+	protected AbstractFactory fabrica;
+	protected ControladorVistas controladorVistas;
 
 	public Partida() {
 		powerUps = new LinkedList<PowerUp>();
 		bloques = new LinkedList<EntidadEstatica>();
 		enemigos = new LinkedList<Enemigo>();
+	}
+
+	public void notificarPowerUpLiberado(BloqueDePregunta bloque) {
+		PowerUp powerUp = fabrica.crearSuperChampinon(bloque.getPosX(), (int) bloque.getPosY() - 32, this);
+		agregarPowerUp(powerUp);
+		controladorVistas.mostrarPowerUp(powerUp); // Controlador maneja la visualización
 	}
 
 	public Jugador getJugador() {
@@ -68,7 +73,7 @@ public class Partida {
 		enemigos.addLast(enemigo);
 	}
 
-	public PanelPantallaPartida getPanel(){
+	public PanelPantallaPartida getPanel() {
 		return panel;
 	}
 
@@ -77,47 +82,40 @@ public class Partida {
 		this.panel = panel;
 		// Actualizar el jugador
 		jugador.tick();
-		
+
 		// Actualizar los enemigos
 		for (Enemigo enemigo : enemigos) {
 			enemigo.tick(); // Pasar el panel a tick() de los enemigos
 		}
-		if(enemigoEncolado != null) {
+		if (enemigoEncolado != null) {
 			agregarEnemigo(enemigoEncolado);
 			panel.agregarEntidadesLogicas(enemigoEncolado);
 			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
 			enemigoEncolado.setObserver(observerEntidades);
 			observerEntidades.setVisible(true);
-			
-			enemigoEncolado = null;
 
+			enemigoEncolado = null;
 		}
 
-		if(bloqueARemover != null){
+		if (bloqueARemover != null) {
 			getBloques().remove(bloqueARemover);
 			bloqueARemover = null;
 		}
 
-
-		//Chequeo de colisiones
+		// Chequeo de colisiones
 		detectarColisionesEstaticas();
 		detectarColisionesPowerUp();
 		detectarColisionesEnemigos();
-		
-
 	}
-	
+
 	public synchronized void detectarColisionesEstaticas() {
-
-	for (EntidadEstatica bloque : bloques) {
-
-		bloque.visitar(jugador);
-		panel.actualizarPuntos();
-		panel.actualizarVidas();
-
+		for (EntidadEstatica bloque : bloques) {
+			bloque.visitar(jugador);
+			panel.actualizarPuntos();
+			panel.actualizarVidas();
+		}
 	}
-	}
-	
+
 	public synchronized void detectarColisionesPowerUp() {
 		List<PowerUp> powerUps = this.getPowerUps();
 
@@ -132,35 +130,30 @@ public class Partida {
 		}
 	}
 
-	public synchronized void detectarColisionesEnemigos(){
-
-		for (Enemigo enemigo : enemigos){
+	public synchronized void detectarColisionesEnemigos() {
+		for (Enemigo enemigo : enemigos) {
 			enemigo.visitar(jugador);
 		}
 	}
-	
+
 	public void agregarEnemigoALista(Enemigo enem) {
 		enemigoEncolado = enem;
-		
 	}
 
-	private void bloqueAEliminar(EntidadEstatica bloque){
+	private void bloqueAEliminar(EntidadEstatica bloque) {
 		bloqueARemover = bloque;
 	}
 
-	public synchronized void detectarColisionesEnemigosBloques(){
-
-		for(Enemigo enemigo : enemigos){
-			for (EntidadEstatica bloque : bloques){
-				 if( enemigo.getBounds().intersects(bloque.getBounds()) ){
-					enemigo.reacomodar((int)bloque.getPosY());
-				 }
-				 if( enemigo.getBoundsLateral().intersects(bloque.getBounds())){
+	public synchronized void detectarColisionesEnemigosBloques() {
+		for (Enemigo enemigo : enemigos) {
+			for (EntidadEstatica bloque : bloques) {
+				if (enemigo.getBounds().intersects(bloque.getBounds())) {
+					enemigo.reacomodar((int) bloque.getPosY());
+				}
+				if (enemigo.getBoundsLateral().intersects(bloque.getBounds())) {
 					enemigo.cambiarDireccion();
-				 }
+				}
 			}
 		}
 	}
-
-
 }

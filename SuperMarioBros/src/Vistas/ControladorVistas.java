@@ -7,6 +7,7 @@ import Comportamiento.KeyInput;
 import Entidades.EntidadesDinamicas.EntidadDinamica;
 //import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
 import Fabricas.AbstractFactory;
 //import Juego.Entidad;
 import Juego.EntidadJugador;
@@ -117,6 +118,11 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		entidadLogica.setObserver(observerEntidad);
 		refrescar();
 		return observerEntidad;
+	}
+
+	public void mostrarPowerUp(PowerUp powerUp) {
+		Observer observer = panelPantallaPartida.agregarEntidadesLogicas(powerUp);
+		powerUp.setObserver(observer);
 	}
 
 }

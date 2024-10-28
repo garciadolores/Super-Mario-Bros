@@ -71,6 +71,10 @@ public class Partida {
 		enemigos.addLast(enemigo);
 	}
 
+	public PanelPantallaPartida getPanel(){
+		return panel;
+	}
+
 	// Actualiza el estado del juego en cada ciclo
 	public void tick(PanelPantallaPartida panel) {
 		this.panel = panel;
@@ -85,11 +89,13 @@ public class Partida {
 		}
 		if(enemigoEncolado != null) {
 			agregarEnemigo(enemigoEncolado);
-			panel.agregarEntidadesLogicas(enemigoEncolado);
 			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
 			enemigoEncolado.setObserver(observerEntidades);
 			observerEntidades.setVisible(true);
-			
+			panel.agregarEntidadesLogicas(enemigoEncolado);
+			//con esta linea de codigo aparece el spini
+			panel.add(observerEntidades,1);
+			///////////////////////////////////////////
 			enemigoEncolado = null;
 
 			/*

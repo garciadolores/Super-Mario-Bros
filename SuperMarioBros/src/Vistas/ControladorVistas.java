@@ -172,7 +172,8 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	private void cierreDeJuego(){
 		try{
 			if( topJugadores!=null ){
-			   topJugadores.agregarJugadorRanking(new PuntosJugador(panelPantallaPartida.getPartidaActual().getJugador().getPuntos()));
+			   int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
+			   topJugadores.agregarJugadorRanking(new PuntosJugador(" Jugador", puntos));
 			}
 			FileOutputStream fileOutputStream = new FileOutputStream("./score.tdp");
 			ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);

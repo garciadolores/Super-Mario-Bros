@@ -22,7 +22,7 @@ public class PanelPantallaPuntaje extends JPanel {
     
     public PanelPantallaPuntaje(ControladorDeVistas controladorVistas) {
         // ... inicialización de atributos y componentes ...
-        //controladorVistas = controladorVistas; // Si necesitas guardar el controlador
+        controladorVistas = controladorVistas; // Si necesitas guardar el controlador
 
         setPreferredSize(new Dimension(300, 200));
     }
@@ -41,8 +41,8 @@ public class PanelPantallaPuntaje extends JPanel {
 
         // 4. Agregar los datos al panel
         topJugadores.acomodar();
-        for (int i = 0; i < topJugadores.getRanking().size(); i++) {
-            JLabel label = new JLabel(" " + topJugadores.getRanking().get(i).getPuntaje());
+        for (int i = 0; i < topJugadores.getRanking().size() & i<5; i++) {
+            JLabel label = new JLabel(topJugadores.getRanking().get(i).getNombre()+" "+(i+1)  +" : " + topJugadores.getRanking().get(i).getPuntaje());
             rankingPanel.add(label);
         }
         /*TopJugadores top = topJugadores;

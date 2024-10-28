@@ -105,14 +105,14 @@ public abstract class Enemigo extends EntidadDinamica {
 		return new Rectangle((int) getPosX() + ancho - 5,
 				(int) getPosY() + 5,
 				5,
-				alto - 10);
+				alto - 20);
 	}
 
 	public Rectangle getBoundsLeft() {
 		return new Rectangle(getPosX(),
 				(int) getPosY() + 4,
 				4,
-				alto - 10);
+				alto - 20);
 	}
 
 	public Rectangle getBoundsBottom() {

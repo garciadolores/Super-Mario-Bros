@@ -107,6 +107,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
     @Override
     public void recibirDanio(Goomba goomba) {
         //Los enemigos reciben daño
+		
     }
 
 

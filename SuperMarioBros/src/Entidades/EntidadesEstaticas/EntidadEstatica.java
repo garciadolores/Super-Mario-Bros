@@ -9,9 +9,6 @@ import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.Sprite;
 import Juego.Entidad;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
 public abstract class EntidadEstatica extends Entidad {
@@ -35,6 +32,7 @@ public abstract class EntidadEstatica extends Entidad {
 	*/
 	
 
+        @Override
 	public Rectangle getBounds(){
 		return new Rectangle((int)getPosX(),
 		 					(int)(getPosY() ),
@@ -42,6 +40,7 @@ public abstract class EntidadEstatica extends Entidad {
 		   					alto);
 	}
 
+        @Override
 	public Rectangle getBoundsTop() {
 		return new Rectangle((int) (getPosX()), // + 32/4),
 				(int) getPosY(),
@@ -49,6 +48,7 @@ public abstract class EntidadEstatica extends Entidad {
 				alto);/// 2);
 	}
 
+        @Override
 	public Rectangle getBoundsRight() {
 		return new Rectangle((int) getPosX() + 7 * ancho / 8, //controlar el 7
 				(int) getPosY() + alto / 4,
@@ -56,6 +56,7 @@ public abstract class EntidadEstatica extends Entidad {
 				alto / 2);
 	}
 
+        @Override
 	public Rectangle getBoundsLeft() {
 		return new Rectangle((int) getPosX(),
 				(int) getPosY() + alto / 4,
@@ -63,21 +64,12 @@ public abstract class EntidadEstatica extends Entidad {
 				alto / 2);
 	}
 
+        @Override
 	public Rectangle getBoundsBottom() {
 		return new Rectangle((int) getPosX() + ancho / 4,
 				(int) getPosY() + alto - alto / 4,
 				ancho / 2,
 				alto / 4);
-	}
-
-	private void showBounds(Graphics g) {
-		Graphics2D g2d = (Graphics2D) g;
-
-		g.setColor(Color.RED);
-		g2d.draw(getBounds());
-		g2d.draw(getBoundsTop());
-		g2d.draw(getBoundsRight());
-		g2d.draw(getBoundsLeft());
 	}
 
     public abstract void visitar(Jugador jugador);

@@ -2,8 +2,8 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import Comportamiento.Visitor;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
-import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
@@ -56,11 +56,11 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 		return observer;
 	}
 
-	@Override
+	/*@Override
 	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
-	}
+		
+	}*/
+
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;

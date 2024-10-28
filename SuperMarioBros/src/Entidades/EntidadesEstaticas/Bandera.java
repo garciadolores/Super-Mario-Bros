@@ -62,37 +62,31 @@ public class Bandera extends EntidadEstatica {
 
 	@Override
 	public void tocar(BuzzyBeetle buzzyBeetle) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+		
 	}
 
 	@Override
 	public void tocar(Goomba goomba) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+		
 	}
 
 	@Override
 	public void tocar(KoopaTroopa koopa) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+		
 	}
 
 	@Override
 	public void tocar(Lakitu lakitu) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+
 	}
 
 	@Override
 	public void tocar(PiranhaPlant plant) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+		
 	}
 
 	@Override
 	public void tocar(Spiny spiny) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'tocar'");
+		
 	}
 }

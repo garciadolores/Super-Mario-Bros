@@ -15,12 +15,14 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
         koopaTroopa.posicionX += koopaTroopa.velocidadX;
         koopaTroopa.posicionY += koopaTroopa.velocidadY;
 
+        koopaTroopa.gravedad();
+
         // Actualizar observadores (UI, etc.)
         koopaTroopa.getObserver().actualizar();
 
     }
 
-    public void cambiarDireccion() {
+    /*public void cambiarDireccion() {
         int rango = 32;
         int recorrido = Math.abs(koopaTroopa.posicionInicial - koopaTroopa.posicionX);
 
@@ -29,7 +31,7 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
 
         }
 
-    }
+    }*/
 
     public String stringSprite() {
         if (koopaTroopa.velocidadX == 1) {

@@ -1,7 +1,7 @@
 package Entidades.EntidadesDinamicas;
 
-import java.util.Timer;
-import java.util.TimerTask;
+
+
 import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
 import Entidades.EntidadesDinamicas.Enemigos.Goomba;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
@@ -103,45 +103,41 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
 	}
 
-	@Override
-	public void recibirDanio(Goomba goomba) {
-		// TODO Auto-generated method stub
-		
-	}
+
+    @Override
+    public void recibirDanio(Goomba goomba) {
+        //Los enemigos reciben daño
+    }
 
 
-	@Override
-	public void recibirDanio(KoopaTroopa koopa) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void recibirDanio(KoopaTroopa koopa) {
+        //Los enemigos reciben daño
+    }
 
 
-	@Override
-	public void recibirDanio(Lakitu lakitu) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void recibirDanio(Lakitu lakitu) {
+        //Los enemigos reciben daño
+    }
 
 
-	@Override
-	public void recibirDanio(PiranhaPlant plant) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void recibirDanio(PiranhaPlant plant) {
+        //Los enemigos reciben daño
+    }
 
 
-	@Override
-	public void recibirDanio(Spiny spiny) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void recibirDanio(Spiny spiny) {
+       //Los enemigos reciben daño
+    }
 
 
-	@Override
-	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		// TODO Auto-generated method stub
-	}
+    @Override
+    public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+        //Los enemigos reciben daño
+    }
 
     @Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {

@@ -8,8 +8,6 @@ import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
-import Comportamiento.Visitor;
-import Entidades.EntidadesDinamicas.Jugador;
 
 public class Goomba extends Enemigo implements Visitor{
 	protected Observer observer;
@@ -26,7 +24,7 @@ public class Goomba extends Enemigo implements Visitor{
 
 	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Goomba.gif");
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Goomba.png");
 	}
 
 	@Override
@@ -47,7 +45,7 @@ public class Goomba extends Enemigo implements Visitor{
 
 		gravedad();
 		// Actualizar observadores (UI, etc.)
-		this.observer.actualizar();
+		observer.actualizar();
 	}
 
 	public void cambiarDireccion() {
@@ -78,10 +76,10 @@ public class Goomba extends Enemigo implements Visitor{
 		observer = observerEntidad;
 	}
 
-	@Override
-	public void visitar(Jugador jugador) {
-		jugador.recibirDanio(this);
-	}
+    @Override
+    public void visitar(Jugador jugador) {
+        jugador.recibirDanio(this);
+    }
 
 	public void visitar(EntidadEstatica bloque) {
 		bloque.tocar(this);

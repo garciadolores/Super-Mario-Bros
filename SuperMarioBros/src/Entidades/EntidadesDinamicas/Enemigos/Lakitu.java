@@ -1,6 +1,5 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
-import Comportamiento.Visitor;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
@@ -8,7 +7,7 @@ import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
 
-public class Lakitu extends Enemigo implements Visitor{
+public class Lakitu extends Enemigo {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;

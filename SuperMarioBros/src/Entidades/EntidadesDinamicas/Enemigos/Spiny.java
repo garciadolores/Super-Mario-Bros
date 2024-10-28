@@ -1,8 +1,6 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
 import Comportamiento.Visitor;
-import java.awt.Rectangle;
-import java.util.List;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
@@ -105,6 +103,12 @@ public class Spiny extends Enemigo implements Visitor{
 				velocidadY = 0;
 			}
 		}
+	}
+
+	@Override
+	public void cambiarDireccion() {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
 	}
 
 	@Override

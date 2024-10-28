@@ -96,7 +96,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	}
 	
 	public void etiquetaPuntos() {
-		puntos.setText("puntos "+jugador.getPuntos());
+		puntos.setText("puntos: "+jugador.getPuntos());
 		puntos.setFont(new Font(Font.MONOSPACED, Font.BOLD, 24));
 		puntos.setForeground(Color.WHITE);
 		puntos.setVisible(true);
@@ -107,7 +107,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	}
 	
 	public void actualizarPuntos() {
-		puntos.setText("punto "+jugador.getPuntos());
+		puntos.setText("score: "+jugador.getPuntos());
 		revalidate();
 		repaint();
 	}

@@ -1,7 +1,5 @@
 package Entidades.EntidadesDinamicas;
 
-import java.util.Timer;
-import java.util.TimerTask;
 import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
 import Entidades.EntidadesDinamicas.Enemigos.Goomba;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
@@ -117,33 +115,32 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario{
 
 	@Override
 	public void recibirDanio(Goomba goomba) {
-		
+		//Los enemigos mueren
 	}
 
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
-		
+		//Los enemigos mueren
 	}
 
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
-		
+		//Los enemigos mueren
 	}
 
 	@Override
 	public void recibirDanio(PiranhaPlant plant) {
-		
+		//Los enemigos mueren
 	}
 
 	@Override
 	public void recibirDanio(Spiny spiny) {
-	
+		//Los enemigos mueren
 	}
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		// TODO Auto-generated method stub
-		
+		//Los enemigos mueren
 	}
 
 	@Override

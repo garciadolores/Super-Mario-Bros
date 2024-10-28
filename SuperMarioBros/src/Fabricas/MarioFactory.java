@@ -114,7 +114,7 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public Goomba crearGoomba(int x, int y, Partida partida) {
-		return new Goomba(new Sprite("/ImagenesEntidades/Mario/Enemigos/Goomba.gif"), x, y, partida, this);
+		return new Goomba(new Sprite("/ImagenesEntidades/Mario/Enemigos/Goomba.png"), x, y, partida, this);
 	}
 
 	public String toString() {

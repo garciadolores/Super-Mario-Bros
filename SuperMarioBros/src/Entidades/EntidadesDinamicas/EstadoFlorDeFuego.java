@@ -205,7 +205,6 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario{
 			jugador.restarPuntos(15);
 			jugador.resetearPosicion();
 		}
-
 	}
 
 	@Override

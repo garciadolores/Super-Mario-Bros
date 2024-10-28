@@ -88,6 +88,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(Goomba goomba) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+		
 	}
 
 
@@ -113,6 +114,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void recibirDanio(Spiny spiny) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 	}
+
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {

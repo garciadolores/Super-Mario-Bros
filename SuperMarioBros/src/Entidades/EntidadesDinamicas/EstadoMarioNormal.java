@@ -25,8 +25,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	
 	public EstadoMarioNormal(Jugador jugador) {
 		this.jugador = jugador;
-		jugador.cambiarAlto(32);
-		jugador.cambiarAncho(32);
 	}
 
 	
@@ -91,9 +89,20 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 
 	@Override
 	public void recibirDanio(Goomba goomba) {
-		jugador.morir();
-		jugador.resetearPosicion();
+		if (jugador.getBoundsRight().intersects(goomba.getBoundsLeft()) ||
+			 	jugador.getBoundsLeft().intersects(goomba.getBoundsRight()) ||
+				jugador.getBoundsTop().intersects(goomba.getBoundsBottom())){
+				//Mario muere
+				jugador.morir();
+				jugador.resetearPosicion();
+				jugador.restarVidas();
+
+		} else if (jugador.getBoundsBottom().intersects(goomba.getBoundsTop())){
+			//Goomba muere
+			//jugador.getPartida().getPanel().eliminarObserver(goomba.getObserver());
+		}
 	}
+
 
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {

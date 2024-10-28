@@ -2,14 +2,18 @@ package Juego;
 
 import java.util.LinkedList;
 import java.util.List;
+
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
 import Entidades.EntidadesEstaticas.*;
+
 import Vistas.Observer;
 import Vistas.ObserverEntidades;
 import Vistas.ObserverGrafico;
+
 import Vistas.PanelPantallaPartida;
+
 
 public class Partida {
 	protected int numero;
@@ -131,16 +135,6 @@ public class Partida {
 	public synchronized void detectarColisionesEnemigos(){
 
 		for (Enemigo enemigo : enemigos){
-
-			if (jugador.getBoundsRight().intersects(enemigo.getBoundsLeft()) ||
-			 	jugador.getBoundsLeft().intersects(enemigo.getBoundsRight()) ||
-				jugador.getBoundsTop().intersects(enemigo.getBoundsBottom())){
-				enemigo.visitar(jugador);
-			}
-
-			if (jugador.getBoundsBottom().intersects(enemigo.getBoundsTop())){
-				//Muere el enemigo
-			}
 			enemigo.visitar(jugador);
 		}
 	}

@@ -79,7 +79,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		panelPantallaPartida.setBounds(0, 0, 800, 600);
 		panelPantallaPartida.setPreferredSize(new Dimension(800, 600));
 		add(panelPantallaPartida, 0); 
-		revalidate(); 
+		revalidate();
 		repaint(); 
 	}
 

@@ -171,7 +171,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void golpear(LadrilloSolido ladrillo) {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)ladrillo.getPosY() - jugador.getAlto());
+			jugador.setPosY((int)ladrillo.getPosY() - jugador.getAlto()); 
 			
 			jugador.setEnElAire(false);
 		}

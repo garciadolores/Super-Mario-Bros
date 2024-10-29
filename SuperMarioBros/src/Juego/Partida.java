@@ -75,7 +75,7 @@ public class Partida {
 		enemigos.addLast(enemigo);
 	}
 
-	public PanelPantallaPartida getPanel() {
+	public PanelPantallaPartida getPanel(){
 		return panel;
 	}
 
@@ -91,10 +91,10 @@ public class Partida {
 		}
 		if (enemigoEncolado != null) {
 			agregarEnemigo(enemigoEncolado);
-			panel.agregarEntidadesLogicas(enemigoEncolado);
 			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
 			enemigoEncolado.setObserver(observerEntidades);
 			observerEntidades.setVisible(true);
+			panel.agregarEntidadesLogicas(enemigoEncolado);
 			//con esta linea de codigo aparece el spini
 			panel.add(observerEntidades,1);
 			///////////////////////////////////////////

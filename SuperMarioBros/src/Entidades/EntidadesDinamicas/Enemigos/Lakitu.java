@@ -1,9 +1,11 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Vistas.Observer;
 import Juego.Partida;
+import Vistas.Observer;
 
 public class Lakitu extends Enemigo {
 	protected Observer observer;
@@ -12,6 +14,7 @@ public class Lakitu extends Enemigo {
 	protected AbstractFactory fabrica;
 	private boolean enRango;
 	private int contador = 0;
+	protected boolean activo = true;
 
 	public Lakitu(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -27,6 +30,14 @@ public class Lakitu extends Enemigo {
 		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Lakitu.png");
 	}
 
+	public void setEstaActivo(boolean esta) {
+		activo = esta;
+	}
+	
+	public boolean estaActivo() {
+		return activo;
+	}
+	
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -106,15 +117,21 @@ public class Lakitu extends Enemigo {
 		
 	} 
 
-	/*@Override
+	@Override
 	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
-	}*/
+	}
 
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer=observerEntidad;
 	}
 
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.recibirDanio(this);
+	}
+
+	public void visitar(EntidadEstatica bloque) {
+		bloque.tocar(this);
+	}
 }

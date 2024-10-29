@@ -2,9 +2,14 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import java.awt.Rectangle;
 import Entidades.EntidadesDinamicas.EntidadDinamica;
+import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.Sprite;
 import Juego.Partida;
+import Vistas.Observer;
+import Vistas.ObserverEntidades;
+
+import java.awt.Rectangle;
 
 public abstract class Enemigo extends EntidadDinamica {
 
@@ -16,7 +21,6 @@ public abstract class Enemigo extends EntidadDinamica {
 	protected Partida partida;
 	protected int direccionX = 1;
 	protected float direccionY = 1;
-
 	protected boolean atravieza = false;
 
 	public Enemigo(Sprite sprite, int x, int y, Partida partida) {
@@ -27,7 +31,7 @@ public abstract class Enemigo extends EntidadDinamica {
 		velocidadX = -1;
 		this.partida = partida;
 	}
-
+	
 	public void setPosX(int pos) {
 		posicionX = pos;
 	}
@@ -81,15 +85,11 @@ public abstract class Enemigo extends EntidadDinamica {
 		// Actualizar observadores (UI, etc.)
 		this.observer.actualizar();
 	}
-    
+
 	public void cambiarDireccion(){
-         velocidadX= velocidadX*(-1);
+		velocidadX= velocidadX*(-1);
 	}
-    
-	public Rectangle getBoundsLateral(){
-        return new Rectangle( getPosX()-2,(int) getPosY(),ancho+4,alto/2);
-	}
-	
+
         @Override
 	public Rectangle getBounds() {
 		return new Rectangle(getPosX(),
@@ -109,14 +109,14 @@ public abstract class Enemigo extends EntidadDinamica {
 		return new Rectangle((int) getPosX() + ancho - 5,
 				(int) getPosY() + 5,
 				5,
-				alto - 10);
+				alto - 20);
 	}
 
 	public Rectangle getBoundsLeft() {
 		return new Rectangle(getPosX(),
 				(int) getPosY() + 4,
 				4,
-				alto - 10);
+				alto - 20);
 	}
 
 	public Rectangle getBoundsBottom() {
@@ -126,16 +126,27 @@ public abstract class Enemigo extends EntidadDinamica {
 				alto / 2);
 	}
 
-	public void setPartida(Partida partida) {
-		this.partida = partida;
+	public Rectangle getBoundsLateral(){
+        return new Rectangle( getPosX()-2,(int) getPosY(),ancho+4,alto/2);
 	}
-	
-    public void reacomodar(int altBloque){
+
+	public void reacomodar(int altBloque){
 		if(!atravieza){
 			posicionY = altBloque - alto;
 			velocidadY=0;
 		}
 	}
+
+	public void setPartida(Partida partida) {
+		this.partida = partida;
+	}
+
+    public abstract void visitar(Jugador jugador);
+
+	public abstract void visitar(EntidadEstatica bloque);
+
+	public abstract Observer getObserver();
+
 	// public void registrarObserver(Observer observer) {
 	// this.observer = observer;
 	// }

@@ -2,9 +2,9 @@ package Vistas;
 
 import java.io.Serializable;
 
-public class PuntosJugador implements Serializable, Comparable<ClasePrueba>{
+public class PuntosJugador implements Serializable, Comparable<PuntosJugador>{
     protected Integer puntaje;
-    public ClasePrueba(Integer p){
+    public PuntosJugador(Integer p){
         puntaje=p;
     }
 
@@ -13,7 +13,7 @@ public class PuntosJugador implements Serializable, Comparable<ClasePrueba>{
     }
 
     @Override
-    public int compareTo(ClasePrueba arg0) {
+    public int compareTo(PuntosJugador arg0) {
         return this.puntaje.compareTo(arg0.getPuntaje());
     }
 }

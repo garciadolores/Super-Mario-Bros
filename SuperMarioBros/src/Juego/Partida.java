@@ -95,6 +95,9 @@ public class Partida {
 			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
 			enemigoEncolado.setObserver(observerEntidades);
 			observerEntidades.setVisible(true);
+			//con esta linea de codigo aparece el spini
+			panel.add(observerEntidades,1);
+			///////////////////////////////////////////
 			enemigoEncolado = null;
 		}
 
@@ -142,8 +145,10 @@ public class Partida {
 
 	public synchronized void detectarColisionesEnemigos() {
 		for (Enemigo enemigo : enemigos) {
-			enemigo.visitar(jugador);
+			if (jugador.getBounds().intersects(enemigo.getBounds()))
+				enemigo.visitar(jugador);
 		}
+
 		if(enemigoEliminado != null) {
 			enemigos.remove(enemigoEliminado);
 			enemigoEliminado = null;

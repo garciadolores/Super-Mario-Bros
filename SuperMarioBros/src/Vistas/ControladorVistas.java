@@ -27,7 +27,7 @@ import java.io.ObjectOutputStream;
 import java.util.List;
 import java.io.ObjectInputStream;
 import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent; 
+import java.awt.event.WindowEvent;  
 
 
 public class ControladorVistas implements ControladorDeVistas, ControladorEntreJuegoVista {
@@ -173,7 +173,8 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	private void cierreDeJuego(){
 		try{
 			if( topJugadores!=null ){
-			   topJugadores.agregarJugadorRanking(new PuntosJugador(panelPantallaPartida.getPartidaActual().getJugador().getPuntos()));
+			   int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
+			   topJugadores.agregarJugadorRanking(new PuntosJugador(" Jugador", puntos));
 			}
 			FileOutputStream fileOutputStream = new FileOutputStream("./score.tdp");
 			ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);

@@ -24,7 +24,7 @@ public class TopJugadores implements Serializable{
         System.out.println("Mejores jugadores");
         int i = 0;
         for(PuntosJugador j : this.ranking){
-            System.out.println("jugador "+i+j.getPuntaje()); //falta referencia el nombre del jugador
+            System.out.println(" Jugador "+i+j.getPuntaje()); //falta referencia el nombre del jugador
         }
     }
 

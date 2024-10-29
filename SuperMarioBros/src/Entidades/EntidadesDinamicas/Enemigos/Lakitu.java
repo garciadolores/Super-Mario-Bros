@@ -82,6 +82,7 @@ public class Lakitu extends Enemigo {
 				//reinicia el contador, genera un spiny
 				contador = 0;
 				Spiny nuevoSpiny = new Spiny(new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Spiny.png"), posicionX, (int)posicionY+20, partida, fabrica);
+				//partida.getPanel().agregarEntidadesLogicas(nuevoSpiny);
 				nuevoSpiny.registrarObserver(getObserver());
 				partida.agregarEnemigoALista(nuevoSpiny);
 			}

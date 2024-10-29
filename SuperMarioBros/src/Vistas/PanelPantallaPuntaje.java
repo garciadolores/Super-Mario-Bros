@@ -22,7 +22,7 @@ public class PanelPantallaPuntaje extends JPanel {
     
     public PanelPantallaPuntaje(ControladorDeVistas controladorVistas) {
         // ... inicialización de atributos y componentes ...
-        //controladorVistas = controladorVistas; // Si necesitas guardar el controlador
+        controladorVistas = controladorVistas; // Si necesitas guardar el controlador
 
         setPreferredSize(new Dimension(300, 200));
     }
@@ -35,17 +35,25 @@ public class PanelPantallaPuntaje extends JPanel {
         JPanel rankingPanel = new JPanel();
         rankingPanel.setLayout(new BoxLayout(rankingPanel, BoxLayout.Y_AXIS)); // O el layout que prefieras
 
-        // 3. Agregar los datos al panel
+        // 3. Obtener los datos del ranking (de donde los tengas almacenados)
+        //String[] nombres = {"Jugador 1", "Jugador 2", "Jugador 3"}; // Ejemplo
+        //int[] puntajes = {100, 80, 50}; // Ejemplo
+
+        // 4. Agregar los datos al panel
         topJugadores.acomodar();
-        for (int i = 0; i < topJugadores.getRanking().size(); i++) {
-            JLabel label = new JLabel(" " + topJugadores.getRanking().get(i).getPuntaje());
+        for (int i = 0; i < topJugadores.getRanking().size() & i<5; i++) {
+            JLabel label = new JLabel(topJugadores.getRanking().get(i).getNombre()+" "+(i+1)  +" : " + topJugadores.getRanking().get(i).getPuntaje());
             rankingPanel.add(label);
         }
+        /*TopJugadores top = topJugadores;
+        for(ClasePrueba p: top.getRanking()){
+            
+        }*/
 
-        // 4. Agregar el panel al diálogo
+        // 5. Agregar el panel al diálogo
         dialog.getContentPane().add(rankingPanel);
 
-        // 5. Configurar el diálogo
+        // 6. Configurar el diálogo
         dialog.pack(); // Ajustar el tamaño al contenido
         dialog.setLocationRelativeTo(this); // Centrar el diálogo respecto al panel principal
         dialog.setVisible(true); // Mostrar el diálogo

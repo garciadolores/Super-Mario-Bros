@@ -53,11 +53,6 @@ public class BuzzyBeetle extends Enemigo implements Visitor{
 	public Observer getObserver() {
 		return observer;
 	}
-
-    @Override
-    public Rectangle getBounds() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
 	
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
@@ -82,8 +77,7 @@ public class BuzzyBeetle extends Enemigo implements Visitor{
 
 	@Override
 	public void setObserver(Observer observerEntidad) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setObserver'");
+		observer = observerEntidad;
 	}
 
     @Override

@@ -11,7 +11,6 @@ public class SuperChampinon extends PowerUp implements Visitor {
 	protected float posicionY;
 	protected Observer observer;
 	protected AbstractFactory fabrica;
-	// private int velocidadY = -1;
 	private boolean subiendo = false;
 	private int posFinal;
 	private float posicionTope;
@@ -24,6 +23,19 @@ public class SuperChampinon extends PowerUp implements Visitor {
 		posicionTope = posicionY - 32;
 	}
 
+	public void registrarObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
+	}
+	
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
+	
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -37,15 +49,6 @@ public class SuperChampinon extends PowerUp implements Visitor {
 	@Override
 	public void visitar(Jugador jugador) {
 		jugador.serAfectadoPowerUp(this);
-	}
-
-	public Observer getObserver() {
-		return observer;
-	}
-
-	@Override
-	public void setObserver(Observer observerEntidad) {
-		observer = observerEntidad;
 	}
 
 	@Override

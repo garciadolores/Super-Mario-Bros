@@ -9,6 +9,7 @@ import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
 
+
 public class Goomba extends Enemigo implements Visitor{
 	protected Observer observer;
 	protected int posicionX;
@@ -20,6 +21,7 @@ public class Goomba extends Enemigo implements Visitor{
 		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
+		velocidadX = -1;
 		fabrica = factory;
 	}
 

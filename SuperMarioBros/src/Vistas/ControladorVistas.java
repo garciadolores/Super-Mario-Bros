@@ -1,5 +1,8 @@
 package Vistas;
 
+import java.awt.Dialog;
+
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 
 import Comportamiento.GeneradorNivel;
@@ -14,21 +17,40 @@ import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Juego;
 import Juego.Partida;
+import Juego.TopJugadores;
+import java.io.FileNotFoundException;
+
+import java.io.FileOutputStream;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.util.List;
+import java.io.ObjectInputStream;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;  
+
 
 public class ControladorVistas implements ControladorDeVistas, ControladorEntreJuegoVista {
 	protected JFrame ventana;
 	protected PanelPantallaPrincipal panelPantallaPrincipal;
 	protected PanelPantallaPartida panelPantallaPartida;
 	protected PanelPantallaModoJuego panelPantallaModoJuego;
+	protected PanelPantallaPuntaje panelPantallaPuntaje;
 	protected Juego juego;
+	protected TopJugadores topJugadores;
 
 	public ControladorVistas(Juego juego) {
 		this.juego = juego;
 		panelPantallaPrincipal = new PanelPantallaPrincipal(this);
 		panelPantallaPartida = new PanelPantallaPartida(this);
 		panelPantallaModoJuego = new PanelPantallaModoJuego(this);
+		panelPantallaPuntaje = new PanelPantallaPuntaje(this);
 		configurarVentana();
 		registrarOyenteVentana();
+
+		//Ranking
+		topJugadores = new TopJugadores();
+		inicioTopJugadores();
 	}
 
 	public void registrarOyenteVentana() {
@@ -42,6 +64,19 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		ventana.setSize(ConstantesVistas.VENTANA_ANCHO, ConstantesVistas.VENTANA_ALTO);
 		ventana.setLocationRelativeTo(null);
 		ventana.setVisible(true);
+
+		//guardado de top jugadores ranking
+		ventana.addWindowListener(new WindowAdapter(){
+			public void windowClosing(WindowEvent e){
+				//codigoTemporal para mostrar ranking,hasta tener implementado
+				//el final de partida
+				//a falta de final de partida,se guarda cuando se cierra
+				if( panelPantallaPartida.getPartidaActual()!=null ){
+				   cierreDeJuego();
+				}
+			}
+		});
+		
 	}
 
 	@Override
@@ -72,9 +107,24 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void accionarPantallaPuntajes() {
-		// TODO Auto-generated method stub
+		// 1. Crear el PanelPantallaPuntaje
+		PanelPantallaPuntaje panelPuntajes = new PanelPantallaPuntaje(this); // Asumiendo que PanelPantallaPuntaje necesita el ControladorDeVistas
+        
+		panelPuntajes.mostrarRanking(topJugadores);
 
+		// 2. Crear el JDialog
+		JDialog dialog = new JDialog(ventana, "Ranking", Dialog.ModalityType.APPLICATION_MODAL); // Usando 'ventana' como padre
+	
+		// 3. Agregar el panel al diálogo
+		dialog.getContentPane().add(panelPuntajes);
+	
+		// 4. Configurar y mostrar el diálogo
+		dialog.pack();
+		dialog.setLocationRelativeTo(null); // Centrar en la pantalla
+		//dialog.setVisible(true); 
 	}
+
+	
 
 	@Override
 	public void accionarPantallaModoJuego() {
@@ -120,6 +170,39 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		return observerEntidad;
 	}
 
+	private void cierreDeJuego(){
+		try{
+			if( topJugadores!=null ){
+			   int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
+			   topJugadores.agregarJugadorRanking(new PuntosJugador(" Jugador", puntos));
+			}
+			FileOutputStream fileOutputStream = new FileOutputStream("./score.tdp");
+			ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
+			objectOutputStream.writeObject(this.topJugadores);
+			objectOutputStream.flush();
+			objectOutputStream.close();
+		}catch(FileNotFoundException e){
+			e.printStackTrace();
+		}
+		catch(IOException e){
+			e.printStackTrace();
+		}
+	}
+
+	private void inicioTopJugadores(){
+		try{
+			FileInputStream fileInputStream = new FileInputStream("./score.tdp");
+			ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
+			topJugadores = (TopJugadores) objectInputStream.readObject();
+			objectInputStream.close(); 
+		}catch(FileNotFoundException e){}
+		catch(IOException e){
+			e.printStackTrace();
+		}
+		catch(ClassNotFoundException e){
+			e.printStackTrace();
+		}
+	}
 	public void mostrarPowerUp(PowerUp powerUp) {
 		Observer observer = panelPantallaPartida.agregarEntidadesLogicas(powerUp);
 		powerUp.setObserver(observer);

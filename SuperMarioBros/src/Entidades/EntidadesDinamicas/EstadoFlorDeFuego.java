@@ -6,12 +6,6 @@ import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
 import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
-import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
-import Entidades.EntidadesDinamicas.Enemigos.Goomba;
-import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
-import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
-import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
-import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -24,6 +18,7 @@ import Entidades.EntidadesEstaticas.TuberiaCuerpo;
 import Entidades.EntidadesEstaticas.TuberiaTope;
 import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
+import Vistas.ObserverEntidades;
 
 public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
@@ -222,31 +217,75 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 	@Override
 	public void recibirDanio(Goomba goomba) {
-		
+		if (!jugador.getEnElAire()) {
+			if (jugador.getBounds().intersects(goomba.getBounds())) {
+				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+				jugador.cambiarAlto(32);
+				jugador.cambiarAncho(32);
+			}
+		}
+		if (jugador.getBounds().intersects(goomba.getBounds()) && jugador.getEnElAire()) {
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
+			jugador.getPartida().agregarEnemigoAEliminar(goomba);
+		}
 	}
 
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
-
+		if (!jugador.getEnElAire()) {
+			if (jugador.getBounds().intersects(koopa.getBounds())) {
+				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+				jugador.cambiarAlto(32);
+				jugador.cambiarAncho(32);
+			}
+		}
+		if (jugador.getBounds().intersects(koopa.getBounds()) && jugador.getEnElAire()) {
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
+			jugador.getPartida().agregarEnemigoAEliminar(koopa);
+		}
 	}
 
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
-
+		if (!jugador.getEnElAire()) {
+			if (jugador.getBounds().intersects(lakitu.getBounds())) {
+				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+				jugador.cambiarAlto(32);
+				jugador.cambiarAncho(32);
+			}
+		}
+		if (jugador.getBounds().intersects(lakitu.getBounds()) && jugador.getEnElAire()) {
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
+			jugador.getPartida().agregarEnemigoAEliminar(lakitu);
+		}
 	}
 
 	@Override
 	public void recibirDanio(PiranhaPlant plant) {
-
+		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+		jugador.cambiarAlto(32);
+		jugador.cambiarAncho(32);
 	}
 
 	@Override
 	public void recibirDanio(Spiny spiny) {
-
-	}
+		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+		jugador.cambiarAlto(32);
+		jugador.cambiarAncho(32);
+	}	
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-
+		if (!jugador.getEnElAire()) {
+			if (jugador.getBounds().intersects(buzzyBeetle.getBounds())) {
+				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+				jugador.cambiarAlto(32);
+				jugador.cambiarAncho(32);
+			}
+		}
+		if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && jugador.getEnElAire()) {
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
+			jugador.getPartida().agregarEnemigoAEliminar(buzzyBeetle);
+		}
 	}
 }

@@ -1,7 +1,6 @@
 package Entidades.EntidadesDinamicas.PowerUps;
 
 import Comportamiento.Visitor;
-import Entidades.EntidadesDinamicas.EstadoEstrella;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;

@@ -89,29 +89,25 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	@Override
 	public void setSpriteEstaticoDerecha() {
-		jugador.setSprite(
-				new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleEstaticoDerecha.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleEstaticoDerecha.gif"));
 
 	}
 
 	@Override
 	public void setSpriteEstaticoIzquierda() {
-		jugador.setSprite(
-				new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleEstaticoIzquierda.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleEstaticoIzquierda.gif"));
 
 	}
 
 	@Override
 	public void setSpriteSaltando() {
-		jugador.setSprite(
-				new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleSaltandoDerecha.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleSaltandoDerecha.gif"));
 
 	}
 
 	@Override
 	public void setSpriteSaltandoIzquierda() {
-		jugador.setSprite(
-				new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleSaltandoIzquierda.gif"));
+		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleSaltandoIzquierda.gif"));
 
 	}
 

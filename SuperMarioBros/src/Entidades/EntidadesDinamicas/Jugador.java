@@ -44,8 +44,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
-		//posicionX = x;
-		//posicionY = y;
 		this.partida = partida;
 		this.estadoActual = new EstadoMarioNormal(this);
 		vidas = 3;
@@ -54,7 +52,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	}
 
 	public interface EstadosMario {
-		// boolean matar_si_hay_colision(Enemigo enemigo);
 		void consumirEstrella(Estrella estrella);
 
 		void consumirSuperChampinon(SuperChampinon superChampi);
@@ -116,7 +113,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 
 	public void serAfectadoPowerUp(SuperChampinon superChampi) {
 		estadoActual.consumirSuperChampinon(superChampi);
-		estadoActual = new EstadoSuperMario(this);
 	}
 
 	public void serAfectadoPowerUp(ChampinonVerde champiVerde) {
@@ -327,7 +323,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
     }
 
     public void morir() {
-        setVelX(0); // Detiene el movimiento
+        setVelX(0);
         setVelY(0);
     }
 

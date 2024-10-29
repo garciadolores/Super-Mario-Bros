@@ -131,7 +131,6 @@ public class Partida {
 				powUpRemover = power;
 				power.visitar(jugador);
 				panel.eliminarObserver((ObserverEntidades) power.getObserver());
-				// powerUps.remove(power);
 				panel.actualizarPuntos();
 				panel.actualizarVidas();
 			}
@@ -145,6 +144,8 @@ public class Partida {
 
 	public synchronized void detectarColisionesEnemigos() {
 		for (Enemigo enemigo : enemigos) {
+			if (jugador.getBounds().intersects(enemigo.getBounds()))
+				enemigo.visitar(jugador);
 			if (jugador.getBounds().intersects(enemigo.getBounds()))
 				enemigo.visitar(jugador);
 		}

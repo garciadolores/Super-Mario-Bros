@@ -21,9 +21,11 @@ import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.Partida;
 import Vistas.Observer;
-import java.awt.Rectangle;
 
-public class Jugador extends EntidadDinamica implements EntidadJugador {
+import java.awt.Rectangle;
+import java.io.Serializable;
+
+public class Jugador extends EntidadDinamica implements EntidadJugador, Serializable{
 
 	protected Observer observer;
 	protected int velocidadX;
@@ -42,8 +44,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
-		//posicionX = x;
-		//posicionY = y;
 		this.partida = partida;
 		this.estadoActual = new EstadoMarioNormal(this);
 		vidas = 3;
@@ -52,7 +52,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 	}
 
 	public interface EstadosMario {
-		// boolean matar_si_hay_colision(Enemigo enemigo);
 		void consumirEstrella(Estrella estrella);
 
 		void consumirSuperChampinon(SuperChampinon superChampi);
@@ -114,7 +113,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 
 	public void serAfectadoPowerUp(SuperChampinon superChampi) {
 		estadoActual.consumirSuperChampinon(superChampi);
-		estadoActual = new EstadoSuperMario(this);
 	}
 
 	public void serAfectadoPowerUp(ChampinonVerde champiVerde) {
@@ -209,7 +207,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
 		puntos -= resta;
 	}
 
-	public void gravedad() {
+	public void gravedad(){
 		setVelY(velocidadY + 0.5f);
 	}
 
@@ -325,7 +323,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador {
     }
 
     public void morir() {
-        setVelX(0); // Detiene el movimiento
+        setVelX(0);
         setVelY(0);
     }
 

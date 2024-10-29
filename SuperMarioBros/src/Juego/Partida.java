@@ -75,7 +75,7 @@ public class Partida {
 		enemigos.addLast(enemigo);
 	}
 
-	public PanelPantallaPartida getPanel() {
+	public PanelPantallaPartida getPanel(){
 		return panel;
 	}
 
@@ -91,10 +91,13 @@ public class Partida {
 		}
 		if (enemigoEncolado != null) {
 			agregarEnemigo(enemigoEncolado);
-			panel.agregarEntidadesLogicas(enemigoEncolado);
 			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
 			enemigoEncolado.setObserver(observerEntidades);
 			observerEntidades.setVisible(true);
+			panel.agregarEntidadesLogicas(enemigoEncolado);
+			//con esta linea de codigo aparece el spini
+			panel.add(observerEntidades,1);
+			///////////////////////////////////////////
 			enemigoEncolado = null;
 		}
 
@@ -128,7 +131,6 @@ public class Partida {
 				powUpRemover = power;
 				power.visitar(jugador);
 				panel.eliminarObserver((ObserverEntidades) power.getObserver());
-				// powerUps.remove(power);
 				panel.actualizarPuntos();
 				panel.actualizarVidas();
 			}
@@ -142,8 +144,12 @@ public class Partida {
 
 	public synchronized void detectarColisionesEnemigos() {
 		for (Enemigo enemigo : enemigos) {
-			enemigo.visitar(jugador);
+			if (jugador.getBounds().intersects(enemigo.getBounds()))
+				enemigo.visitar(jugador);
+			if (jugador.getBounds().intersects(enemigo.getBounds()))
+				enemigo.visitar(jugador);
 		}
+
 		if(enemigoEliminado != null) {
 			enemigos.remove(enemigoEliminado);
 			enemigoEliminado = null;

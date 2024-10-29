@@ -1,5 +1,6 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import java.awt.Rectangle;
 import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
@@ -70,9 +71,9 @@ public abstract class Enemigo extends EntidadDinamica {
 
 	public boolean estaEnElSuelo() {
 		// Lógica para detectar si está en el suelo
-		return false; // Implementar colisión con el suelo
+		return false;
 	}
-
+	
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
 		posicionX += velocidadX;
@@ -91,10 +92,10 @@ public abstract class Enemigo extends EntidadDinamica {
 
         @Override
 	public Rectangle getBounds() {
-		return new Rectangle((int) (getPosX() + ancho / 2 - ancho / 4),
-				(int) (getPosY() + alto / 2),
-				ancho / 2,
-				alto / 2);
+		return new Rectangle(getPosX(),
+				(int) getPosY(),
+				ancho,
+				alto);
 	}
 
 	public Rectangle getBoundsTop() {
@@ -149,5 +150,4 @@ public abstract class Enemigo extends EntidadDinamica {
 	// public void registrarObserver(Observer observer) {
 	// this.observer = observer;
 	// }
-
 }

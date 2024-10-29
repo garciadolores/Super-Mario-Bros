@@ -24,25 +24,28 @@ public class KeyInput extends KeyAdapter{
 		}
     	
     	if(key == KeyEvent.VK_W) {
-			if (jugador.getEnElSuelo() && !jugador.getEnElAire()){
+			if (!jugador.getEnElAire()){
 				jugador.setVelY(-10);
 				presionada[0] = true;
-				jugador.getEstado().actualizarSpriteEstaticoDerecha();
+				jugador.getEstadoActual().setSpriteSaltando();
 				jugador.setEnElAire(true);
+				
+				if (presionada[1] == true)
+					jugador.getEstadoActual().setSpriteSaltandoIzquierda();
+				else if (presionada[2] == true)
+					jugador.getEstadoActual().setSpriteSaltando();
 			}
     	}
     	
     	if(key == KeyEvent.VK_A) {
-    		System.out.println("A");
     		jugador.setVelX(-5);
-    		jugador.getEstado().actualizarSpriteIzquierda();
+    		jugador.getEstadoActual().setSpriteMoviendoseAIzquierda();
     		presionada[1]= true;
     	}
     	
     	if(key == KeyEvent.VK_D) {
     		jugador.setVelX(5);
-    		//System.out.println("D");
-    		jugador.getEstado().actualizarSpriteDerecha();
+    		jugador.getEstadoActual().setSpriteMoviendoseADerecha();
     		presionada[2]= true;
     	}
     }
@@ -53,18 +56,23 @@ public class KeyInput extends KeyAdapter{
     	
     	if(key == KeyEvent.VK_W) {
     		presionada[0]= false;
-    		jugador.getEstado().actualizarSpriteEstaticoDerecha();
+    		jugador.getEstadoActual().setSpriteEstaticoDerecha();
+    		
+    		if (presionada[1] == true)
+    			jugador.getEstadoActual().setSpriteMoviendoseAIzquierda();
+    		else if (presionada[2] == true)
+    			jugador.getEstadoActual().setSpriteMoviendoseADerecha();
     	}
     	
     	if(key == KeyEvent.VK_A) {
     		jugador.setVelX(0);
     		presionada[1]= false;
-    		jugador.getEstado().actualizarSpriteEstaticoIzquierda();
+    		jugador.getEstadoActual().setSpriteEstaticoDerecha();
     	}
     	
     	if(key == KeyEvent.VK_D) {
     		jugador.setVelX(0);
-			jugador.getEstado().actualizarSpriteEstaticoDerecha();
+			jugador.getEstadoActual().setSpriteEstaticoDerecha();
     		presionada[2]= false;
     	}
     	
@@ -72,9 +80,4 @@ public class KeyInput extends KeyAdapter{
     		jugador.setVelX(0);
 		}
     }
-    
-    
-    
-    
-    
 }

@@ -11,6 +11,7 @@ import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
+import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
 import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
@@ -25,7 +26,7 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public Jugador crearJugador(int x, int y, Partida partida) {
-		return new Jugador(new Sprite("/ImagenesEntidades/Mario/MarioDerecha.png"), x, y, partida);
+		return new Jugador(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioDerecha.png"), x, y, partida);
 	}
 
 	@Override
@@ -34,8 +35,9 @@ public class MarioFactory implements AbstractFactory {
 	}
 
 	@Override
-	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida) {
-		return new BloqueDePregunta(new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePregunta.png"), x, y, this);
+	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida, PowerUp powerUp) {
+		return new BloqueDePregunta(new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePregunta.png"), x, y, this,
+				powerUp);
 	}
 
 	@Override
@@ -47,7 +49,7 @@ public class MarioFactory implements AbstractFactory {
 	public TuberiaCuerpo crearTuberiaCuerpo(int x, int y, Partida partida) {
 		return new TuberiaCuerpo(new Sprite("/ImagenesEntidades/Mario/Bloques/TuberiaCuerpo.png"), x, y, this);
 	}
-	
+
 	public TuberiaTope crearTuberiaTope(int x, int y, Partida partida) {
 		return new TuberiaTope(new Sprite("/ImagenesEntidades/Mario/Bloques/TuberiaTope.png"), x, y, this);
 	}
@@ -56,7 +58,7 @@ public class MarioFactory implements AbstractFactory {
 	public Bandera crearBandera(int x, int y, Partida partida) {
 		return new Bandera(new Sprite("/ImagenesEntidades/Mario/Bloques/Bandera.png"), x, y, this);
 	}
-	
+
 	@Override
 	public Vacio crearVacio(int x, int y, Partida partida) {
 		return new Vacio(new Sprite("/ImagenesEntidades/Mario/Bloques/Vacio.png"), x, y, this);
@@ -89,36 +91,36 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public PiranhaPlant crearPiranhaPlant(int x, int y, Partida partida) {
-		return new PiranhaPlant(new Sprite("/ImagenesEntidades/Mario/Enemigos/PiranhaPlant.png"), x, y, this);
+		return new PiranhaPlant(new Sprite("/ImagenesEntidades/Mario/Enemigos/PiranhaPlant.png"), x, y, partida, this);
 	}
 
 	@Override
 	public BuzzyBeetle crearBuzzyBeetle(int x, int y, Partida partida) {
-		return new BuzzyBeetle(new Sprite("/ImagenesEntidades/Mario/Enemigos/BuzzyBeetle.png"), x, y, this);
+		return new BuzzyBeetle(new Sprite("/ImagenesEntidades/Mario/Enemigos/BuzzyBeetle.png"), x, y, partida, this);
 	}
 
 	@Override
 	public Spiny crearSpiny(int x, int y, Partida partida) {
-		return new Spiny(new Sprite("/ImagenesEntidades/Mario/Enemigos/Spiny.png"), x, y, this);
+		return new Spiny(new Sprite("/ImagenesEntidades/Mario/Enemigos/Spiny.png"), x, y, partida, this);
 	}
 
 	@Override
 	public Lakitu crearLakitu(int x, int y, Partida partida) {
-		return new Lakitu(new Sprite("/ImagenesEntidades/Mario/Enemigos/Lakitu.png"), x, y, this);
+		return new Lakitu(new Sprite("/ImagenesEntidades/Mario/Enemigos/Lakitu.png"), x, y, partida, this);
 	}
 
 	@Override
 	public KoopaTroopa crearKoopaTroopa(int x, int y, Partida partida) {
-		return new KoopaTroopa(new Sprite("/ImagenesEntidades/Mario/Enemigos/KoopaTroopa.png"), x, y, this);
+		return new KoopaTroopa(new Sprite("/ImagenesEntidades/Mario/Enemigos/KoopaTroopa.png"), x, y, partida, this);
 	}
 
 	@Override
 	public Goomba crearGoomba(int x, int y, Partida partida) {
-		return new Goomba(new Sprite("/ImagenesEntidades/Mario/Enemigos/Goomba.png"), x, y, this);
+		return new Goomba(new Sprite("/ImagenesEntidades/Mario/Enemigos/Goomba.png"), x, y, partida, this);
 	}
-	
+
 	public String toString() {
 		return "Mario";
 	}
-	
+
 }

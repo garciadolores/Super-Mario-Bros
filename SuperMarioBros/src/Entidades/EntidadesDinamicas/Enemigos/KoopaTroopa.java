@@ -1,27 +1,47 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
+import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
+import Juego.Partida;
 import Vistas.Observer;
 
-public class KoopaTroopa extends Enemigo {
+public class KoopaTroopa extends Enemigo implements Visitor{
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
-	
-	public KoopaTroopa(Sprite sprite, int x, int y, AbstractFactory factory) {
-		super(sprite, x, y);
+	protected EstadosKoopaTroopa estado;
+	protected boolean activo = true;
+
+	public KoopaTroopa(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
+		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
+		this.estado = new EstadoKPNormal(this);
+
 	}
 
-	@Override
-	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Enemigos/KoopaTroopa.png");
+	public interface EstadosKoopaTroopa {
+
+		void tick();
+
+		String stringSprite();
+
 	}
 
+	public void setEstaActivo(boolean esta) {
+		activo = esta;
+	}
+	
+	public boolean estaActivo() {
+		return activo;
+	}
+	
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -32,7 +52,40 @@ public class KoopaTroopa extends Enemigo {
 		return posicionY;
 	}
 
-	public void registrarObserver(Observer observerEntidad) {
+	public void setSprite(Sprite sprite) {
+		this.sprite = sprite;
+	}
+
+	@Override
+	public Sprite getSprite() {
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/EstadosKP/" + estado.stringSprite());
+	}
+
+	public Observer getObserver() {
+		return observer;
+	}
+
+	/*@Override
+	public void cambiarDireccion() {
+		
+	}*/
+
+	@Override
+	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
+
+	public void tick() {
+		estado.tick();
+	}
+
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.recibirDanio(this);
+	}
+
+	public void visitar(EntidadEstatica bloque) {
+		bloque.tocar(this);
+	}
+
 }

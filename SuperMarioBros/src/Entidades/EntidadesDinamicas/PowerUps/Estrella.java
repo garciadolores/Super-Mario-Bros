@@ -12,12 +12,17 @@ public class Estrella extends PowerUp implements Visitor {
 	protected float posicionY;
 	protected Observer observer;
 	protected AbstractFactory fabrica;
+	// private int velocidadY = -1;
+	private boolean subiendo = false;
+	private int posFinal;
+	private float posicionTope;
 
 	public Estrella(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
+		posicionTope = posicionY - 32;
 	}
 
 	@Override
@@ -46,5 +51,42 @@ public class Estrella extends PowerUp implements Visitor {
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
-	}	
+	}
+
+	@Override
+	public void tick() {
+		cambiarDireccion();
+		if (subiendo && posicionY > posFinal) {
+			posicionY += velocidadY; // Mueve hacia arriba
+		} else {
+			subiendo = false; // Deja de subir al alcanzar el tope
+			stop(); // Detiene el hilo del PowerUp
+		}
+
+		// Actualiza la vista si es necesario
+		if (observer != null) {
+			observer.actualizar();
+		}
+	}
+
+	public void cambiarDireccion() {
+		subiendo = true;
+		float delta = -0.03f;
+
+		// Llega al tope y baja
+		if (posicionY == posicionTope) {
+			velocidadY += delta;
+		}
+		// Llega al fondo y sube
+		if (posicionY <= posicionTope) {
+			velocidadY += delta;
+		}
+	}
+
+	public void subir() {
+		// setSube(true);
+		subiendo = true;
+		// start(); // Inicia el movimiento del PowerUp en un hilo
+		posicionY += -32;
+	}
 }

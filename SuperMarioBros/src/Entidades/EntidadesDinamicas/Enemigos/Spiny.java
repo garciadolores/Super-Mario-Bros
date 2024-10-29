@@ -18,6 +18,7 @@ public class Spiny extends Enemigo implements Visitor{
 	private boolean tocoSuelo;
 	private boolean irDerecha;
 	private boolean recienCreado;
+	private boolean activo = true;
 
 	public Spiny(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -33,7 +34,15 @@ public class Spiny extends Enemigo implements Visitor{
 	public Sprite getSprite() {
 		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Spiny.png");
 	}
-
+	
+	public void setEstaActivo(boolean esta) {
+		activo = esta;
+	}
+	
+	public boolean estaActivo() {
+		return activo;
+	}
+	
 	@Override
 	public int getPosX() {
 		return posicionX;

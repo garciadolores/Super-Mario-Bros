@@ -24,29 +24,24 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	private Jugador jugador;
 
 	public EstadoSuperMario(Jugador jugador) {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/TransformacionASuperMario.gif"));
 		this.jugador = jugador;
 	}
 
-	
 	public void consumirEstrella(Estrella estrella) {
 		jugador.cambiarEstadoActual(new EstadoSuperMarioInvencible(jugador));
 		jugador.sumarPuntos(30);
-		
+
 	}
 
-	
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
 		jugador.sumarPuntos(50);
 	}
 
-	
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarVida();
 		jugador.sumarPuntos(100);
 	}
 
-	
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
 		jugador.cambiarEstadoActual(new EstadoFlorDeFuego(jugador));
 		jugador.cambiarAlto(59);
@@ -84,55 +79,55 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioSaltandoIzquierda.png"));
 	}
 
-
 	@Override
 	public void recibirDanio(Goomba goomba) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
-		
-	}
 
+	}
 
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 	}
 
-
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 	}
-
 
 	@Override
 	public void recibirDanio(PiranhaPlant plant) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 	}
 
-
 	@Override
 	public void recibirDanio(Spiny spiny) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 	}
-
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 	}
 
-		@Override
+	@Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)bloqueDePregunta.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
 			jugador.setVelY(0);
+
+			bloqueDePregunta.liberarPowerUp();
+
+			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
+			bloqueDePregunta.visitar(jugador);
+			bloqueDePregunta.getPowerUp().getObserver().actualizar();
 		}
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
@@ -148,8 +143,8 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void golpear(BloqueSolido bloque) {
 		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)bloque.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -171,8 +166,8 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void golpear(LadrilloSolido ladrillo) {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)ladrillo.getPosY() - jugador.getAlto()); 
-			
+			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -194,8 +189,8 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void golpear(TuberiaCuerpo tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)tuberia.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -217,8 +212,8 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void golpear(TuberiaTope tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int)tuberia.getPosY() - jugador.getAlto());
-			
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+
 			jugador.setEnElAire(false);
 		}
 
@@ -238,7 +233,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 
 	@Override
 	public void golpear(Vacio vacio) {
-		if (jugador.getBounds().intersects(vacio.getBounds())){
+		if (jugador.getBounds().intersects(vacio.getBounds())) {
 			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 			jugador.restarVidas();
 			jugador.restarPuntos(15);

@@ -192,11 +192,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAlto());
+			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAlto());
+			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -215,11 +215,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() - jugador.getAlto());
+			jugador.setPosX(bloque.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() + jugador.getAlto());
+			jugador.setPosX(bloque.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -238,11 +238,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
-			jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
+			jugador.setPosX(ladrillo.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
-			jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
+			jugador.setPosX(ladrillo.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -265,7 +265,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -273,7 +273,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(TuberiaTope tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAncho());
 
 			jugador.setEnElAire(false);
 		}
@@ -284,11 +284,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
 		}
 	}
 

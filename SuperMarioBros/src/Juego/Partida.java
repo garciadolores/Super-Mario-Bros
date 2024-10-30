@@ -21,7 +21,7 @@ public class Partida {
 	protected LinkedList<Enemigo> enemigos;
 	private Enemigo enemigoEncolado = null;
 	private Enemigo enemigoEliminado = null;
-	private EntidadEstatica bloqueARemover = null;
+	private LadrilloSolido bloqueARemover = null;
 	private PowerUp powUpRemover = null;
 	protected PanelPantallaPartida panel;
 	protected AbstractFactory fabrica;
@@ -108,6 +108,9 @@ public class Partida {
 
 		if (bloqueARemover != null) {
 			getBloques().remove(bloqueARemover);
+			panel.getPanelPartida().repaint();
+			panel.eliminarObserver((ObserverEntidades)bloqueARemover.getObserver());
+			
 			bloqueARemover = null;
 		}
 
@@ -170,7 +173,7 @@ public class Partida {
 		enemigoEncolado = enem;
 	}
 
-	private void bloqueAEliminar(EntidadEstatica bloque) {
+	public void bloqueAEliminar(LadrilloSolido bloque) {
 		bloqueARemover = bloque;
 	}
 	

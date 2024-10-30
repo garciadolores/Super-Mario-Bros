@@ -232,4 +232,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		return 0;
 	}
 
+	public JPanel getPanelPartida(){
+		return panelPartida;
+	}
+
 }

@@ -177,6 +177,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
 
 			jugador.setEnElAire(false);
+			bloqueDePregunta.getPowerUp().setSube(true);
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {

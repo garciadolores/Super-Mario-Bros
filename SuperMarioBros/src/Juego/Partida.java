@@ -89,6 +89,11 @@ public class Partida {
 		for (Enemigo enemigo : enemigos) {
 			enemigo.tick(); // Pasar el panel a tick() de los enemigos
 		}
+
+		for(PowerUp pwrUp : powerUps){
+			pwrUp.tick();
+		}
+
 		if (enemigoEncolado != null) {
 			agregarEnemigo(enemigoEncolado);
 			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
@@ -96,7 +101,7 @@ public class Partida {
 			observerEntidades.setVisible(true);
 			panel.agregarEntidadesLogicas(enemigoEncolado);
 			//con esta linea de codigo aparece el spini
-			panel.add(observerEntidades,1);
+			panel.add(observerEntidades,0);
 			///////////////////////////////////////////
 			enemigoEncolado = null;
 		}

@@ -72,7 +72,7 @@ public class BloqueDePregunta extends EntidadEstatica {
 	public void liberarPowerUp() {
 		if (!golpeado) { // Solo lo libera si no ha sido golpeado previamente
 			golpeado = true;
-			powerUp.subir();
+			powerUp.setSube(true);
 			// powerUp.setY(posicionY - 32);
 			// powerUp.subir();
 			System.out.println("llegue");

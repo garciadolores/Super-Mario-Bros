@@ -1,20 +1,21 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
-import javax.swing.Spring;
-
-import Entidades.EntidadesDinamicas.EstadoMarioNormal;
+import Comportamiento.Visitor;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
+import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Vistas.Observer;
 import Juego.Partida;
+import Vistas.Observer;
 
-public class KoopaTroopa extends Enemigo {
+public class KoopaTroopa extends Enemigo implements Visitor{
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
 	protected EstadosKoopaTroopa estado;
+	protected boolean activo = true;
 
 	public KoopaTroopa(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -33,6 +34,14 @@ public class KoopaTroopa extends Enemigo {
 
 	}
 
+	public void setEstaActivo(boolean esta) {
+		activo = esta;
+	}
+	
+	public boolean estaActivo() {
+		return activo;
+	}
+	
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -58,9 +67,9 @@ public class KoopaTroopa extends Enemigo {
 
 	/*@Override
 	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+		
 	}*/
+
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
@@ -68,6 +77,15 @@ public class KoopaTroopa extends Enemigo {
 
 	public void tick() {
 		estado.tick();
+	}
+
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.recibirDanio(this);
+	}
+
+	public void visitar(EntidadEstatica bloque) {
+		bloque.tocar(this);
 	}
 
 }

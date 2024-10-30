@@ -11,6 +11,7 @@ import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
+import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
 import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
@@ -34,8 +35,9 @@ public class MarioFactory implements AbstractFactory {
 	}
 
 	@Override
-	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida) {
-		return new BloqueDePregunta(new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePregunta.png"), x, y, this);
+	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida, PowerUp powerUp) {
+		return new BloqueDePregunta(new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePregunta.png"), x, y, this,
+				powerUp);
 	}
 
 	@Override

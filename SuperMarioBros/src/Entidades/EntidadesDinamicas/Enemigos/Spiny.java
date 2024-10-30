@@ -1,15 +1,16 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
-import java.awt.Rectangle;
-import java.util.List;
-
+import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Vistas.Observer;
 import Juego.Partida;
+import Vistas.Observer;
+import java.awt.Rectangle;
+import java.util.List;
 
-public class Spiny extends Enemigo {
+public class Spiny extends Enemigo implements Visitor{
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -17,6 +18,7 @@ public class Spiny extends Enemigo {
 	private boolean tocoSuelo;
 	private boolean irDerecha;
 	private boolean recienCreado;
+	private boolean activo = true;
 
 	public Spiny(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -32,7 +34,15 @@ public class Spiny extends Enemigo {
 	public Sprite getSprite() {
 		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Spiny.png");
 	}
-
+	
+	public void setEstaActivo(boolean esta) {
+		activo = esta;
+	}
+	
+	public boolean estaActivo() {
+		return activo;
+	}
+	
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -92,7 +102,7 @@ public class Spiny extends Enemigo {
 		
 		colision();
 		
-		//Actualziar posicion
+		//Actualizar posicion
 		posicionX += velocidadX;
 		posicionY += velocidadY;
 		
@@ -103,15 +113,33 @@ public class Spiny extends Enemigo {
 		observer.actualizar();
 	}
 
+	/*public void setearDireccion() {
+		//al contacto con el suelo determina su direccion
+		int distanciaAJugador = posicionX - partida.getJugador().getPosX();
+		if(distanciaAJugador >= 0) {
+			irDerecha = true;
+		}else {
+			
+		}irDerecha = false;
+
+	}*/
+
+	@Override
+	public void cambiarDireccion() {
+		
+	}
+
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer=observerEntidad;
 	}
 
-	/*@Override
-	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
-	}*/
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.recibirDanio(this);
+	}
 
+	public void visitar(EntidadEstatica bloque) {
+		bloque.tocar(this);
+	}
 }

@@ -11,14 +11,31 @@ public class SuperChampinon extends PowerUp implements Visitor {
 	protected float posicionY;
 	protected Observer observer;
 	protected AbstractFactory fabrica;
+	private boolean subiendo = false;
+	private int posFinal;
+	private float posicionTope;
 
 	public SuperChampinon(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
 		fabrica = factory;
 		posicionX = x;
 		posicionY = y;
+		posicionTope = posicionY - 32;
 	}
 
+	public void registrarObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
+
+	public Observer getObserver() {
+		return observer;
+	}
+	
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		observer = observerEntidad;
+	}
+	
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -34,13 +51,41 @@ public class SuperChampinon extends PowerUp implements Visitor {
 		jugador.serAfectadoPowerUp(this);
 	}
 
-	public Observer getObserver() {
-		return observer;
+	@Override
+	public void tick() {
+		cambiarDireccion();
+		if (subiendo && posicionY > posFinal) {
+			posicionY += velocidadY; // Mueve hacia arriba
+		} else {
+			subiendo = false; // Deja de subir al alcanzar el tope
+			stop(); // Detiene el hilo del PowerUp
+		}
+
+		// Actualiza la vista si es necesario
+		if (observer != null) {
+			observer.actualizar();
+		}
 	}
 
-	@Override
-	public void setObserver(Observer observerEntidad) {
-		observer = observerEntidad;
-	}	
+	public void cambiarDireccion() {
+		subiendo = true;
+		float delta = -0.03f;
+
+		// Llega al tope y baja
+		if (posicionY == posicionTope) {
+			velocidadY += delta;
+		}
+		// Llega al fondo y sube
+		if (posicionY <= posicionTope) {
+			velocidadY += delta;
+		}
+	}
+
+	public void subir() {
+		// setSube(true);
+		subiendo = true;
+		// start(); // Inicia el movimiento del PowerUp en un hilo
+		posicionY += -32;
+	}
 
 }

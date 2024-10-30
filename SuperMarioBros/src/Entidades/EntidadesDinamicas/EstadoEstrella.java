@@ -1,76 +1,83 @@
 package Entidades.EntidadesDinamicas;
 
-
-
-import java.util.Timer;
-import java.util.TimerTask;
-
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.BloqueDePregunta;
+import Entidades.EntidadesEstaticas.BloqueSolido;
+import Entidades.EntidadesEstaticas.LadrilloSolido;
+import Entidades.EntidadesEstaticas.TuberiaCuerpo;
+import Entidades.EntidadesEstaticas.TuberiaTope;
+import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
+import Vistas.ObserverEntidades;
+
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class EstadoEstrella implements Jugador.EstadosMario {
 
-    private Jugador jugador;
-    private Timer timer;
+	private Jugador jugador;
+	private Timer timer;
+
 
     public EstadoEstrella(Jugador jugador) {
         this.jugador = jugador;
+        jugador.setEsInvencible(true);
         iniciarTemporizador();
     }
 
-
-    private void iniciarTemporizador() {
-        timer = new Timer();
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-            	cambiarAEstadoAnterior();  
-            }
+	private void iniciarTemporizador() {
+		timer = new Timer();
+		timer.schedule(new TimerTask() {
+			@Override
+			public void run() {
+				cambiarAEstadoAnterior();
+			}
 
 			private void cambiarAEstadoAnterior() {
-				jugador.cambiarEstadoActual(jugador.getEstadoAnterior());  // Cambia el estado de Mario a normal
-		        timer.cancel();  // Cancela el temporizador
-		        jugador.getObserver().actualizar();
-				
+				jugador.cambiarEstadoActual(jugador.getEstadoAnterior()); // Cambia el estado de Mario a normal
+				timer.cancel(); // Cancela el temporizador
+				jugador.getObserver().actualizar();
+
 			}
-        }, 5000); 
-    }
+		}, 10000);
+	}
 
+	public void consumirEstrella(Estrella estrella) {
+		jugador.sumarPuntos(35);
+	}
 
-    public void consumirEstrella(Estrella estrella) {
-        jugador.sumarPuntos(35);
-    }
+	public void consumirSuperChampinon(SuperChampinon superChampi) {
+		jugador.sumarPuntos(50);
+	}
 
+	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
+		jugador.sumarVida();
+		jugador.sumarPuntos(100);
+	}
 
-    public void consumirSuperChampinon(SuperChampinon superChampi) {
-        jugador.sumarPuntos(50);
-    }
+	public void consumirFlorDeFuego(FlorDeFuego flor) {
+		jugador.sumarPuntos(30);
+	}
 
-
-    public void consumirChampinonVerde(ChampinonVerde champiVerde) {
-        jugador.sumarVida();
-        jugador.sumarPuntos(100);
-    }
-
-
-    public void consumirFlorDeFuego(FlorDeFuego flor) {
-        jugador.sumarPuntos(30);
-    }
-
-
-    public void consumirMoneda(Moneda moneda) {
-        jugador.sumarMoneda();
-        jugador.sumarPuntos(5);
-    }
+	public void consumirMoneda(Moneda moneda) {
+		jugador.sumarMoneda();
+		jugador.sumarPuntos(5);
+	}
 
 	public void setSpriteMoviendoseADerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioDerechaInvencible.gif"));
 	}
-	
+
 	public void setSpriteEstaticoDerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencible.gif"));
 	}
@@ -90,5 +97,194 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	@Override
 	public void setSpriteSaltandoIzquierda() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
+	}
+
+    @Override
+    public void recibirDanio(Goomba goomba) {
+
+    	if (jugador.getBounds().intersects(goomba.getBounds()) && goomba.estaActivo()){
+    		jugador.sumarPuntos(60);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
+			goomba.setEstaActivo(false);
+		}
+    }
+
+    @Override
+    public void recibirDanio(KoopaTroopa koopa) {
+    	if (jugador.getBounds().intersects(koopa.getBounds()) && koopa.estaActivo()){
+    		jugador.sumarPuntos(90);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
+			koopa.setEstaActivo(false);
+		}
+    }
+    @Override
+    public void recibirDanio(Lakitu lakitu) {
+    	if (jugador.getBounds().intersects(lakitu.getBounds()) && lakitu.estaActivo()){
+    		jugador.sumarPuntos(60);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
+			lakitu.setEstaActivo(false);
+		}
+    }
+
+    @Override
+    public void recibirDanio(PiranhaPlant plant) {
+    	if (jugador.getBounds().intersects(plant.getBounds()) && plant.estaActivo()){
+    		jugador.sumarPuntos(30);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) plant.getObserver());
+			plant.setEstaActivo(false);
+		}
+    }
+
+
+    @Override
+    public void recibirDanio(Spiny spiny) {
+		if (jugador.getBounds().intersects(spiny.getBounds()) && spiny.estaActivo()){
+			jugador.sumarPuntos(60);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) spiny.getObserver());
+			spiny.setEstaActivo(false);
+		}	
+
+    }
+
+
+    @Override
+    public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+    	if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && buzzyBeetle.estaActivo()){
+    		jugador.sumarPuntos(30);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());		
+			buzzyBeetle.setEstaActivo(false);
+		}
+    }
+
+    @Override
+	public void golpear(BloqueDePregunta bloqueDePregunta) {
+		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
+			jugador.setVelY(0);
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
+
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
+			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
+			jugador.setVelY(0);
+
+			bloqueDePregunta.liberarPowerUp();
+
+			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
+			bloqueDePregunta.visitar(jugador);
+			bloqueDePregunta.getPowerUp().getObserver().actualizar();
+		}
+
+		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
+			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAlto());
+		}
+
+		if (jugador.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
+			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAlto());
+		}
+	}
+
+	@Override
+	public void golpear(BloqueSolido bloque) {
+		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
+			jugador.setVelY(0);
+			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto());
+
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
+			jugador.setPosY(bloque.getPosY() + jugador.getAlto());
+			jugador.setVelY(0);
+		}
+
+		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
+			jugador.setPosX(bloque.getPosX() - jugador.getAlto());
+		}
+
+		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
+			jugador.setPosX(bloque.getPosX() + jugador.getAlto());
+		}
+	}
+
+	@Override
+	public void golpear(LadrilloSolido ladrillo) {
+		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
+			jugador.setVelY(0);
+			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto());
+
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(ladrillo.getBounds())) {
+			jugador.setPosY(ladrillo.getPosY() + jugador.getAlto());
+			jugador.setVelY(0);
+		}
+
+		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
+			jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
+		}
+
+		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
+			jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
+		}
+	}
+
+	@Override
+	public void golpear(TuberiaCuerpo tuberia) {
+		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
+			jugador.setVelY(0);
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(tuberia.getBounds())) {
+			jugador.setPosY(tuberia.getPosY() + jugador.getAlto());
+			jugador.setVelY(0);
+		}
+
+		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
+			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+		}
+
+		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
+			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+		}
+	}
+
+	@Override
+	public void golpear(TuberiaTope tuberia) {
+		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
+			jugador.setVelY(0);
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+
+			jugador.setEnElAire(false);
+		}
+
+		if (jugador.getBoundsTop().intersects(tuberia.getBounds())) {
+			jugador.setPosY(tuberia.getPosY() + jugador.getAlto());
+			jugador.setVelY(0);
+		}
+
+		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
+			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+		}
+
+		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
+			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+		}
+	}
+
+	@Override
+	public void golpear(Vacio vacio) {
+		if (jugador.getBounds().intersects(vacio.getBounds())) {
+			timer.cancel();
+			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+			jugador.restarVidas();
+			jugador.restarPuntos(15);
+			jugador.resetearPosicion();
+		}
 	}
 }

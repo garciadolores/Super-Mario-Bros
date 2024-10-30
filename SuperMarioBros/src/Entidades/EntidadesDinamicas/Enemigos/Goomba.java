@@ -1,5 +1,8 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
@@ -7,11 +10,12 @@ import Vistas.Observer;
 import java.awt.Rectangle;
 
 
-public class Goomba extends Enemigo {
+public class Goomba extends Enemigo implements Visitor{
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
+	private boolean activo = true;
 
 	public Goomba(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -26,6 +30,14 @@ public class Goomba extends Enemigo {
 		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Goomba.png");
 	}
 
+	public void setEstaActivo(boolean esta) {
+		activo = esta;
+	}
+	
+	public boolean estaActivo() {
+		return activo;
+	}
+	
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -35,27 +47,34 @@ public class Goomba extends Enemigo {
 	public float getPosY() {
 		return posicionY;
 	}
-	@Override
+
+        @Override
+	public Rectangle getBoundsBottom(){
+		return new Rectangle(getPosX() + 8,
+							(int) getPosY() + (getAlto() / 2),
+							getAncho()/2,
+							getAlto()-12);
+	}
+
 	public void tick() {
 		// Mover en base a la velocidad y la dirección
 		//cambiarDireccion();
 		posicionX += velocidadX;
 		posicionY += velocidadY;
-        
+
 		gravedad();
 		// Actualizar observadores (UI, etc.)
-		this.observer.actualizar();
+		observer.actualizar();
 	}
 
-	/*public void cambiarDireccion() {
+	public void cambiarDireccion() {
 		int rango = 32;
 		int recorrido = Math.abs(posicionInicial - posicionX);
 
 		if (recorrido > rango) {
 			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
 		}
-
-	}*/
+	}
 
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
@@ -65,15 +84,18 @@ public class Goomba extends Enemigo {
 		return observer;
 	}
 
-	/*
-    @Override
-    public Rectangle getBounds() {
-        return new Rectangle(x,(int)y,ancho,alto);
-    }*/
-
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+    @Override
+    public void visitar(Jugador jugador) {
+        jugador.recibirDanio(this);
+    }
+
+	public void visitar(EntidadEstatica bloque) {
+		bloque.tocar(this);
 	}
 
 }

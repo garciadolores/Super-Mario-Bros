@@ -1,8 +1,6 @@
-package Entidades.EntidadesDinamicas.Enemigos;
 
-import Fabricas.Sprite;
-import Vistas.Observer;
-import Vistas.ObserverEntidades;
+
+package Entidades.EntidadesDinamicas.Enemigos;
 
 public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
 
@@ -15,9 +13,11 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
     @Override
     public void tick() {
         // Mover en base a la velocidad y la dirección
-        //cambiarDireccion();
+        // cambiarDireccion();
         koopaTroopa.posicionX += koopaTroopa.velocidadX;
         koopaTroopa.posicionY += koopaTroopa.velocidadY;
+
+        koopaTroopa.gravedad();
 
         // Actualizar observadores (UI, etc.)
         koopaTroopa.getObserver().actualizar();

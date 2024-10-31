@@ -16,6 +16,7 @@ import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JViewport;
+import Comportamiento.Temporizador;
 
 public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private static final long serialVersionUID = 1L;
@@ -28,12 +29,14 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	protected Camara camara;
 	private JScrollPane scrollPane;
 	protected int limiteDerecho = 800;
+	protected Temporizador temporizador;
 
 	private Thread thread;
 	private boolean running;
 	private Partida partidaActual;
 	protected JLabel puntos = new JLabel();
 	protected JLabel vidas = new JLabel();
+	protected JLabel tiempo = new JLabel();
 
 	public PanelPantallaPartida(ControladorDeVistas controladorVistas) {
 		this.controladorVistas = controladorVistas;
@@ -57,6 +60,9 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		add(scrollPane);
 
 		agregarPanelPartidaConFondoYScroll();
+
+		temporizador = new Temporizador();
+
 		start();
 	}
 
@@ -129,6 +135,26 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		repaint();
 	}
 
+	public void etiquetaTiempo(){
+		tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
+		tiempo.setFont(new Font(Font.MONOSPACED, Font.BOLD, 24));
+		tiempo.setForeground(Color.WHITE);
+		tiempo.setVisible(true);
+		tiempo.setBounds(150, 10, 200, 50);
+		add(tiempo,0);
+		temporizador.setActivo(true);
+		revalidate();
+		repaint();
+	}
+
+	public void actualizarTiempo(){
+		tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
+	}
+
+	public Temporizador getTemporizador(){
+		return temporizador;
+	}
+
 	public Observer agregarJugador(EntidadJugador entidadJugador) {
 		ObserverJugador observerJugador = new ObserverJugador(this, entidadJugador);
 		observer = observerJugador;
@@ -166,6 +192,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		this.requestFocus();
 		etiquetaPuntos();
 		etiquetaVidas();
+		etiquetaTiempo();
 	}
 
 	private synchronized void start() {
@@ -217,6 +244,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		if (partidaActual != null) {
 			partidaActual.tick(this);
 			actualizarCamara();
+			temporizador.tick();
+			actualizarTiempo();
 		}
 	}
 

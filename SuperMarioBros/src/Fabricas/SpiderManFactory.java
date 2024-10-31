@@ -26,20 +26,17 @@ public class SpiderManFactory implements AbstractFactory {
 
 	@Override
 	public Jugador crearJugador(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new Jugador(new Sprite("/ImagenesEntidades/Spiderman/Estados/Normal/MarioDerecha.png"), x, y, partida);
 	}
 
 	@Override
 	public BloqueSolido crearBloqueSolido(int x, int y, Partida partida) {
-		// TODO Auto-generated method stub
-		return null;
+		return new BloqueSolido(new Sprite("/ImagenesEntidades/Spiderman/Bloques/BloqueSolido.png"), x, y, this);
 	}
 
 	@Override
 	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida, PowerUp powerUp) {
-		// TODO Auto-generated method stub
-		return null;
+		return new BloqueDePregunta(new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePregunta.png"), x, y, this, powerUp);
 	}
 
 	@Override

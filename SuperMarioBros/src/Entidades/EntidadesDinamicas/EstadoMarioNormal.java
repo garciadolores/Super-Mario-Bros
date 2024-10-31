@@ -26,6 +26,8 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	
 	public EstadoMarioNormal(Jugador jugador) {
 		this.jugador = jugador;
+		jugador.cambiarAlto(32);
+		jugador.cambiarAncho(32);
 	}
 
 	@Override
@@ -37,8 +39,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
 		jugador.cambiarEstadoActual(new EstadoSuperMario(jugador));
-		jugador.cambiarAlto(59);
-		jugador.cambiarAncho(36);
 		jugador.sumarPuntos(10);
 	}
 
@@ -51,8 +51,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
 		jugador.cambiarEstadoActual(new EstadoFlorDeFuego(jugador));
-		jugador.cambiarAlto(59);
-		jugador.cambiarAncho(36);
 		jugador.sumarPuntos(5);
 	}
 	
@@ -99,7 +97,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		}
 		if (jugador.getBounds().intersects(goomba.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
-			jugador.getPartida().agregarEnemigoAEliminar(goomba);
+			jugador.getPartida().enemigoAEliminar(goomba);
 		}
 	}
 
@@ -115,6 +113,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		}
 		if (jugador.getBounds().intersects(koopa.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
+			jugador.getPartida().enemigoAEliminar(koopa);
 		}
 	}
 
@@ -130,6 +129,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		}
 		if (jugador.getBounds().intersects(lakitu.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
+			jugador.getPartida().enemigoAEliminar(lakitu);
 		}
 	}
 
@@ -167,6 +167,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		}
 		if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
+			jugador.getPartida().enemigoAEliminar(buzzyBeetle);
 		}
 	}
 

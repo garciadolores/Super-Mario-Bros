@@ -146,8 +146,6 @@ public class Partida {
 		for (Enemigo enemigo : enemigos) {
 			if (jugador.getBounds().intersects(enemigo.getBounds()))
 				enemigo.visitar(jugador);
-			if (jugador.getBounds().intersects(enemigo.getBounds()))
-				enemigo.visitar(jugador);
 		}
 
 		if(enemigoEliminado != null) {
@@ -165,19 +163,13 @@ public class Partida {
 		enemigoEncolado = enem;
 	}
 
-	private void bloqueAEliminar(EntidadEstatica bloque) {
+	public void bloqueAEliminar(EntidadEstatica bloque) {
 		bloqueARemover = bloque;
 	}
 	
 	public void enemigoAEliminar(Enemigo enem) {
 		enemigoEliminado = enem;
 		
-	}
-	
-	public void agregarEnemigoAEliminar(Enemigo enem) {
-		List<Enemigo> enemigosAEliminar = new LinkedList<>();
-		enemigosAEliminar.add(enem);
-		enemigos.remove(enem);
 	}
 
 	public synchronized void detectarColisionesEnemigosBloques() {

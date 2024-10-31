@@ -47,8 +47,8 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	}
 
 	private void cambiarAEstadoAnterior() {
-		jugador.cambiarEstadoActual(jugador.getEstadoAnterior()); // Cambia el estado de Mario a normal
-		timer.cancel(); // Cancela el temporizador
+		jugador.cambiarEstadoActual(jugador.getEstadoAnterior()); 
+		timer.cancel(); 
 		jugador.getObserver().actualizar();
 	}
 
@@ -207,11 +207,11 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() - jugador.getAlto());
+			//jugador.setPosX(bloque.getPosX() - jugador.getAlto());
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() + jugador.getAlto());
+			//jugador.setPosX(bloque.getPosX() + jugador.getAlto());
 		}
 	}
 
@@ -230,11 +230,11 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
-			jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
+			//jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
 		}
 
 		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
-			jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
+			//jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
 		}
 	}
 
@@ -291,6 +291,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 			jugador.restarVidas();
 			jugador.restarPuntos(15);
 			jugador.resetearPosicion();
+			System.out.println("hola");
 		}
 	}
 }

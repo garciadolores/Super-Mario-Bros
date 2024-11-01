@@ -11,6 +11,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
@@ -25,7 +26,7 @@ import Vistas.Observer;
 import java.awt.Rectangle;
 import java.io.Serializable;
 
-public class Jugador extends EntidadDinamica implements EntidadJugador, Serializable{
+public class Jugador extends EntidadDinamica implements EntidadJugador, Serializable {
 
 	protected Observer observer;
 	protected int velocidadX;
@@ -39,8 +40,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	protected int monedas;
 	protected int puntos;
 	private int posicionInicialX;
-    private int posicionInicialY;
-    private boolean esInvencible = false;
+	private int posicionInicialY;
+	private boolean esInvencible = false;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
@@ -73,7 +74,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void setSpriteSaltando();
 
 		void setSpriteSaltandoIzquierda();
-		
+
 		void recibirDanio(Goomba goomba);
 
 		void recibirDanio(KoopaTroopa koopa);
@@ -97,12 +98,14 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void golpear(TuberiaTope tuberia);
 
 		void golpear(Vacio vacio);
+
+		void golpear(Bandera bandera);
 	}
 
 	public EstadosMario getEstadoActual() {
 		return estadoActual;
 	}
-	
+
 	public EstadosMario getEstadoAnterior() {
 		return estadoAnterior;
 	}
@@ -126,8 +129,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	public void serAfectadoPowerUp(Moneda moneda) {
 		estadoActual.consumirMoneda(moneda);
 	}
-	
-	public Partida getPartida(){
+
+	public Partida getPartida() {
 		return partida;
 	}
 
@@ -142,11 +145,11 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	public float getPosY() {
 		return y;
 	}
-	
+
 	public void cambiarAncho(int a) {
 		ancho = a;
 	}
-	
+
 	public void cambiarAlto(int a) {
 		alto = a;
 	}
@@ -154,6 +157,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	public int getVelocidadX() {
 		return velocidadX;
 	}
+
 	@Override
 	public float getVelocidadY() {
 		return velocidadY;
@@ -162,6 +166,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	public void setVelX(int velX) {
 		velocidadX = velX;
 	}
+
 	@Override
 	public void setVelY(float velY) {
 		velocidadY = velY;
@@ -179,7 +184,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		return vidas;
 	}
 
-	public void restarVidas(){
+	public void restarVidas() {
 		vidas--;
 	}
 
@@ -207,18 +212,18 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		puntos -= resta;
 	}
 
-	public void gravedad(){
+	public void gravedad() {
 		setVelY(velocidadY + 0.5f);
 	}
 
 	public boolean esInvencible() {
 		return esInvencible;
 	}
-	
+
 	public void setEsInvencible(boolean inv) {
 		esInvencible = inv;
 	}
-	
+
 	public void setEnElAire(boolean a) {
 		enElAire = a;
 	}
@@ -242,21 +247,20 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	public void tick() {
 		setX(getVelocidadX() + getX());
 		setY((int) (getVelocidadY() + getY()));
-		
+
 		gravedad();
 
 		this.observer.actualizar();
 	}
 
-	
 	public void setPosX(int pos) {
 		x = pos;
 	}
-	
+
 	public void setPosY(float pos) {
 		y = pos;
 	}
-	
+
 	public Rectangle getBounds() {
 		return new Rectangle((int) (getPosX() + ancho / 2 - ancho / 4),
 				(int) (getPosY() + alto / 2),
@@ -295,18 +299,20 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	public void setPartida(Partida partida) {
 		this.partida = partida;
 	}
-/* 
-	@Override
-	public void setObserver(Observer observerEntidad) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setObserver'");
-	}
 
-	/* 
-	public int getPosicionX() {
-		return posicionX;
-	}
-*/
+	/*
+	 * @Override
+	 * public void setObserver(Observer observerEntidad) {
+	 * // TODO Auto-generated method stub
+	 * throw new
+	 * UnsupportedOperationException("Unimplemented method 'setObserver'");
+	 * }
+	 * 
+	 * /*
+	 * public int getPosicionX() {
+	 * return posicionX;
+	 * }
+	 */
 	public void cambiarEstadoActual(EstadosMario est) {
 		estadoAnterior = estadoActual;
 		estadoActual = est;
@@ -318,60 +324,64 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	}
 
 	public void resetearPosicion() {
-        this.x = posicionInicialX;
-        this.y = posicionInicialY;
-    }
+		this.x = posicionInicialX;
+		this.y = posicionInicialY;
+	}
 
-    public void morir() {
-        setVelX(0);
-        setVelY(0);
-    }
+	public void morir() {
+		setVelX(0);
+		setVelY(0);
+	}
 
 	public void recibirDanio(Goomba goomba) {
 		estadoActual.recibirDanio(goomba);
 	}
-	
+
 	public void recibirDanio(KoopaTroopa koopa) {
 		estadoActual.recibirDanio(koopa);
 	}
-	
+
 	public void recibirDanio(Lakitu lakitu) {
 		estadoActual.recibirDanio(lakitu);
 	}
-	
+
 	public void recibirDanio(PiranhaPlant plant) {
 		estadoActual.recibirDanio(plant);
 	}
-	
+
 	public void recibirDanio(Spiny spiny) {
 		estadoActual.recibirDanio(spiny);
 	}
-	
+
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
 		estadoActual.recibirDanio(buzzyBeetle);
 	}
 
-	public void golpear(BloqueDePregunta bloqueDePregunta){
+	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		estadoActual.golpear(bloqueDePregunta);
 	}
-	
-	public void golpear(BloqueSolido bloque){
+
+	public void golpear(BloqueSolido bloque) {
 		estadoActual.golpear(bloque);
 	}
 
-	public void golpear(LadrilloSolido ladrillo){
+	public void golpear(LadrilloSolido ladrillo) {
 		estadoActual.golpear(ladrillo);
 	}
 
-	public void golpear(TuberiaCuerpo tuberia){
+	public void golpear(TuberiaCuerpo tuberia) {
 		estadoActual.golpear(tuberia);
 	}
 
-	public void golpear(TuberiaTope tuberia){
+	public void golpear(TuberiaTope tuberia) {
 		estadoActual.golpear(tuberia);
 	}
 
-	public void golpear(Vacio vacio){
+	public void golpear(Vacio vacio) {
 		estadoActual.golpear(vacio);
+	}
+
+	public void golpear(Bandera bandera) {
+		estadoActual.golpear(bandera);
 	}
 }

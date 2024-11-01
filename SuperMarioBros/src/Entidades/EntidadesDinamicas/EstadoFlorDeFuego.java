@@ -288,4 +288,25 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 			jugador.getPartida().agregarEnemigoAEliminar(buzzyBeetle);
 		}
 	}
+
+	@Override
+	public void lanzarBola() {
+		if(jugador.getPartida().cantBolasActivas() < 3){
+
+			boolean direccionJugador = jugador.getMiraDerecha();
+
+			BolaDeFuego bola = new BolaDeFuego(new Sprite("/ImagenesEntidades/Mario/BolaDeFuego.gif"), jugador.getX(), (int)jugador.getY(), direccionJugador);
+
+			if (jugador.getMiraDerecha()) {
+				bola.setX(jugador.getPosX() + jugador.getAncho());
+				bola.setY(jugador.getPosY() + (jugador.getAlto()/2));
+			}else{
+				bola.setX(jugador.getPosX());
+				bola.setY(jugador.getPosY() + (jugador.getAlto()/2));
+			}
+
+			jugador.getPartida().agregarBola(bola);
+			System.out.println("bola: "+ bola.getX() +", "+ bola.getY());
+		}
+	}
 }

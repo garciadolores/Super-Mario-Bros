@@ -293,4 +293,8 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 			jugador.resetearPosicion();
 		}
 	}
+
+	@Override
+	public void lanzarBola() {
+	}
 }

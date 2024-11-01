@@ -287,4 +287,8 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 			jugador.resetearPosicion();
 		}
 	}
+
+	@Override
+	public void lanzarBola() {
+	}
 }

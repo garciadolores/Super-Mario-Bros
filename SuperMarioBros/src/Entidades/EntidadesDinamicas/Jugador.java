@@ -41,6 +41,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	private int posicionInicialX;
     private int posicionInicialY;
     private boolean esInvencible = false;
+	private boolean miraDerecha;
+	private int tiempoDeGracia = 10;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida) {
 		super(sprite, x, y);
@@ -49,6 +51,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		vidas = 3;
 		monedas = 0;
 		puntos = 0;
+		miraDerecha = true;
 	}
 
 	public interface EstadosMario {
@@ -97,6 +100,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void golpear(TuberiaTope tuberia);
 
 		void golpear(Vacio vacio);
+
+		void lanzarBola();
 	}
 
 	public EstadosMario getEstadoActual() {
@@ -240,14 +245,26 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	}
 
 	public void tick() {
+		
+
 		setX(getVelocidadX() + getX());
-		setY((int) (getVelocidadY() + getY()));
+		y = ((int) (velocidadY + y));
 		
 		gravedad();
+
+		if(tiempoDeGracia != 0){
+			tiempoDeGracia--;
+		}
 
 		this.observer.actualizar();
 	}
 
+	public int getTimepoDeGracia(){
+		return tiempoDeGracia;
+	}
+	public void resetearTiempoDeGracia(){
+		tiempoDeGracia = 10;
+	}
 	
 	public void setPosX(int pos) {
 		x = pos;
@@ -294,6 +311,14 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 
 	public void setPartida(Partida partida) {
 		this.partida = partida;
+	}
+
+	public void setMiraDerecha(boolean mira){
+		miraDerecha = mira;
+	}
+
+	public boolean getMiraDerecha(){
+		return miraDerecha;
 	}
 /* 
 	@Override

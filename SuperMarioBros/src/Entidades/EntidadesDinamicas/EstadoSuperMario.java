@@ -290,4 +290,8 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.resetearPosicion();
 		}
 	}
+
+	@Override
+	public void lanzarBola() {
+	}
 }

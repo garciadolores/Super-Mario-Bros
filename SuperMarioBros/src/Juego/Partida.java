@@ -2,6 +2,8 @@ package Juego;
 
 import java.util.LinkedList;
 import java.util.List;
+
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
@@ -19,8 +21,10 @@ public class Partida {
 	protected LinkedList<PowerUp> powerUps;
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
+	protected LinkedList<BolaDeFuego> bolas;
 	private Enemigo enemigoEncolado = null;
 	private Enemigo enemigoEliminado = null;
+	private BolaDeFuego bolaEliminada = null;
 	private LadrilloSolido bloqueARemover = null;
 	private PowerUp powUpRemover = null;
 	protected PanelPantallaPartida panel;
@@ -31,6 +35,7 @@ public class Partida {
 		powerUps = new LinkedList<PowerUp>();
 		bloques = new LinkedList<EntidadEstatica>();
 		enemigos = new LinkedList<Enemigo>();
+		bolas = new LinkedList<BolaDeFuego>();
 	}
 
 	public void notificarPowerUpLiberado(BloqueDePregunta bloque) {
@@ -94,6 +99,10 @@ public class Partida {
 			pwrUp.tick();
 		}
 
+		for(BolaDeFuego bola : bolas){
+			bola.tick();
+		}
+
 		if (enemigoEncolado != null) {
 			agregarEnemigo(enemigoEncolado);
 			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
@@ -128,6 +137,19 @@ public class Partida {
 
 		for (EntidadEstatica bloque : bloques) {
 			bloque.visitar(jugador);
+			
+			if(!bolas.isEmpty()){
+				for(BolaDeFuego bola : bolas){
+					if(bola.getBoundsLateral().intersects(bloque.getBounds())){
+						bolaEliminada = bola;
+					}
+				}
+			}
+		}
+		if(bolaEliminada != null){
+			bolas.remove(bolaEliminada);
+			panel.eliminarObserver((ObserverEntidades)bolaEliminada.getObserver());		
+			bolaEliminada = null;
 		}
 	}
 
@@ -187,6 +209,31 @@ public class Partida {
 		enemigosAEliminar.add(enem);
 		enemigos.remove(enem);
 	}
+
+	public void agregarBola(BolaDeFuego bola){
+		bolas.add(bola);
+		ObserverEntidades observer = new ObserverEntidades(bola);
+		bola.setObserver(observer);
+		observer.setVisible(true);
+
+		//Controlar desde panel partida!!!
+		panel.agregarEntidadesLogicas(bola);
+		panel.add(observer,0);
+		panel.revalidate();
+	}
+
+	public void eliminarBola(BolaDeFuego bola){
+		bolas.remove(bola);
+	}
+	
+	public void bolaAEliminar(BolaDeFuego bola){
+		bolaEliminada = bola;
+	}
+
+	public int cantBolasActivas(){
+		return bolas.size();
+	}
+
 
 	public synchronized void detectarColisionesEnemigosBloques() {
 

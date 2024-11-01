@@ -26,6 +26,7 @@ public class Partida {
 	protected PanelPantallaPartida panel;
 	protected AbstractFactory fabrica;
 	protected ControladorVistas controladorVistas;
+	protected Juego juego;
 
 	public Partida() {
 		powerUps = new LinkedList<PowerUp>();
@@ -37,6 +38,14 @@ public class Partida {
 		PowerUp powerUp = fabrica.crearSuperChampinon(bloque.getPosX(), (int) bloque.getPosY() - 32, this);
 		agregarPowerUp(powerUp);
 		controladorVistas.mostrarPowerUp(powerUp); // Controlador maneja la visualización
+	}
+
+	public void setJuego(Juego juego) {
+		this.juego = juego;
+	}
+
+	public Juego getJuego() {
+		return juego;
 	}
 
 	public Jugador getJugador() {
@@ -75,7 +84,7 @@ public class Partida {
 		enemigos.addLast(enemigo);
 	}
 
-	public PanelPantallaPartida getPanel(){
+	public PanelPantallaPartida getPanel() {
 		return panel;
 	}
 
@@ -95,8 +104,8 @@ public class Partida {
 			enemigoEncolado.setObserver(observerEntidades);
 			observerEntidades.setVisible(true);
 			panel.agregarEntidadesLogicas(enemigoEncolado);
-			//con esta linea de codigo aparece el spini
-			panel.add(observerEntidades,1);
+			// con esta linea de codigo aparece el spini
+			panel.add(observerEntidades, 1);
 			///////////////////////////////////////////
 			enemigoEncolado = null;
 		}
@@ -111,7 +120,7 @@ public class Partida {
 		detectarColisionesPowerUp();
 		detectarColisionesEnemigos();
 		detectarColisionesEnemigosBloques();
-		
+
 		panel.actualizarPuntos();
 
 	}
@@ -148,10 +157,10 @@ public class Partida {
 				enemigo.visitar(jugador);
 		}
 
-		if(enemigoEliminado != null) {
+		if (enemigoEliminado != null) {
 			enemigos.remove(enemigoEliminado);
 			enemigoEliminado = null;
-			
+
 		}
 	}
 
@@ -163,19 +172,13 @@ public class Partida {
 		enemigoEncolado = enem;
 	}
 
-	private void bloqueAEliminar(EntidadEstatica bloque) {
+	public void bloqueAEliminar(EntidadEstatica bloque) {
 		bloqueARemover = bloque;
 	}
-	
+
 	public void enemigoAEliminar(Enemigo enem) {
 		enemigoEliminado = enem;
-		
-	}
-	
-	public void agregarEnemigoAEliminar(Enemigo enem) {
-		List<Enemigo> enemigosAEliminar = new LinkedList<>();
-		enemigosAEliminar.add(enem);
-		enemigos.remove(enem);
+
 	}
 
 	public synchronized void detectarColisionesEnemigosBloques() {

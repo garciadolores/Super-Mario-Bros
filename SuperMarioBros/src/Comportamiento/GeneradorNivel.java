@@ -17,14 +17,24 @@ import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
 public class GeneradorNivel {
 	protected AbstractFactory fabrica;
 	public static final int TAMANIO_BLOQUE = 32; // Tamaño de cada bloque (32x32 píxeles, por ejemplo)
-	static String rutaArchivo = "/Juego/nivelMario.txt";
+	static String rutaArchivo = "/Juego/nivelMario-1.txt";
+	public int contador;
 
-	public GeneradorNivel(AbstractFactory fabrica) {
+	public GeneradorNivel(AbstractFactory fabrica, int cont) {
 		this.fabrica = fabrica;
+		contador = cont;
 	}
 
 	public void cambiarFabrica(AbstractFactory fabrica) {
 		this.fabrica = fabrica;
+	}
+
+	public void generarRutaArchivo() {
+		rutaArchivo = "/Juego/nivelMario-" + contador + ".txt";
+	}
+
+	public int getContador() {
+		return contador;
 	}
 
 	public Partida generarNivel() {
@@ -64,6 +74,9 @@ public class GeneradorNivel {
 							break;
 						case 'V':
 							crearVacio(x, y, partidaActual);
+							break;
+						case 'F':
+							crearBandera(x, y, partidaActual);
 							break;
 
 						// enemigos
@@ -217,4 +230,7 @@ public class GeneradorNivel {
 		partida.getBloques().addLast(fabrica.crearBloqueDePregunta(x, y, partida, powerUp));
 	}
 
+	public void crearBandera(int x, int y, Partida partida) {
+		partida.getBloques().addLast(fabrica.crearBandera(x, y, partida));
+	}
 }

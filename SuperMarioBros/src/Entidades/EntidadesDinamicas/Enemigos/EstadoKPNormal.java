@@ -11,7 +11,7 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
     }
 
     @Override
-    public void tick() {
+    /*public void tick() {
         // Mover en base a la velocidad y la dirección
         // cambiarDireccion();
         koopaTroopa.posicionX += koopaTroopa.velocidadX;
@@ -22,7 +22,7 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
         // Actualizar observadores (UI, etc.)
         koopaTroopa.getObserver().actualizar();
 
-    }
+    }*/
 
     /*public void cambiarDireccion() {
         int rango = 32;

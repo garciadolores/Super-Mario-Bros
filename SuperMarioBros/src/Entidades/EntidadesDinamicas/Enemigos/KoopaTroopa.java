@@ -28,7 +28,7 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 
 	public interface EstadosKoopaTroopa {
 
-		void tick();
+		//void tick();
 
 		String stringSprite();
 
@@ -76,7 +76,12 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 	}
 
 	public void tick() {
-		estado.tick();
+		posicionX = posicionX + velocidadX;
+		posicionY = posicionY + velocidadY;
+
+		gravedad();
+
+		this.observer.actualizar();
 	}
 
 	@Override
@@ -86,6 +91,18 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 
 	public void visitar(EntidadEstatica bloque) {
 		bloque.tocar(this);
+	}
+
+	public boolean getActivo(){
+		return activo;
+	}
+
+	public void impacto(){
+		if(activo){
+			estado = new EstadoKPRetraido(this);
+			velocidadX = 0;
+			activo = false;
+		}
 	}
 
 }

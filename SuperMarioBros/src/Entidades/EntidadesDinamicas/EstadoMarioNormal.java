@@ -113,8 +113,15 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 				jugador.restarVidas();
 			}
 		}
-		if (jugador.getBounds().intersects(koopa.getBounds()) && jugador.getEnElAire()) {
-			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
+		if (jugador.getBounds().intersects(koopa.getBounds()) && jugador.getVelocidadY()>0) {
+			if (koopa.getActivo()) {
+				koopa.impacto();
+				jugador.setVelY(-4);
+			}else if(!koopa.getActivo()){
+				jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
+				jugador.getPartida().agregarEnemigoAEliminar(koopa);
+				jugador.setVelY(-4);
+			}
 		}
 	}
 

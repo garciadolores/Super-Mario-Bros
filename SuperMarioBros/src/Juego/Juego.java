@@ -18,10 +18,15 @@ public class Juego {
 	protected MarioFactory fabrica;
 	protected Partida partidaActual;
 	protected ObserverJugador observerJ;
+	protected int numeroNivelActual = 1;
 
 	public Juego() {
 		fabrica = new MarioFactory();
-		generadorNivel = new GeneradorNivel(fabrica);
+		generadorNivel = new GeneradorNivel(fabrica, numeroNivelActual);
+	}
+
+	public GeneradorNivel getGeneradorNivel() {
+		return generadorNivel;
 	}
 
 	// Operaciones para launcher
@@ -38,6 +43,8 @@ public class Juego {
 
 		registrarObservers();
 		controladorVistas.mostrarPantallaPartida();
+
+		partidaActual.setJuego(this);
 
 		return partidaActual;
 	}
@@ -58,6 +65,22 @@ public class Juego {
 		for (Entidad entidad : entidades) {
 			Observer observer = controladorVistas.registrarEntidadLogica(entidad);
 			entidad.registrarObserver(observer);
+		}
+	}
+
+	// Generar niveles
+	public void ganarNivel(Jugador jugador) {
+
+		if (generadorNivel.getContador() == 1 || generadorNivel.getContador() == 2) {
+			numeroNivelActual++;
+			controladorVistas.mostrarPantallaEntreNivel();
+			generadorNivel.generarRutaArchivo();
+			generadorNivel.generarNivel();
+
+		}
+
+		if (generadorNivel.getContador() == 3) {
+			controladorVistas.mostrarPantallaGanarJuego();
 		}
 	}
 

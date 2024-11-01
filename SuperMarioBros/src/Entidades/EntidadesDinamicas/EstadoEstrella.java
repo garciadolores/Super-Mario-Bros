@@ -11,6 +11,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
@@ -28,12 +29,11 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	private Jugador jugador;
 	private Timer timer;
 
-
-    public EstadoEstrella(Jugador jugador) {
-        this.jugador = jugador;
-        jugador.setEsInvencible(true);
-        iniciarTemporizador();
-    }
+	public EstadoEstrella(Jugador jugador) {
+		this.jugador = jugador;
+		jugador.setEsInvencible(true);
+		iniciarTemporizador();
+	}
 
 	private void iniciarTemporizador() {
 		timer = new Timer();
@@ -99,64 +99,63 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
 	}
 
-    @Override
-    public void recibirDanio(Goomba goomba) {
+	@Override
+	public void recibirDanio(Goomba goomba) {
 
-    	if (jugador.getBounds().intersects(goomba.getBounds()) && goomba.estaActivo()){
-    		jugador.sumarPuntos(60);
+		if (jugador.getBounds().intersects(goomba.getBounds()) && goomba.estaActivo()) {
+			jugador.sumarPuntos(60);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
 			goomba.setEstaActivo(false);
 		}
-    }
+	}
 
-    @Override
-    public void recibirDanio(KoopaTroopa koopa) {
-    	if (jugador.getBounds().intersects(koopa.getBounds()) && koopa.estaActivo()){
-    		jugador.sumarPuntos(90);
+	@Override
+	public void recibirDanio(KoopaTroopa koopa) {
+		if (jugador.getBounds().intersects(koopa.getBounds()) && koopa.estaActivo()) {
+			jugador.sumarPuntos(90);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
 			koopa.setEstaActivo(false);
 		}
-    }
-    @Override
-    public void recibirDanio(Lakitu lakitu) {
-    	if (jugador.getBounds().intersects(lakitu.getBounds()) && lakitu.estaActivo()){
-    		jugador.sumarPuntos(60);
+	}
+
+	@Override
+	public void recibirDanio(Lakitu lakitu) {
+		if (jugador.getBounds().intersects(lakitu.getBounds()) && lakitu.estaActivo()) {
+			jugador.sumarPuntos(60);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
 			lakitu.setEstaActivo(false);
 		}
-    }
+	}
 
-    @Override
-    public void recibirDanio(PiranhaPlant plant) {
-    	if (jugador.getBounds().intersects(plant.getBounds()) && plant.estaActivo()){
-    		jugador.sumarPuntos(30);
+	@Override
+	public void recibirDanio(PiranhaPlant plant) {
+		if (jugador.getBounds().intersects(plant.getBounds()) && plant.estaActivo()) {
+			jugador.sumarPuntos(30);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) plant.getObserver());
 			plant.setEstaActivo(false);
 		}
-    }
+	}
 
-
-    @Override
-    public void recibirDanio(Spiny spiny) {
-		if (jugador.getBounds().intersects(spiny.getBounds()) && spiny.estaActivo()){
+	@Override
+	public void recibirDanio(Spiny spiny) {
+		if (jugador.getBounds().intersects(spiny.getBounds()) && spiny.estaActivo()) {
 			jugador.sumarPuntos(60);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) spiny.getObserver());
 			spiny.setEstaActivo(false);
-		}	
+		}
 
-    }
+	}
 
-
-    @Override
-    public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-    	if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && buzzyBeetle.estaActivo()){
-    		jugador.sumarPuntos(30);
-			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());		
+	@Override
+	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+		if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && buzzyBeetle.estaActivo()) {
+			jugador.sumarPuntos(30);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
 			buzzyBeetle.setEstaActivo(false);
 		}
-    }
+	}
 
-    @Override
+	@Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
@@ -286,5 +285,10 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 			jugador.restarPuntos(15);
 			jugador.resetearPosicion();
 		}
+	}
+
+	@Override
+	public void golpear(Bandera bandera) {
+
 	}
 }

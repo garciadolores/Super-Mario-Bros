@@ -11,6 +11,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
@@ -150,11 +151,11 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
-			//jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
+			// jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
 		}
 
 		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
-			//jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
+			// jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
 		}
 	}
 
@@ -270,7 +271,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 		jugador.cambiarAlto(32);
 		jugador.cambiarAncho(32);
-	}	
+	}
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
@@ -285,5 +286,10 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
 			jugador.getPartida().enemigoAEliminar(buzzyBeetle);
 		}
+	}
+
+	@Override
+	public void golpear(Bandera bandera) {
+
 	}
 }

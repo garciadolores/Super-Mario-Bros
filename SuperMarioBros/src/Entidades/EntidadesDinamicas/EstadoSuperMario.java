@@ -11,6 +11,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
@@ -21,9 +22,9 @@ import Fabricas.Sprite;
 import Vistas.ObserverEntidades;
 
 public class EstadoSuperMario implements Jugador.EstadosMario {
-	
+
 	private Jugador jugador;
-	
+
 	public EstadoSuperMario(Jugador jugador) {
 		this.jugador = jugador;
 		jugador.cambiarAlto(59);
@@ -34,7 +35,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void consumirEstrella(Estrella estrella) {
 		jugador.cambiarEstadoActual(new EstadoSuperMarioInvencible(jugador));
 		jugador.sumarPuntos(30);
-		
+
 	}
 
 	@Override
@@ -53,27 +54,33 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 		jugador.cambiarEstadoActual(new EstadoFlorDeFuego(jugador));
 		jugador.sumarPuntos(30);
 	}
+
 	@Override
 	public void consumirMoneda(Moneda moneda) {
 		jugador.sumarMoneda();
 		jugador.sumarPuntos(5);
 	}
+
 	@Override
 	public void setSpriteMoviendoseADerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioDerecha.gif"));
 	}
+
 	@Override
 	public void setSpriteEstaticoDerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioDerecha.png"));
 	}
+
 	@Override
 	public void setSpriteMoviendoseAIzquierda() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioIzquierda.gif"));
 	}
+
 	@Override
 	public void setSpriteEstaticoIzquierda() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioIzquierda.png"));
 	}
+
 	@Override
 	public void setSpriteSaltando() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/SuperMario/superMarioSaltandoDerecha.png"));
@@ -221,11 +228,11 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
-			//jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
+			// jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
 		}
 
 		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
-			//jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
+			// jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
 		}
 	}
 
@@ -281,6 +288,13 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.restarPuntos(15);
 			jugador.resetearPosicion();
 			System.out.println("hola");
+		}
+	}
+
+	@Override
+	public void golpear(Bandera bandera) {
+		if (jugador.getBounds().intersects(bandera.getBounds())) {
+
 		}
 	}
 }

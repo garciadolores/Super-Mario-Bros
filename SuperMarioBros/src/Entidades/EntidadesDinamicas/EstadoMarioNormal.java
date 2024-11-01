@@ -11,6 +11,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
@@ -21,9 +22,9 @@ import Fabricas.Sprite;
 import Vistas.ObserverEntidades;
 
 public class EstadoMarioNormal implements Jugador.EstadosMario {
-	
+
 	private Jugador jugador;
-	
+
 	public EstadoMarioNormal(Jugador jugador) {
 		this.jugador = jugador;
 		jugador.cambiarAlto(32);
@@ -53,7 +54,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		jugador.cambiarEstadoActual(new EstadoFlorDeFuego(jugador));
 		jugador.sumarPuntos(5);
 	}
-	
+
 	@Override
 	public void consumirMoneda(Moneda moneda) {
 		jugador.sumarMoneda();
@@ -64,22 +65,27 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void setSpriteMoviendoseADerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/derecha.gif"));
 	}
+
 	@Override
 	public void setSpriteMoviendoseAIzquierda() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/izquierda.gif"));
 	}
+
 	@Override
 	public void setSpriteEstaticoDerecha() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioDerecha.png"));
 	}
+
 	@Override
 	public void setSpriteEstaticoIzquierda() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioIzquierda.png"));
 	}
+
 	@Override
 	public void setSpriteSaltando() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioSaltando.png"));
 	}
+
 	@Override
 	public void setSpriteSaltandoIzquierda() {
 		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioSaltandoIzquierda.png"));
@@ -300,5 +306,13 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.restarPuntos(15);
 			jugador.resetearPosicion();
 		}
+	}
+
+	@Override
+	public void golpear(Bandera bandera) {
+		if (jugador.getBoundsRight().intersects(bandera.getBounds())) {
+			jugador.getPartida().getJuego().ganarNivel(jugador);
+		}
+
 	}
 }

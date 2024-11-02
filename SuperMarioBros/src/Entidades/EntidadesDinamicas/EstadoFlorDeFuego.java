@@ -29,6 +29,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		this.jugador = jugador;
 		jugador.cambiarAlto(59);
 		jugador.cambiarAncho(36);
+		jugador.getObserver().actualizar();
 	}
 
 	@Override
@@ -91,7 +92,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto()+2);
 			jugador.setEnElAire(false);
 		}
 
@@ -105,11 +106,13 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAlto());
+			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAncho());
+			jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAlto());
+			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAncho());
+			jugador.setVelX(0);
 		}
 	}
 
@@ -117,7 +120,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	public void golpear(BloqueSolido bloque) {
 		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto()+2);
 			jugador.setEnElAire(false);
 		}
 
@@ -127,11 +130,13 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() - jugador.getAlto());
+			jugador.setPosX(bloque.getPosX() - jugador.getAncho());
+			jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() + jugador.getAlto());
+			jugador.setPosX(bloque.getPosX() + jugador.getAncho());
+			jugador.setVelX(0);
 		}
 	}
 
@@ -139,7 +144,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	public void golpear(LadrilloSolido ladrillo) {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto()+2);
 			jugador.setEnElAire(false);
 		}
 
@@ -151,11 +156,13 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
-			// jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
+			jugador.setPosX(ladrillo.getPosX() - jugador.getAncho());
+			jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
-			// jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
+			jugador.setPosX(ladrillo.getPosX() + jugador.getAncho());
+			jugador.setVelX(0);
 		}
 	}
 
@@ -163,7 +170,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	public void golpear(TuberiaCuerpo tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto()+2);
 			jugador.setEnElAire(false);
 		}
 
@@ -173,11 +180,13 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
+			jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
+			jugador.setVelX(0);
 		}
 	}
 
@@ -185,7 +194,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	public void golpear(TuberiaTope tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto()+2);
 			jugador.setEnElAire(false);
 		}
 
@@ -195,11 +204,13 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
+			jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
+			jugador.setVelX(0);
 		}
 	}
 

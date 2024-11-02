@@ -16,6 +16,7 @@ public class KoopaTroopa extends Enemigo implements Visitor {
 	protected AbstractFactory fabrica;
 	protected EstadosKoopaTroopa estado;
 	protected boolean activo = true;
+	protected int golpes;
 
 	public KoopaTroopa(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -23,7 +24,7 @@ public class KoopaTroopa extends Enemigo implements Visitor {
 		posicionY = y;
 		fabrica = factory;
 		this.estado = new EstadoKPNormal(this);
-
+		golpes = 1;
 	}
 
 	public interface EstadosKoopaTroopa {
@@ -68,6 +69,14 @@ public class KoopaTroopa extends Enemigo implements Visitor {
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	public void agregarGolpes(){
+		golpes++;
+	}
+
+	public int getGolpes(){
+		return golpes;
 	}
 
 	public void tick() {

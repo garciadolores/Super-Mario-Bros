@@ -20,7 +20,6 @@ import Entidades.EntidadesEstaticas.TuberiaTope;
 import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
 import Vistas.ObserverEntidades;
-
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -32,6 +31,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public EstadoEstrella(Jugador jugador) {
 		this.jugador = jugador;
 		jugador.setEsInvencible(true);
+		jugador.getObserver().actualizar();
 		iniciarTemporizador();
 	}
 
@@ -159,7 +159,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto()+1);
 
 			jugador.setEnElAire(false);
 		}
@@ -188,7 +188,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void golpear(BloqueSolido bloque) {
 		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto()+1);
 
 			jugador.setEnElAire(false);
 		}
@@ -211,7 +211,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void golpear(LadrilloSolido ladrillo) {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto()+1);
 
 			jugador.setEnElAire(false);
 		}
@@ -234,7 +234,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void golpear(TuberiaCuerpo tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto()+1);
 
 			jugador.setEnElAire(false);
 		}
@@ -257,7 +257,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void golpear(TuberiaTope tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto()+1);
 
 			jugador.setEnElAire(false);
 		}

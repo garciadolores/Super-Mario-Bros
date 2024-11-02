@@ -299,6 +299,9 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	@Override
 	public void golpear(Bandera bandera) {
+		if (jugador.getBounds().intersects(bandera.getBounds())) {
+			jugador.getPartida().getJuego().ganarNivel(jugador);
+		}
 
 	}
 }

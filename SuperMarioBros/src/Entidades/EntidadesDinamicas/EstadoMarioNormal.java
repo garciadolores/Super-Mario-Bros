@@ -310,7 +310,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 
 	@Override
 	public void golpear(Bandera bandera) {
-		if (jugador.getBoundsRight().intersects(bandera.getBounds())) {
+		if (jugador.getBounds().intersects(bandera.getBounds())) {
 			jugador.getPartida().getJuego().ganarNivel(jugador);
 		}
 

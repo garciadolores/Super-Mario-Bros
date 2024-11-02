@@ -73,6 +73,7 @@ public class BloqueDePregunta extends EntidadEstatica {
 		if (!golpeado) {
 			golpeado = true;
 			powerUp.subir();
+			desactivar();
 		}
 	}
 
@@ -135,7 +136,7 @@ public class BloqueDePregunta extends EntidadEstatica {
 
 	@Override
 	public void tocar(PiranhaPlant plant) {
-		
+
 	}
 
 	@Override
@@ -154,9 +155,9 @@ public class BloqueDePregunta extends EntidadEstatica {
 	public void desactivar() {
 		activo = false;
 		sprite = new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePreguntaApagado.png");
-		observer.actualizar();
+		this.observer.actualizar();
 	}
-	
+
 	public boolean estaActivo() {
 		return activo;
 	}

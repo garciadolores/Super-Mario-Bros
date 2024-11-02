@@ -9,7 +9,7 @@ import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
 
-public class KoopaTroopa extends Enemigo implements Visitor{
+public class KoopaTroopa extends Enemigo implements Visitor {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -37,11 +37,11 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
 	}
-	
+
 	public boolean estaActivo() {
 		return activo;
 	}
-	
+
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -64,11 +64,6 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 	public Observer getObserver() {
 		return observer;
 	}
-
-	/*@Override
-	public void cambiarDireccion() {
-		
-	}*/
 
 	@Override
 	public void setObserver(Observer observerEntidad) {

@@ -18,11 +18,11 @@ public class Juego {
 	protected MarioFactory fabrica;
 	protected Partida partidaActual;
 	protected ObserverJugador observerJ;
-	protected int numeroNivelActual = 1;
+	// protected int numeroNivelActual = 1;
 
 	public Juego() {
 		fabrica = new MarioFactory();
-		generadorNivel = new GeneradorNivel(fabrica, numeroNivelActual);
+		generadorNivel = new GeneradorNivel(fabrica, "/Juego/nivelMario-1.txt");
 	}
 
 	public GeneradorNivel getGeneradorNivel() {
@@ -71,18 +71,42 @@ public class Juego {
 	// Generar niveles
 	public void ganarNivel(Jugador jugador) {
 
-		if (generadorNivel.getContador() == 1 || generadorNivel.getContador() == 2) {
-			numeroNivelActual++;
+		// si esta en el nivel 1
+		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
 			controladorVistas.mostrarPantallaEntreNivel();
-			generadorNivel.generarRutaArchivo();
-			generadorNivel.generarNivel();
+			generadorNivel.setRutaArchivo("/Juego/nivelMario-2.txt");
+			registrarObservers();
+
+		} else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {
+			controladorVistas.mostrarPantallaEntreNivel();
+			generadorNivel.setRutaArchivo("/Juego/nivelMario-3.txt");
+			registrarObservers();
+
+		} else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-3.txt")) {
+			controladorVistas.mostrarPantallaEntreNivel();
 
 		}
-
-		if (generadorNivel.getContador() == 3) {
-			controladorVistas.mostrarPantallaGanarJuego();
-		}
+		controladorVistas.accionarInicioJuego(fabrica);
 	}
+
+	// // Generar niveles
+	// public void ganarNivel(Jugador jugador) {
+	// if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
+	// controladorVistas.mostrarPantallaEntreNivel();
+	// generadorNivel.setRutaArchivo("/Juego/nivelMario-2.txt");
+	// } else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt"))
+	// {
+	// controladorVistas.mostrarPantallaEntreNivel();
+	// generadorNivel.setRutaArchivo("/Juego/nivelMario-3.txt");
+	// } else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-3.txt"))
+	// {
+	// controladorVistas.mostrarPantallaGanarJuego();
+	// return; // Detenemos la secuencia de niveles al finalizar el juego
+	// }
+
+	// // Volver a cargar el nivel después de la pantalla de transición
+	// controladorVistas.accionarInicioJuego(fabrica);
+	// }
 
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {

@@ -164,6 +164,15 @@ public class Partida {
 		}
 	}
 
+	public synchronized void detectarColisionesEnemigosBloques() {
+
+		for (Enemigo enemigo : enemigos) {
+			for (EntidadEstatica bloque : bloques) {
+				enemigo.visitar(bloque);
+			}
+		}
+	}
+
 	public void powerUpAEliminar(PowerUp powerUp) {
 		powUpRemover = powerUp;
 	}
@@ -179,14 +188,5 @@ public class Partida {
 	public void enemigoAEliminar(Enemigo enem) {
 		enemigoEliminado = enem;
 
-	}
-
-	public synchronized void detectarColisionesEnemigosBloques() {
-
-		for (Enemigo enemigo : enemigos) {
-			for (EntidadEstatica bloque : bloques) {
-				enemigo.visitar(bloque);
-			}
-		}
 	}
 }

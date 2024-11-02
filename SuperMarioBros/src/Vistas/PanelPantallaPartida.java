@@ -7,6 +7,7 @@ import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Point;
@@ -168,6 +169,27 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	public Observer agregarEntidadesLogicas(EntidadLogica entidadLogica) {
 		ObserverEntidades observerEntidad = new ObserverEntidades(entidadLogica);
 		panelPartida.add(observerEntidad, 0);
+		revalidate();
+		repaint();
+		return observerEntidad;
+	}
+
+	//test
+	public Observer agregarEntidadesLogicasPanelPartida(EntidadLogica entidadLogica) {
+		ObserverEntidades observerEntidad = new ObserverEntidades(entidadLogica);
+		observerEntidad.setEnabled(true);
+		
+		observerEntidad.setAlignmentX(jugador.getPosX());
+		observerEntidad.setLocation(jugador.getPosX(), (int)jugador.getPosY());
+
+		panelPartida.add(observerEntidad, 0);
+		panelPantallaPartida.add(observerEntidad, 0);
+		add(observerEntidad, 0);
+		this.add(observerEntidad,0);
+		scrollPane.add(observerEntidad,0);
+		add(observerEntidad,0);
+		
+
 		revalidate();
 		repaint();
 		return observerEntidad;

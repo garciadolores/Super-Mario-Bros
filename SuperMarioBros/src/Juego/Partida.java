@@ -123,6 +123,12 @@ public class Partida {
 			bloqueARemover = null;
 		}
 
+		if(bolaEliminada != null){
+			bolas.remove(bolaEliminada);
+			panel.eliminarObserver((ObserverEntidades)bolaEliminada.getObserver());		
+			bolaEliminada = null;
+		}
+
 		// Chequeo de colisiones
 		detectarColisionesEstaticas();
 		detectarColisionesPowerUp();
@@ -140,17 +146,20 @@ public class Partida {
 			
 			if(!bolas.isEmpty()){
 				for(BolaDeFuego bola : bolas){
+					if(bola.getBounds().intersects(bloque.getBounds())){
+						bola.setVelY(-4);
+					}
 					if(bola.getBoundsLateral().intersects(bloque.getBounds())){
 						bolaEliminada = bola;
-					}
+					}					
 				}
 			}
 		}
-		if(bolaEliminada != null){
+		/*if(bolaEliminada != null){
 			bolas.remove(bolaEliminada);
 			panel.eliminarObserver((ObserverEntidades)bolaEliminada.getObserver());		
 			bolaEliminada = null;
-		}
+		}*/
 	}
 
 	public synchronized void detectarColisionesPowerUp() {
@@ -210,14 +219,14 @@ public class Partida {
 		enemigos.remove(enem);
 	}
 
-	public void agregarBola(BolaDeFuego bola){
-		bolas.add(bola);
+	public void agregarBola(BolaDeFuego bola){		
 		ObserverEntidades observer = new ObserverEntidades(bola);
 		bola.setObserver(observer);
+		bolas.add(bola);
 		observer.setVisible(true);
 
 		//Controlar desde panel partida!!!
-		panel.agregarEntidadesLogicas(bola);
+		panel.agregarEntidadesLogicasPanelPartida(bola);
 		panel.add(observer,0);
 		panel.revalidate();
 	}

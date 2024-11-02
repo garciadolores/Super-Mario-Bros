@@ -304,9 +304,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 				bola.setX(jugador.getPosX());
 				bola.setY(jugador.getPosY() + (jugador.getAlto()/2));
 			}
-
 			jugador.getPartida().agregarBola(bola);
-			System.out.println("bola: "+ bola.getX() +", "+ bola.getY());
 		}
 	}
 }

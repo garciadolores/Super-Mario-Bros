@@ -8,7 +8,8 @@ import java.awt.Rectangle;
 public class BolaDeFuego extends EntidadDinamica{
     Observer observer;
     AbstractFactory factory;
-    private int velocidadX = 7;
+    private int velocidadX = 6;
+    private float velocidadY = 1;
     private boolean direccion;
 
     public BolaDeFuego(Sprite sprite, int x, int y, boolean direccion){
@@ -30,6 +31,10 @@ public class BolaDeFuego extends EntidadDinamica{
         return y;
     }
 
+    public void setVelY(float velY){
+        velocidadY = velY;
+    }
+
     @Override
     public void setObserver(Observer observerEntidad) {
         observer = observerEntidad;
@@ -39,17 +44,26 @@ public class BolaDeFuego extends EntidadDinamica{
         return observer;
     }
 
+    private void gravedad(){
+        velocidadY += 0.5f;
+    }
+
     public void tick(){
         x += velocidadX;
+        y += velocidadY;
+
+        if(velocidadY < 3){
+            gravedad();
+        }
 
         this.observer.actualizar();
     }
 
     public Rectangle getBounds(){
-        return new Rectangle(x,(int)y,8,8);
+        return new Rectangle(x,(int)y,16,16);
     }
     
     public Rectangle getBoundsLateral(){
-        return new Rectangle(x-1,(int)y+1,10,6);
+        return new Rectangle(x-1,(int)y+4,14,8);
     }
 }

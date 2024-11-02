@@ -22,7 +22,7 @@ public class BloqueDePregunta extends EntidadEstatica {
 	protected AbstractFactory fabrica;
 	protected boolean golpeado = false;
 	protected PowerUp powerUp;
-	// protected Partida partida;
+	protected boolean activo = true;
 
 	public BloqueDePregunta(Sprite sprite, int x, int y, AbstractFactory factory, PowerUp powerUp) {
 		super(sprite, x, y);
@@ -162,6 +162,16 @@ public class BloqueDePregunta extends EntidadEstatica {
 				spiny.getBoundsLeft().intersects(this.getBounds())) {
 			spiny.cambiarDireccion();
 		}
+	}
+
+	public void desactivar() {
+		activo = false;
+		sprite = new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePreguntaApagado.png");
+		observer.actualizar();
+	}
+	
+	public boolean estaActivo() {
+		return activo;
 	}
 
 }

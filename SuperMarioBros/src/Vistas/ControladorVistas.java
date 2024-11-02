@@ -1,9 +1,13 @@
 package Vistas;
 
 import java.awt.Dialog;
+import java.awt.Dimension;
 
+import javax.swing.ImageIcon;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 import Comportamiento.GeneradorNivel;
 import Comportamiento.KeyInput;
@@ -27,8 +31,7 @@ import java.io.ObjectOutputStream;
 import java.util.List;
 import java.io.ObjectInputStream;
 import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;  
-
+import java.awt.event.WindowEvent;
 
 public class ControladorVistas implements ControladorDeVistas, ControladorEntreJuegoVista {
 	protected JFrame ventana;
@@ -48,9 +51,13 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		configurarVentana();
 		registrarOyenteVentana();
 
-		//Ranking
+		// Ranking
 		topJugadores = new TopJugadores();
 		inicioTopJugadores();
+	}
+
+	public Juego getJuego() {
+		return juego;
 	}
 
 	public void registrarOyenteVentana() {
@@ -65,18 +72,17 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		ventana.setLocationRelativeTo(null);
 		ventana.setVisible(true);
 
-		//guardado de top jugadores ranking
-		ventana.addWindowListener(new WindowAdapter(){
-			public void windowClosing(WindowEvent e){
-				//codigoTemporal para mostrar ranking,hasta tener implementado
-				//el final de partida
-				//a falta de final de partida,se guarda cuando se cierra
-				if( panelPantallaPartida.getPartidaActual()!=null ){
-				   cierreDeJuego();
+		// guardado de top jugadores ranking
+		ventana.addWindowListener(new WindowAdapter() {
+			public void windowClosing(WindowEvent e) {
+				// codigoTemporal para mostrar ranking,hasta tener implementado
+				// el final de partida
+				// a falta de final de partida,se guarda cuando se cierra
+				if (panelPantallaPartida.getPartidaActual() != null) {
+					cierreDeJuego();
 				}
 			}
 		});
-		
 	}
 
 	@Override
@@ -88,6 +94,29 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	@Override
 	public void mostrarPantallaPartida() {
 		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void mostrarPantallaGanarJuego() {
+		// Crear un JLabel para el fondo del panel
+		JLabel fondoGanarPartida = new JLabel();
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/pantallaInicial.jpg"));
+		fondoGanarPartida.setIcon(iconoImagen);
+		fondoGanarPartida.setLayout(null);
+		fondoGanarPartida.setBounds(0, 0, 8192, 625);
+
+		// Podria generar un boton que diga exit juego, y otro que diga volver al menu
+		// principal
+
+	}
+
+	@Override
+	public void mostrarPantallaEntreNivel() {
+		panelPantallaPartida.mostrarImagenEntreNivel();
+
+		// En la pantalla entre nivel debo poner un boton para continuar
+		// Al tocar dicho boton se debe borrar todo el nivel anterior y crear el nuevo
 
 	}
 
@@ -170,39 +199,38 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		return observerEntidad;
 	}
 
-	private void cierreDeJuego(){
-		try{
-			if( topJugadores!=null ){
-			   int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
-			   topJugadores.agregarJugadorRanking(new PuntosJugador(" Jugador", puntos));
+	private void cierreDeJuego() {
+		try {
+			if (topJugadores != null) {
+				int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
+				topJugadores.agregarJugadorRanking(new PuntosJugador(" Jugador", puntos));
 			}
 			FileOutputStream fileOutputStream = new FileOutputStream("./score.tdp");
 			ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
 			objectOutputStream.writeObject(this.topJugadores);
 			objectOutputStream.flush();
 			objectOutputStream.close();
-		}catch(FileNotFoundException e){
+		} catch (FileNotFoundException e) {
 			e.printStackTrace();
-		}
-		catch(IOException e){
+		} catch (IOException e) {
 			e.printStackTrace();
 		}
 	}
 
-	private void inicioTopJugadores(){
-		try{
+	private void inicioTopJugadores() {
+		try {
 			FileInputStream fileInputStream = new FileInputStream("./score.tdp");
 			ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
 			topJugadores = (TopJugadores) objectInputStream.readObject();
-			objectInputStream.close(); 
-		}catch(FileNotFoundException e){}
-		catch(IOException e){
+			objectInputStream.close();
+		} catch (FileNotFoundException e) {
+		} catch (IOException e) {
 			e.printStackTrace();
-		}
-		catch(ClassNotFoundException e){
+		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
 	}
+
 	public void mostrarPowerUp(PowerUp powerUp) {
 		Observer observer = panelPantallaPartida.agregarEntidadesLogicas(powerUp);
 		powerUp.setObserver(observer);

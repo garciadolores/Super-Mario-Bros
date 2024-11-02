@@ -11,6 +11,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
@@ -28,12 +29,11 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	private Jugador jugador;
 	private Timer timer;
 
-
-    public EstadoEstrella(Jugador jugador) {
-        this.jugador = jugador;
-        jugador.setEsInvencible(true);
-        iniciarTemporizador();
-    }
+	public EstadoEstrella(Jugador jugador) {
+		this.jugador = jugador;
+		jugador.setEsInvencible(true);
+		iniciarTemporizador();
+	}
 
 	private void iniciarTemporizador() {
 		timer = new Timer();
@@ -290,5 +290,10 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 
 	@Override
 	public void lanzarBola() {
+	}
+
+	@Override
+	public void golpear(Bandera bandera) {
+
 	}
 }

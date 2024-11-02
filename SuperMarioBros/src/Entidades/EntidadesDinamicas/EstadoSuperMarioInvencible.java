@@ -11,6 +11,7 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
@@ -47,8 +48,8 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	}
 
 	private void cambiarAEstadoAnterior() {
-		jugador.cambiarEstadoActual(jugador.getEstadoAnterior()); // Cambia el estado de Mario a normal
-		timer.cancel(); // Cancela el temporizador
+		jugador.cambiarEstadoActual(jugador.getEstadoAnterior());
+		timer.cancel();
 		jugador.getObserver().actualizar();
 	}
 
@@ -89,19 +90,22 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	@Override
 	public void setSpriteEstaticoDerecha() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleEstaticoDerecha.gif"));
+		jugador.setSprite(
+				new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleEstaticoDerecha.gif"));
 
 	}
 
 	@Override
 	public void setSpriteEstaticoIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleEstaticoIzquierda.gif"));
+		jugador.setSprite(
+				new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleEstaticoIzquierda.gif"));
 
 	}
 
 	@Override
 	public void setSpriteSaltando() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleSaltandoDerecha.gif"));
+		jugador.setSprite(
+				new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/SuperMarioInvencibleSaltandoDerecha.gif"));
 
 	}
 
@@ -292,6 +296,12 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 			jugador.restarPuntos(15);
 			jugador.resetearPosicion();
 		}
+	}
+
+	@Override
+	@Override
+	public void golpear(Bandera bandera) {
+
 	}
 
 	@Override

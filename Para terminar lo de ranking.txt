@@ -1,3 +1,0 @@
-acordarte de hacer que ranking este conectado con final de partida. osea que cuando termine lo agregue al ranking, con 
-su modo de juego y sus puntos, hasta llegar a 5 y despues de manera ascendente los ordene con los nuevos que se ingresen
-al top, con algun metodo de ordenamiento. y todo esto guardandolo en un archivo de texto.

@@ -8,8 +8,16 @@ import Juego.EntidadLogica;
 
 public interface ControladorEntreJuegoVista {
 	public Observer registrarEntidad(Jugador jugador);
+
 	public Observer registrarEntidad(EntidadJugador entidadJugador);
+
 	public Observer registrarEntidadLogica(EntidadLogica entidadLogica);
+
 	public void mostrarPantallaFinJuego();
+
 	public void mostrarPantallaPartida();
+
+	public void mostrarPantallaGanarJuego();
+
+	public void mostrarPantallaEntreNivel();
 }

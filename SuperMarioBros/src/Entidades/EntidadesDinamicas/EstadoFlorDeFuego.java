@@ -6,6 +6,12 @@ import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
 import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -17,20 +23,31 @@ import Entidades.EntidadesEstaticas.LadrilloSolido;
 import Entidades.EntidadesEstaticas.TuberiaCuerpo;
 import Entidades.EntidadesEstaticas.TuberiaTope;
 import Entidades.EntidadesEstaticas.Vacio;
+import Entidades.EntidadesEstaticas.Bandera;
+import Entidades.EntidadesEstaticas.BloqueDePregunta;
+import Entidades.EntidadesEstaticas.BloqueSolido;
+import Entidades.EntidadesEstaticas.LadrilloSolido;
+import Entidades.EntidadesEstaticas.TuberiaCuerpo;
+import Entidades.EntidadesEstaticas.TuberiaTope;
+import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
+import Vistas.ObserverEntidades;
 import Vistas.ObserverEntidades;
 
 public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 	private Jugador jugador;
 
+
 	public EstadoFlorDeFuego(Jugador jugador) {
 		this.jugador = jugador;
+		jugador.cambiarAlto(59);
+		jugador.cambiarAncho(36);
 	}
 
 	@Override
 	public void consumirEstrella(Estrella estrella) {
-		jugador.cambiarEstadoActual(new EstadoEstrella(jugador));
+		jugador.cambiarEstadoActual(new EstadoSuperMarioInvencible(jugador));
 	}
 
 	@Override
@@ -80,6 +97,8 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 	@Override
 	public void setSpriteSaltandoIzquierda() {
+		jugador.setSprite(
+				new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoSaltandoIzquierda.png"));
 		jugador.setSprite(
 				new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoSaltandoIzquierda.png"));
 	}
@@ -287,6 +306,11 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
 			jugador.getPartida().agregarEnemigoAEliminar(buzzyBeetle);
 		}
+	}
+
+	@Override
+	public void golpear(Bandera bandera) {
+
 	}
 
 	@Override

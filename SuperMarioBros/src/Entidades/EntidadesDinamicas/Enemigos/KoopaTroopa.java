@@ -105,4 +105,13 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 		}
 	}
 
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.recibirDanio(this);
+	}
+
+	public void visitar(EntidadEstatica bloque) {
+		bloque.tocar(this);
+	}
+
 }

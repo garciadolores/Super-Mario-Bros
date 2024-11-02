@@ -3,6 +3,8 @@ package Vistas;
 import Comportamiento.Camara;
 import Comportamiento.KeyInput;
 import Entidades.EntidadesDinamicas.Jugador;
+import Fabricas.MarioFactory;
+import Fabricas.SpiderManFactory;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
@@ -11,12 +13,18 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Point;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JViewport;
+
+import org.w3c.dom.events.MouseEvent;
 import Comportamiento.Temporizador;
 
 public class PanelPantallaPartida extends JLayeredPane implements Runnable {
@@ -38,6 +46,9 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	protected JLabel puntos = new JLabel();
 	protected JLabel vidas = new JLabel();
 	protected JLabel tiempo = new JLabel();
+
+	private JPanel panelTransicion;
+	private JButton nextLevel;
 
 	public PanelPantallaPartida(ControladorDeVistas controladorVistas) {
 		this.controladorVistas = controladorVistas;
@@ -275,12 +286,71 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		return partidaActual;
 	}
 
-	public int getLimiteDerecho() {
-		return panelPartida.getWidth();
+	public void mostrarImagenEntreNivel() {
+		// Si el panel de transición ya existe, simplemente muéstralo
+		if (panelTransicion != null) {
+			panelTransicion.setVisible(true);
+			revalidate();
+			repaint();
+			return;
+		}
+		// Crear un JLabel para el fondo del panel
+		JLabel fondoEntreNivel = new JLabel();
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/pantallaInicial.png"));
+		fondoEntreNivel.setIcon(iconoImagen);
+		fondoEntreNivel.setLayout(null);
+		fondoEntreNivel.setBounds(0, 0, 8192, 625);
+		fondoEntreNivel.setVisible(true);
+
+		// Crear el panel de transición que contendrá el fondo
+		panelTransicion = new JPanel(null);
+		panelTransicion.setPreferredSize(new Dimension(800, 600));
+		panelTransicion.setLayout(null);
+		panelTransicion.add(fondoEntreNivel);
+		panelTransicion.setBounds(0, 0, 800, 600); // Cubre toda el área
+		panelTransicion.setOpaque(false); // Deja que el fondo sea visible si es necesario
+
+		// Agrega el panel de transición a `PanelPantallaPartida`
+		add(panelTransicion, Integer.valueOf(1));
+		revalidate();
+		repaint();
+
+		nextLevel = new JButton();
+		nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100, (ConstantesVistas.PANEL_ALTO / 2) - 150, 165, 68);
+		nextLevel.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStart.png")));
+		transparentarBoton(nextLevel);
+		registrarOyenteBotonNextLevel();
+		panelTransicion.add(botonNextLevel(), 0);
 	}
 
-	public int getLimiteIzquierdo() {
-		return 0;
+	protected JButton botonNextLevel() {
+		nextLevel = new JButton();
+		nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100, (ConstantesVistas.PANEL_ALTO / 2) - 150, 165, 68);
+		nextLevel.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStart.png")));
+		transparentarBoton(nextLevel);
+		registrarOyenteBotonNextLevel();
+
+		return nextLevel;
+	}
+
+	protected void transparentarBoton(JButton boton) {
+		boton.setOpaque(false);
+		boton.setBorderPainted(false);
+		boton.setContentAreaFilled(false);
+	}
+
+	protected void registrarOyenteBotonNextLevel() {
+		nextLevel.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				refrescar();
+				controladorVistas.getJuego().getGeneradorNivel().generarNivel();
+				controladorVistas.accionarInicioJuego(new MarioFactory());
+			}
+		});
+	}
+
+	public void refrescar() {
+		this.removeAll();
 	}
 
 	public JPanel getPanelPartida(){

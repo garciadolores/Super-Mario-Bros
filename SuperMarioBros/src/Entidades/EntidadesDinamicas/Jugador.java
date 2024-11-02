@@ -299,19 +299,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		this.partida = partida;
 	}
 
-	/*
-	 * @Override
-	 * public void setObserver(Observer observerEntidad) {
-	 * // TODO Auto-generated method stub
-	 * throw new
-	 * UnsupportedOperationException("Unimplemented method 'setObserver'");
-	 * }
-	 * 
-	 * /*
-	 * public int getPosicionX() {
-	 * return posicionX;
-	 * }
-	 */
 	public void cambiarEstadoActual(EstadosMario est) {
 		estadoAnterior = estadoActual;
 		estadoActual = est;

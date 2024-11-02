@@ -305,7 +305,8 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	@Override
 	public void golpear(Bandera bandera) {
 		if (jugador.getBounds().intersects(bandera.getBounds())) {
-
+			jugador.getPartida().getJuego().ganarNivel(jugador);
 		}
+
 	}
 }

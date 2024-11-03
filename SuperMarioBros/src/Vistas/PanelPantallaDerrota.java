@@ -17,11 +17,11 @@ import javax.swing.KeyStroke;
 public class PanelPantallaDerrota extends JPanel {
 	
 	private static final long serialVersionUID = 1L;
-	private ControladorDeVistas controlador_vistas;
+	private ControladorDeVistas controladorVistas;
     private JLabel imagenFondo;
 
-    public PanelPantallaDerrota(ControladorDeVistas controlador_vistas) {
-        this.controlador_vistas = controlador_vistas;
+    public PanelPantallaDerrota(ControladorDeVistas controladorVistas) {
+        this.controladorVistas = controladorVistas;
         setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
         setLayout(null);
         agregar_imagen_fondo();

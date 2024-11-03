@@ -162,7 +162,7 @@ public class Partida {
 	public void tick(PanelPantallaPartida panel) {
 		this.panel = panel;
 		
-		if (mover == true) {
+		if (mover == true) {	
 			jugador.tick();
 	
 			// Actualizar los enemigos

@@ -134,8 +134,11 @@ public class Partida {
 		observer.setVisible(true);
 
 		//Controlar desde panel partida!!!
-		panel.agregarEntidadesLogicasPanelPartida(bola);
+		//panel.agregarEntidadesLogicasPanelPartida(bola);
+		//observer.setAlignmentX(jugador.getX());
+		//observer.setLocation(panel.get)
 		panel.add(observer,0);
+
 		panel.revalidate();
 	}
 

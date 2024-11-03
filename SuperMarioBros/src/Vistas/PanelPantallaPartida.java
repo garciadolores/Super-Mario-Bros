@@ -53,7 +53,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private AbstractFactory fabrica;
 	protected JLabel puntos = new JLabel();
 	protected JLabel vidas = new JLabel();
-	protected JLabel monedas = new JLabel();	protected JLabel tiempo = new JLabel();
+	protected JLabel monedas = new JLabel();
+	protected JLabel tiempo = new JLabel();
 
 	private JPanel panelTransicion;
 	private JButton nextLevel;
@@ -102,6 +103,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		etiquetaJugador();
 		etiquetaNivel();
 		etiquetaMonedas();
+		etiquetaTiempo();
 	}
 
 	public void cambiarFabrica(AbstractFactory factory) {
@@ -142,6 +144,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		int nuevaVistaX = Math.max(0, jugadorX - viewport.getWidth() / 2);
 		viewport.setViewPosition(new Point(nuevaVistaX, viewport.getViewPosition().y));
 		panelPantallaPartida.getHorizontalScrollBar().setValue(nuevaVistaX);
+	}
+	//test
+	public JScrollPane posCamara() {
+		return scrollPane;
 	}
 
 	public void etiquetaJugador() {
@@ -267,7 +273,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		tiempo.setFont(new Font(Font.MONOSPACED, Font.BOLD, 24));
 		tiempo.setForeground(Color.WHITE);
 		tiempo.setVisible(true);
-		tiempo.setBounds(150, 10, 200, 50);
+		tiempo.setBounds(600, 10, 200, 50);
 		add(tiempo,0);
 		temporizador.setActivo(true);
 		revalidate();
@@ -305,15 +311,14 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		ObserverEntidades observerEntidad = new ObserverEntidades(entidadLogica);
 		observerEntidad.setEnabled(true);
 		
-		observerEntidad.setAlignmentX(jugador.getPosX());
-		observerEntidad.setLocation(jugador.getPosX(), (int)jugador.getPosY());
+		//observerEntidad.setAlignmentX(jugador.getPosX());
+		//observerEntidad.setLocation(jugador.getPosX(), (int)jugador.getPosY());
 
-		panelPartida.add(observerEntidad, 0);
-		panelPantallaPartida.add(observerEntidad, 0);
-		add(observerEntidad, 0);
-		this.add(observerEntidad,0);
-		scrollPane.add(observerEntidad,0);
-		add(observerEntidad,0);
+		//panelPartida.add(observerEntidad,0);
+		//panelPantallaPartida.add(observerEntidad, 0);
+		//add(observerEntidad, 0);
+		//this.add(observerEntidad,0);
+		//scrollPane.add(observerEntidad,0);
 		
 
 		revalidate();

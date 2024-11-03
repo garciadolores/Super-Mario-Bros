@@ -102,6 +102,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		etiquetaJugador();
 		etiquetaNivel();
 		etiquetaMonedas();
+		etiquetaTiempo();
 	}
 
 	public void cambiarFabrica(AbstractFactory factory) {
@@ -225,17 +226,9 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			monedas.setBounds(580, 20, 200, 50);
 			add(monedas, 0);
 			JLabel iconoMoneda = new JLabel();
-			ImageIcon iconoImagen = new ImageIcon(
-					this.getClass().getResource("/ImagenesEntidades/" + fabrica.toString() + "/PowerUps/Moneda.png")); // Cambia
-																														// la
-																														// ruta
-																														// a
-																														// tu
-																														// imagen
-																														// de
-																														// moneda
+			ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesEntidades/" + fabrica.toString() + "/PowerUps/Moneda.png")); 
 			iconoMoneda.setIcon(iconoImagen);
-			iconoMoneda.setBounds(550, 25, 30, 30); // Ajusta la posición y tamaño del ícono según sea necesario
+			iconoMoneda.setBounds(550, 25, 30, 30); 
 			add(iconoMoneda, 0);
 			revalidate();
 			repaint();
@@ -263,15 +256,21 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	}
 
 	public void etiquetaTiempo(){
-		tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
-		tiempo.setFont(new Font(Font.MONOSPACED, Font.BOLD, 24));
-		tiempo.setForeground(Color.WHITE);
-		tiempo.setVisible(true);
-		tiempo.setBounds(150, 10, 200, 50);
-		add(tiempo,0);
-		temporizador.setActivo(true);
-		revalidate();
-		repaint();
+		try {
+			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
+			tiempo.setFont(pixelFont);
+			tiempo.setForeground(Color.WHITE);
+			tiempo.setVisible(true);
+			tiempo.setBounds(150, 10, 200, 50);
+			add(tiempo,0);
+			temporizador.setActivo(true);
+			revalidate();
+			repaint();
+		} catch (FontFormatException | IOException e) {
+			e.printStackTrace();
+		}
 	}
 
 	public void actualizarTiempo(){

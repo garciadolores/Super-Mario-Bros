@@ -116,7 +116,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
 			jugador.getPartida().enemigoAEliminar(goomba);
 			jugador.setVelY(-5);
-			jugador.sumarPuntos(60);
 		}
 	}
 
@@ -137,7 +136,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 				jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
 				jugador.getPartida().enemigoAEliminar(koopa);
 				jugador.setVelY(-5);
-				jugador.sumarPuntos(90);
 			}
 		}
 	}
@@ -155,7 +153,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
 			jugador.getPartida().enemigoAEliminar(lakitu);
 			jugador.setVelY(-5);
-			jugador.sumarPuntos(60);
 		}
 	}
 
@@ -190,7 +187,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
 			jugador.getPartida().enemigoAEliminar(buzzyBeetle);
 			jugador.setVelY(-5);
-			jugador.sumarPuntos(30);
 		}
 	}
 
@@ -198,7 +194,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto()+1);
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
 
 			jugador.setEnElAire(false);
 		}
@@ -229,7 +225,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(BloqueSolido bloque) {
 		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY(bloque.getPosY() - jugador.getAlto()+1);
+			jugador.setPosY(bloque.getPosY() - jugador.getAlto());
 
 			jugador.setEnElAire(false);
 		}
@@ -254,7 +250,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(LadrilloSolido ladrillo) {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY(ladrillo.getPosY() - jugador.getAlto()+1);
+			jugador.setPosY(ladrillo.getPosY() - jugador.getAlto());
 
 			jugador.setEnElAire(false);
 		}

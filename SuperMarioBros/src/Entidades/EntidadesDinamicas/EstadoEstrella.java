@@ -18,6 +18,7 @@ import Entidades.EntidadesEstaticas.LadrilloSolido;
 import Entidades.EntidadesEstaticas.TuberiaCuerpo;
 import Entidades.EntidadesEstaticas.TuberiaTope;
 import Entidades.EntidadesEstaticas.Vacio;
+import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.ObserverEntidades;
 import java.util.Timer;
@@ -27,6 +28,8 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 
 	private Jugador jugador;
 	private Timer timer;
+	private AbstractFactory fabrica;
+	private boolean jugadorInmune;
 
 	public EstadoEstrella(Jugador jugador) {
 		this.jugador = jugador;
@@ -75,28 +78,40 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	}
 
 	public void setSpriteMoviendoseADerecha() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioDerechaInvencible.gif"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/MarioDerechaInvencible.gif"));
 	}
 
 	public void setSpriteEstaticoDerecha() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencible.gif"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/MarioInvencible.gif"));
 	}
 
 	public void setSpriteMoviendoseAIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioIzquierdaInvencible.gif"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/MarioIzquierdaInvencible.gif"));
 	}
 
 	public void setSpriteEstaticoIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleIzquierdaEstatico.gif"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/MarioInvencibleIzquierdaEstatico.gif"));
 	}
 
 	public void setSpriteSaltando() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoDerecha.gif"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/MarioInvencibleSaltandoDerecha.gif"));
 	}
-
+	
 	@Override
 	public void setSpriteSaltandoIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
 	}
 
 	@Override
@@ -283,7 +298,6 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 			jugador.restarVidas();
 			jugador.restarPuntos(15);
-			jugador.resetearPosicion();
 		}
 	}
 
@@ -293,5 +307,13 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 			jugador.getPartida().getJuego().ganarNivel(jugador);
 		}
 
+	}
+
+	public void jugadorInmune() {
+		jugadorInmune = true;
+	}
+	
+	public void jugadorVulnerable() {
+		jugadorInmune = false;
 	}
 }

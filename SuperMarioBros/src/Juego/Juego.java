@@ -3,6 +3,7 @@ package Juego;
 import java.awt.EventQueue;
 import java.util.List;
 import Comportamiento.GeneradorNivel;
+import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.MarioFactory;
@@ -37,15 +38,14 @@ public class Juego {
 
 	// Operaciones de interfaz ControladorEntreJuegoVista
 
-	public Partida iniciar(AbstractFactory factory) {
+	public Partida iniciar(AbstractFactory factory, Musica musica) {
 		generadorNivel.cambiarFabrica(factory);
 		partidaActual = generadorNivel.generarNivel();
-
+		partidaActual.setFabrica(factory);
+		partidaActual.setMusica(musica);
 		registrarObservers();
 		controladorVistas.mostrarPantallaPartida();
-
 		partidaActual.setJuego(this);
-
 		return partidaActual;
 	}
 

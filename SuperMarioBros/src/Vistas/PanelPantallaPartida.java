@@ -2,7 +2,9 @@ package Vistas;
 
 import Comportamiento.Camara;
 import Comportamiento.KeyInput;
+import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
+import Fabricas.AbstractFactory;
 import Fabricas.MarioFactory;
 import Fabricas.SpiderManFactory;
 import Juego.EntidadJugador;
@@ -39,7 +41,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private Thread thread;
 	private boolean running;
 	private Partida partidaActual;
-
+	private AbstractFactory fabrica;
 	protected JLabel puntos = new JLabel();
 	protected JLabel vidas = new JLabel();
 
@@ -71,6 +73,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 		agregarPanelPartidaConFondoYScroll();
 		start();
+	}
+	
+	public void cambiarFabrica(AbstractFactory factory) {
+		fabrica = factory;
 	}
 
 	public void agregarPanelPartidaConFondoYScroll() {
@@ -167,14 +173,14 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		this.repaint();
 	}
 
-	public void cargarNivel(Partida partida) {
+	public void cargarNivel(Partida partida, Musica musica) {
 		partidaActual = partida;
 		jugador = partidaActual.getJugador();
 		panelPartida = new JPanel();
 		panelPartida.setBounds(0, 0, 800, 600);
 		panelPartida.setVisible(true);
 		if (partidaActual != null) {
-			this.addKeyListener(new KeyInput(partidaActual));
+			this.addKeyListener(new KeyInput(partidaActual, musica));
 		}
 		this.requestFocus();
 		etiquetaPuntos();
@@ -287,7 +293,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 				refrescar();
 				agregarPanelPartidaConFondoYScroll();
 				controladorVistas.getJuego().getGeneradorNivel().generarNivel();
-				controladorVistas.accionarInicioJuego(new MarioFactory());
+				controladorVistas.accionarInicioJuego(fabrica);
 
 				start();
 				revalidate();

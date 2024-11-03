@@ -11,6 +11,7 @@ import javax.swing.JPanel;
 
 import Comportamiento.GeneradorNivel;
 import Comportamiento.KeyInput;
+import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.EntidadDinamica;
 //import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
@@ -41,6 +42,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	protected PanelPantallaPuntaje panelPantallaPuntaje;
 	protected Juego juego;
 	protected TopJugadores topJugadores;
+	protected Musica musica;
 
 	public ControladorVistas(Juego juego) {
 		this.juego = juego;
@@ -48,6 +50,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		panelPantallaPartida = new PanelPantallaPartida(this);
 		panelPantallaModoJuego = new PanelPantallaModoJuego(this);
 		panelPantallaPuntaje = new PanelPantallaPuntaje(this);
+		musica = new Musica();
 		configurarVentana();
 		registrarOyenteVentana();
 
@@ -60,6 +63,10 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		return juego;
 	}
 
+	public PanelPantallaPartida getPanelPantallaPartida() {
+		return panelPantallaPartida;
+	}
+	
 	public void registrarOyenteVentana() {
 
 	}
@@ -122,16 +129,11 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void accionarInicioJuego(AbstractFactory factory) {
-
-		// GeneradorNivel nuevoGen = new GeneradorNivel(factory);
-		// Partida partidaActual = nuevoGen.generarNivel();
-
 		ventana.setContentPane(panelPantallaPartida);
-
-		Partida partidaActual = juego.iniciar(factory);
-		panelPantallaPartida.cargarNivel(partidaActual);
+		Partida partidaActual = juego.iniciar(factory, musica);
+		musica.reproducirMusicaDeFondo();
+		panelPantallaPartida.cargarNivel(partidaActual, musica);
 		panelPantallaPartida.requestFocus();
-
 		refrescar();
 	}
 

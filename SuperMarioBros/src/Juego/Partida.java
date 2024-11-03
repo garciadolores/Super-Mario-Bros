@@ -2,6 +2,8 @@ package Juego;
 
 import java.util.LinkedList;
 import java.util.List;
+
+import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
@@ -27,6 +29,7 @@ public class Partida {
 	protected AbstractFactory fabrica;
 	protected ControladorVistas controladorVistas;
 	protected Juego juego;
+	protected Musica musica;
 
 	public Partida() {
 		powerUps = new LinkedList<PowerUp>();
@@ -40,6 +43,22 @@ public class Partida {
 		controladorVistas.mostrarPowerUp(powerUp); // Controlador maneja la visualización
 	}
 
+	public AbstractFactory getFabrica() {
+		return fabrica;
+	}
+	
+	public void setFabrica(AbstractFactory factory) {
+		fabrica = factory;
+	}
+	
+	public void setMusica(Musica musica) {
+		this.musica = musica;
+	}
+	
+	public Musica getMusica() {
+		return musica;
+	}
+	
 	public void setJuego(Juego juego) {
 		this.juego = juego;
 	}

@@ -23,4 +23,6 @@ public interface ControladorEntreJuegoVista {
 	public void mostrarPantallaEntreNivel();
 
 	public void accionarInicioJuego(AbstractFactory factory);
+
+	public PanelPantallaPartida getPanel();
 }

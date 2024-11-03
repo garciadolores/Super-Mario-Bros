@@ -56,7 +56,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		super(sprite, x, y);
 		this.partida = partida;
 		this.estadoActual = new EstadoMarioNormal(this);
-		vidas = 3;
+		vidas = 1;
 		monedas = 0;
 		puntos = 0;
 		fabricaPerteneciente = factory;
@@ -261,14 +261,22 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	public Observer getObserver() {
 		return observer;
 	}
+	
+	public void resetearVelocidad() {
+		setVelX(0);
+		setVelY(0);
+	}
 
 	public void tick() {
-		setX(getVelocidadX() + getX());
-		setY((int) (getVelocidadY() + getY()));
+		if (getPartida().sePuedeMover() == true) {
+//			System.out.println("velocidad del jugador: "+getVelocidadX());
+			setX(getVelocidadX() + getX());
+			setY((int) (getVelocidadY() + getY()));
 
-		gravedad();
+			gravedad();
 
-		this.observer.actualizar();
+			this.observer.actualizar();
+		}
 	}
 
 	public void setPosX(int pos) {

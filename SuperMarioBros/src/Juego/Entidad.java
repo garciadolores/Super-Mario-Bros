@@ -90,4 +90,9 @@ public abstract class Entidad implements EntidadLogica {
 	public int getAlto() {
 		return alto;
 	}
+
+	public Observer getObserver() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

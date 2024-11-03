@@ -58,7 +58,6 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	public void consumirEstrella(Estrella estrella) {
 		jugador.sumarPuntos(35);
-		toString();
 	}
 
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
@@ -320,7 +319,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	@Override
 	public void golpear(Bandera bandera) {
 		if (jugador.getBounds().intersects(bandera.getBounds())) {
-			jugador.getPartida().getJuego().ganarNivel(jugador);
+			jugador.getPartida().getJuego().ganarNivel(jugador, jugador.getPartida());
 		}
 
 	}

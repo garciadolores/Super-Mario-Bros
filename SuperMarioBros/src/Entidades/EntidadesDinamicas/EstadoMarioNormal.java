@@ -105,10 +105,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void recibirDanio(Goomba goomba) {
 		if (!jugador.getEnElAire()) {
 			if (jugador.getBounds().intersects(goomba.getBounds()) && !jugadorInmune) {
-				jugador.morir();
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
+				if (jugador.getVidas() == 0);
+					jugador.getPartida().getJuego().perderJuego();
 			}
 		}
 		if (jugador.getBounds().intersects(goomba.getBounds()) && jugador.getEnElAire()) {
@@ -122,7 +123,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void recibirDanio(KoopaTroopa koopa) {
 		if (!jugador.getEnElAire()) {
 			if (jugador.getBounds().intersects(koopa.getBounds()) && !jugadorInmune) {
-				jugador.morir();
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
@@ -144,7 +144,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void recibirDanio(Lakitu lakitu) {
 		if (!jugador.getEnElAire()) {
 			if (jugador.getBounds().intersects(lakitu.getBounds()) && !jugadorInmune) {
-				jugador.morir();
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
@@ -160,8 +159,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(PiranhaPlant plant) {
 		if (jugador.getBounds().intersects(plant.getBounds())) {
-			// Mario muere
-			jugador.morir();
 			jugador.restarPuntos(30);
 			jugador.morir();
 			jugador.restarVidas();
@@ -171,8 +168,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(Spiny spiny) {
 		if (jugador.getBounds().intersects(spiny.getBounds())) {
-			// Mario muere
-			jugador.morir();
 			jugador.restarPuntos(30);
 			jugador.morir();
 			jugador.restarVidas();
@@ -183,7 +178,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
 		if (!jugador.getEnElAire()) {
 			if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && !jugadorInmune) {
-				jugador.morir();
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
@@ -340,7 +334,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void golpear(Bandera bandera) {
 		if (jugador.getBounds().intersects(bandera.getBounds())) {
-			jugador.getPartida().getJuego().ganarNivel(jugador);
+			jugador.getPartida().getJuego().ganarNivel(jugador, jugador.getPartida());
 		}
 
 	}

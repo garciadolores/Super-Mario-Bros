@@ -2,6 +2,8 @@ package Juego;
 
 import java.awt.EventQueue;
 import java.util.List;
+import java.util.Timer;
+
 import Comportamiento.GeneradorNivel;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
@@ -10,27 +12,36 @@ import Fabricas.MarioFactory;
 import Vistas.ControladorEntreJuegoVista;
 import Vistas.ControladorVistas;
 import Vistas.Observer;
+import Vistas.ObserverEntidades;
 import Vistas.ObserverJugador;
 
 public class Juego {
 
 	protected ControladorEntreJuegoVista controladorVistas;
 	protected GeneradorNivel generadorNivel;
-	protected MarioFactory fabrica;
+	protected AbstractFactory fabrica;
 	protected Partida partidaActual;
 	protected ObserverJugador observerJ;
-	// protected int numeroNivelActual = 1;
+	protected int numeroNivelActual = 1;
+	protected Timer timerGlobal;
 
 	public Juego() {
 		fabrica = new MarioFactory();
 		generadorNivel = new GeneradorNivel(fabrica, "/Juego/nivelMario-1.txt");
 	}
 
+	public AbstractFactory getFactory() {
+		return fabrica;
+	}
+	
 	public GeneradorNivel getGeneradorNivel() {
 		return generadorNivel;
 	}
 
-	// Operaciones para launcher
+	public void perderJuego() {
+		partidaActual.getMusica().detenerMusicaDeFondo();
+		controladorVistas.mostrarPantallaFinJuego();
+	}
 
 	public void setControladorVistas(ControladorEntreJuegoVista controladorVistas) {
 		this.controladorVistas = controladorVistas;
@@ -48,12 +59,33 @@ public class Juego {
 		partidaActual.setJuego(this);
 		return partidaActual;
 	}
+	
+	public Partida getPartida() {
+		return partidaActual;
+	}
 
 	protected void registrarObservers() {
 		registrarObserverJugador(partidaActual.getJugador());
 		registrarObserversParaEntidades(partidaActual.getPowerUps());
 		registrarObserversParaEntidades(partidaActual.getBloques());
 		registrarObserversParaEntidades(partidaActual.getEnemigos());
+	}
+	
+	public void eliminarObservers() {
+		//eliminarObserverJugador(partidaActual.getJugador());
+		eliminarObserverEntidades(partidaActual.getPowerUps());
+		eliminarObserverEntidades(partidaActual.getBloques());
+		eliminarObserverEntidades(partidaActual.getEnemigos());
+	}
+	
+	protected void eliminarObserverEntidades(List<? extends Entidad> entidades) {
+		for (Entidad entidad : entidades) {
+			controladorVistas.getPanel().eliminarObserver((ObserverEntidades) entidad.getObserver());
+		}
+	}
+	
+	protected void eliminarObserverJugador(Jugador jugador) {
+		//controladorVistas.getPanel().eliminarObserver(jugador.getObserver());
 	}
 
 	protected void registrarObserverJugador(Jugador jugador) {
@@ -67,18 +99,27 @@ public class Juego {
 			entidad.registrarObserver(observer);
 		}
 	}
+	
+	public int getNumeroNivel() {
+		return numeroNivelActual;
+	}
 
 	// Generar niveles
-	public void ganarNivel(Jugador jugador) {
-
-		// si esta en el nivel 1
+	public void ganarNivel(Jugador jugador, Partida partida) {
+		
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
+			numeroNivelActual = 2;
 			controladorVistas.mostrarPantallaEntreNivel();
+			partidaActual.setMover(false);
+			partidaActual.limpiarEntidades();
 			generadorNivel.setRutaArchivo("/Juego/nivelMario-2.txt");
 			registrarObservers();
 
 		} else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {
+			numeroNivelActual = 3;
 			controladorVistas.mostrarPantallaEntreNivel();
+			partidaActual.setMover(false);
+			partidaActual.limpiarEntidades();
 			generadorNivel.setRutaArchivo("/Juego/nivelMario-3.txt");
 			registrarObservers();
 
@@ -86,28 +127,8 @@ public class Juego {
 			controladorVistas.mostrarPantallaEntreNivel();
 
 		}
-		controladorVistas.accionarInicioJuego(fabrica);
+		//controladorVistas.accionarInicioJuego(fabrica);
 	}
-
-	// // Generar niveles
-	// public void ganarNivel(Jugador jugador) {
-	// if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
-	// controladorVistas.mostrarPantallaEntreNivel();
-	// generadorNivel.setRutaArchivo("/Juego/nivelMario-2.txt");
-	// } else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt"))
-	// {
-	// controladorVistas.mostrarPantallaEntreNivel();
-	// generadorNivel.setRutaArchivo("/Juego/nivelMario-3.txt");
-	// } else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-3.txt"))
-	// {
-	// controladorVistas.mostrarPantallaGanarJuego();
-	// return; // Detenemos la secuencia de niveles al finalizar el juego
-	// }
-
-	// // Volver a cargar el nivel después de la pantalla de transición
-	// controladorVistas.accionarInicioJuego(fabrica);
-	// }
-
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {

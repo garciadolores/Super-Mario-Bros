@@ -267,7 +267,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	protected JButton botonNextLevel() {
 		nextLevel = new JButton();
-		nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100, (ConstantesVistas.PANEL_ALTO / 2) - 150, 165, 68);
+		nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 185, (ConstantesVistas.PANEL_ALTO / 2) - 70, 375,
+				100);
 		nextLevel.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonNextLevel.png")));
 		transparentarBoton(nextLevel);
 		registrarOyenteBotonNextLevel();

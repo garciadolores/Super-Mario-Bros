@@ -10,6 +10,9 @@ import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.Sprite;
 import Juego.Entidad;
+import Vistas.Observer;
+import Vistas.ObserverEntidades;
+
 import java.awt.Rectangle;
 
 public abstract class EntidadEstatica extends Entidad {
@@ -83,5 +86,7 @@ public abstract class EntidadEstatica extends Entidad {
 	public abstract void tocar(PiranhaPlant plant);
 
 	public abstract void tocar(Spiny spiny);
+
+	public abstract Observer getObserver();
 
 }

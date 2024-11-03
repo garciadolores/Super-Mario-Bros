@@ -26,11 +26,6 @@ public class PiranhaPlant extends Enemigo implements Visitor{
 		atravieza = true;
 	}
 
-	@Override
-	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/PiranhaPlant.png");
-	}
-
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
 	}

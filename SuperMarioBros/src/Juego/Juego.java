@@ -114,6 +114,8 @@ public class Juego {
 			partidaActual.limpiarEntidades();
 			generadorNivel.setRutaArchivo("/Juego/nivelMario-2.txt");
 			registrarObservers();
+			//jugador.setVelX(1);
+			//jugador.setVelY(1);
 
 		} else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {
 			numeroNivelActual = 3;

@@ -2,6 +2,8 @@ package Juego;
 
 import java.util.LinkedList;
 import java.util.List;
+
+import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
@@ -27,11 +29,17 @@ public class Partida {
 	protected AbstractFactory fabrica;
 	protected ControladorVistas controladorVistas;
 	protected Juego juego;
+	protected Musica musica;
+	protected boolean mover;
 
 	public Partida() {
 		powerUps = new LinkedList<PowerUp>();
 		bloques = new LinkedList<EntidadEstatica>();
 		enemigos = new LinkedList<Enemigo>();
+	}
+	
+	public void setPanelPantallaPartida(PanelPantallaPartida panel) {
+		this.panel = panel;
 	}
 
 	public void notificarPowerUpLiberado(BloqueDePregunta bloque) {
@@ -40,6 +48,36 @@ public class Partida {
 		controladorVistas.mostrarPowerUp(powerUp); // Controlador maneja la visualización
 	}
 
+	public AbstractFactory getFabrica() {
+		return fabrica;
+	}
+	
+	public void eliminarEntidades() {
+		for (Enemigo enemigo: enemigos) {
+			panel.eliminarObserver((ObserverEntidades) enemigo.getObserver());
+		}
+		
+		for (PowerUp power : powerUps) {
+			panel.eliminarObserver((ObserverEntidades) power.getObserver());
+		}
+		
+		for (EntidadEstatica bloque : bloques) {
+			panel.eliminarObserver((ObserverEntidades) bloque.getObserver());
+		}
+	}
+	
+	public void setFabrica(AbstractFactory factory) {
+		fabrica = factory;
+	}
+	
+	public void setMusica(Musica musica) {
+		this.musica = musica;
+	}
+	
+	public Musica getMusica() {
+		return musica;
+	}
+	
 	public void setJuego(Juego juego) {
 		this.juego = juego;
 	}
@@ -87,42 +125,59 @@ public class Partida {
 	public PanelPantallaPartida getPanel() {
 		return panel;
 	}
+	
+	public void setMover(boolean valor) {
+		mover = valor;
+	}
+	
+	public boolean sePuedeMover() {
+		return mover;
+	}
 
 	// Actualiza el estado del juego en cada ciclo
 	public void tick(PanelPantallaPartida panel) {
 		this.panel = panel;
-		// Actualizar el jugador
-		jugador.tick();
-
-		// Actualizar los enemigos
-		for (Enemigo enemigo : enemigos) {
-			enemigo.tick(); // Pasar el panel a tick() de los enemigos
+		
+		if (mover == true) {
+			jugador.tick();
+	
+			// Actualizar los enemigos
+			for (Enemigo enemigo : enemigos) {
+				enemigo.tick(); // Pasar el panel a tick() de los enemigos
+			}
+			if (enemigoEncolado != null) {
+				agregarEnemigo(enemigoEncolado);
+				ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
+				enemigoEncolado.setObserver(observerEntidades);
+				observerEntidades.setVisible(true);
+				panel.agregarEntidadesLogicas(enemigoEncolado);
+				// con esta linea de codigo aparece el spini
+				panel.add(observerEntidades, 1);
+				///////////////////////////////////////////
+				enemigoEncolado = null;
+			}
+	
+			if (bloqueARemover != null) {
+				getBloques().remove(bloqueARemover);
+				bloqueARemover = null;
+			}
+	
+			// Chequeo de colisiones
+			detectarColisionesEstaticas();
+			detectarColisionesPowerUp();
+			detectarColisionesEnemigos();
+			detectarColisionesEnemigosBloques();
+	
+			panel.actualizarPuntos();
 		}
-		if (enemigoEncolado != null) {
-			agregarEnemigo(enemigoEncolado);
-			ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
-			enemigoEncolado.setObserver(observerEntidades);
-			observerEntidades.setVisible(true);
-			panel.agregarEntidadesLogicas(enemigoEncolado);
-			// con esta linea de codigo aparece el spini
-			panel.add(observerEntidades, 1);
-			///////////////////////////////////////////
-			enemigoEncolado = null;
-		}
 
-		if (bloqueARemover != null) {
-			getBloques().remove(bloqueARemover);
-			bloqueARemover = null;
-		}
-
-		// Chequeo de colisiones
-		detectarColisionesEstaticas();
-		detectarColisionesPowerUp();
-		detectarColisionesEnemigos();
-		detectarColisionesEnemigosBloques();
-
-		panel.actualizarPuntos();
-
+	}
+	
+	public void limpiarEntidades() {
+		eliminarEntidades();
+		enemigos.clear();
+		bloques.clear();
+		powerUps.clear();
 	}
 
 	public synchronized void detectarColisionesEstaticas() {
@@ -142,6 +197,7 @@ public class Partida {
 				panel.eliminarObserver((ObserverEntidades) power.getObserver());
 				panel.actualizarPuntos();
 				panel.actualizarVidas();
+				panel.actualizarMonedas();
 			}
 		}
 
@@ -155,6 +211,8 @@ public class Partida {
 		for (Enemigo enemigo : enemigos) {
 			if (jugador.getBounds().intersects(enemigo.getBounds()))
 				enemigo.visitar(jugador);
+				panel.actualizarPuntos();
+				panel.actualizarVidas();
 		}
 
 		if (enemigoEliminado != null) {

@@ -25,11 +25,6 @@ public class Goomba extends Enemigo implements Visitor{
 		fabrica = factory;
 	}
 
-	@Override
-	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Goomba.png");
-	}
-
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
 	}

@@ -11,6 +11,7 @@ import javax.swing.JPanel;
 
 import Comportamiento.GeneradorNivel;
 import Comportamiento.KeyInput;
+import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.EntidadDinamica;
 //import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
@@ -39,15 +40,20 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	protected PanelPantallaPartida panelPantallaPartida;
 	protected PanelPantallaModoJuego panelPantallaModoJuego;
 	protected PanelPantallaPuntaje panelPantallaPuntaje;
+	protected PanelPantallaDerrota panelPantallaDerrota;
 	protected Juego juego;
 	protected TopJugadores topJugadores;
+	protected Musica musica;
+	protected Partida partidaActual;
 
 	public ControladorVistas(Juego juego) {
 		this.juego = juego;
 		panelPantallaPrincipal = new PanelPantallaPrincipal(this);
-		panelPantallaPartida = new PanelPantallaPartida(this);
+		panelPantallaPartida = new PanelPantallaPartida(this, juego.getFactory());
 		panelPantallaModoJuego = new PanelPantallaModoJuego(this);
 		panelPantallaPuntaje = new PanelPantallaPuntaje(this);
+		panelPantallaDerrota = new PanelPantallaDerrota(this);
+		musica = new Musica();
 		configurarVentana();
 		registrarOyenteVentana();
 
@@ -60,8 +66,12 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		return juego;
 	}
 
+	public PanelPantallaPartida getPanelPantallaPartida() {
+		return panelPantallaPartida;
+	}
+	
 	public void registrarOyenteVentana() {
-
+		
 	}
 
 	public void configurarVentana() {
@@ -84,11 +94,16 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 			}
 		});
 	}
+	
+	public PanelPantallaPartida getPanel() {
+		return panelPantallaPartida;
+	}
 
 	@Override
 	public void mostrarPantallaFinJuego() {
-		// TODO Auto-generated method stub
-
+		ventana.setContentPane(panelPantallaDerrota);
+		panelPantallaDerrota.requestFocus();
+		refrescar();
 	}
 
 	@Override
@@ -115,23 +130,16 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	public void mostrarPantallaEntreNivel() {
 		panelPantallaPartida.refrescar();
 		panelPantallaPartida.mostrarImagenEntreNivel();
-		// En la pantalla entre nivel debo poner un boton para continuar
-		// Al tocar dicho boton se debe borrar todo el nivel anterior y crear el nuevo
-
 	}
 
 	@Override
 	public void accionarInicioJuego(AbstractFactory factory) {
-
-		// GeneradorNivel nuevoGen = new GeneradorNivel(factory);
-		// Partida partidaActual = nuevoGen.generarNivel();
-
 		ventana.setContentPane(panelPantallaPartida);
-
-		Partida partidaActual = juego.iniciar(factory);
-		panelPantallaPartida.cargarNivel(partidaActual);
+		partidaActual = juego.iniciar(factory, musica);
+		musica.reproducirMusicaDeFondo();
+		panelPantallaPartida.cargarNivel(partidaActual, musica);
+		partidaActual.setMover(true);
 		panelPantallaPartida.requestFocus();
-
 		refrescar();
 	}
 

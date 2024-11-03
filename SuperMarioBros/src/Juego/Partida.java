@@ -112,7 +112,7 @@ public class Partida {
 		detectarColisionesEnemigos();
 		detectarColisionesEnemigosBloques();
 		
-		panel.actualizarPuntos();
+		panel.actualizarPuntos();		
 
 	}
 

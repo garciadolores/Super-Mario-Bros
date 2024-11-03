@@ -75,7 +75,6 @@ public class BloqueDePregunta extends EntidadEstatica {
 			powerUp.subir();
 			// powerUp.setY(posicionY - 32);
 			// powerUp.subir();
-			System.out.println("llegue");
 			// powerUp.activarMovimiento(); // Opcional: método para hacer que el power-up
 			// suba o se mueva
 		}

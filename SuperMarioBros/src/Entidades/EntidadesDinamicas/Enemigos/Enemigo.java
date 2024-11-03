@@ -9,8 +9,6 @@ import Juego.Partida;
 import Vistas.Observer;
 import Vistas.ObserverEntidades;
 
-import java.awt.Rectangle;
-
 public abstract class Enemigo extends EntidadDinamica {
 
 	protected int velocidadX;

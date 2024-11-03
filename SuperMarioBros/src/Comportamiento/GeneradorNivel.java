@@ -17,21 +17,46 @@ import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
 public class GeneradorNivel {
 	protected AbstractFactory fabrica;
 	public static final int TAMANIO_BLOQUE = 32; // Tamaño de cada bloque (32x32 píxeles, por ejemplo)
-	static String rutaArchivo = "/Juego/nivelMario.txt";
+	// public int contador = 1;
+	public String rutaArchivo;
 
-	public GeneradorNivel(AbstractFactory fabrica) {
+	public GeneradorNivel(AbstractFactory fabrica, String rutaArch) {
 		this.fabrica = fabrica;
+		// contador = cont;
+		rutaArchivo = rutaArch;
 	}
 
 	public void cambiarFabrica(AbstractFactory fabrica) {
 		this.fabrica = fabrica;
 	}
 
+	// public String linkRutaArchivo(int numeroDeRuta) {
+	// return "/Juego/nivelMario-" + numeroDeRuta + ".txt";
+	// }
+
+	public String getRutaArchivo() {
+		return rutaArchivo;
+	}
+
+	public void setRutaArchivo(String rutaArch) {
+		rutaArchivo = rutaArch;
+	}
+
+	// public void setContador(int cont) {
+	// contador = cont;
+	// }
+
+	// public int getContador() {
+	// return contador;
+	// }
+
 	public Partida generarNivel() {
 		Partida partidaActual = new Partida();
-		try (InputStream is = getClass().getResourceAsStream(rutaArchivo);
-				BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
 
+		// try (InputStream is =
+		// getClass().getResourceAsStream(linkRutaArchivo(getContador()));
+		try (InputStream is = getClass().getResourceAsStream(getRutaArchivo());
+				BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
 			String linea;
 			int fila = 0; // Controla la fila en la que estamos
 
@@ -64,6 +89,9 @@ public class GeneradorNivel {
 							break;
 						case 'V':
 							crearVacio(x, y, partidaActual);
+							break;
+						case 'F':
+							crearBandera(x, y, partidaActual);
 							break;
 
 						// enemigos
@@ -217,4 +245,7 @@ public class GeneradorNivel {
 		partida.getBloques().addLast(fabrica.crearBloqueDePregunta(x, y, partida, powerUp));
 	}
 
+	public void crearBandera(int x, int y, Partida partida) {
+		partida.getBloques().addLast(fabrica.crearBandera(x, y, partida));
+	}
 }

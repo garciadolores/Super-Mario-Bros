@@ -9,13 +9,14 @@ import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
 
-public class KoopaTroopa extends Enemigo implements Visitor{
+public class KoopaTroopa extends Enemigo implements Visitor {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
 	protected EstadosKoopaTroopa estado;
 	protected boolean activo = true;
+	protected int golpes;
 
 	public KoopaTroopa(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -23,7 +24,7 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 		posicionY = y;
 		fabrica = factory;
 		this.estado = new EstadoKPNormal(this);
-
+		golpes = 1;
 	}
 
 	public interface EstadosKoopaTroopa {
@@ -37,11 +38,11 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
 	}
-	
+
 	public boolean estaActivo() {
 		return activo;
 	}
-	
+
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -65,14 +66,17 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 		return observer;
 	}
 
-	/*@Override
-	public void cambiarDireccion() {
-		
-	}*/
-
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
+	}
+
+	public void agregarGolpes(){
+		golpes++;
+	}
+
+	public int getGolpes(){
+		return golpes;
 	}
 
 	public void tick() {

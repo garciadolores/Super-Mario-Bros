@@ -13,6 +13,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import Fabricas.MarioFactory;
+import Fabricas.SpiderManFactory;
 
 public class PanelPantallaModoJuego extends JPanel{
 	private ControladorDeVistas controladorVistas;
@@ -61,6 +62,8 @@ public class PanelPantallaModoJuego extends JPanel{
 	protected void registrarOyenteBotonJuegoMario() {
 		botonJuegoMario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				controladorVistas.getPanelPantallaPartida().cambiarFabrica(new MarioFactory());
+				controladorVistas.getPanelPantallaPartida().agregarPanelPartidaConFondoYScroll();
 				controladorVistas.accionarInicioJuego(new MarioFactory());
 			}
 		});
@@ -77,7 +80,9 @@ public class PanelPantallaModoJuego extends JPanel{
 	protected void registrarOyenteBotonJuegoSpiderMan() {
 		botonJuegoSpiderMan.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+				controladorVistas.getPanelPantallaPartida().cambiarFabrica(new SpiderManFactory());
+				controladorVistas.getPanelPantallaPartida().agregarPanelPartidaConFondoYScroll();
+				controladorVistas.accionarInicioJuego(new SpiderManFactory());
 			}
 		});
 		botonJuegoSpiderMan.addMouseListener(new MouseAdapter() {

@@ -22,7 +22,7 @@ public class BloqueDePregunta extends EntidadEstatica {
 	protected AbstractFactory fabrica;
 	protected boolean golpeado = false;
 	protected PowerUp powerUp;
-	// protected Partida partida;
+	protected boolean activo = true;
 
 	public BloqueDePregunta(Sprite sprite, int x, int y, AbstractFactory factory, PowerUp powerUp) {
 		super(sprite, x, y);
@@ -70,13 +70,10 @@ public class BloqueDePregunta extends EntidadEstatica {
 	}
 
 	public void liberarPowerUp() {
-		if (!golpeado) { // Solo lo libera si no ha sido golpeado previamente
+		if (!golpeado) {
 			golpeado = true;
 			powerUp.subir();
-			// powerUp.setY(posicionY - 32);
-			// powerUp.subir();
-			// powerUp.activarMovimiento(); // Opcional: método para hacer que el power-up
-			// suba o se mueva
+			desactivar();
 		}
 	}
 
@@ -84,14 +81,6 @@ public class BloqueDePregunta extends EntidadEstatica {
 	public void visitar(Jugador jugador) {
 		jugador.golpear(this);
 	}
-
-	/*
-	 * public void visitar(Jugador jugador) {
-	 * if (!golpeado) {
-	 * liberarPowerUp(); // Método para hacer que el power-up salga
-	 * }
-	 * }
-	 */
 
 	@Override
 	public void tocar(BuzzyBeetle buzzyBeetle) {
@@ -163,4 +152,13 @@ public class BloqueDePregunta extends EntidadEstatica {
 		}
 	}
 
+	public void desactivar() {
+		activo = false;
+		sprite = new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePreguntaApagado.png");
+		this.observer.actualizar();
+	}
+
+	public boolean estaActivo() {
+		return activo;
+	}
 }

@@ -29,11 +29,6 @@ public class Spiny extends Enemigo implements Visitor{
 		velocidadX = 0;
 		recienCreado = true;
 	}
-
-	@Override
-	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Spiny.png");
-	}
 	
 	public void setEstaActivo(boolean esta) {
 		activo = esta;

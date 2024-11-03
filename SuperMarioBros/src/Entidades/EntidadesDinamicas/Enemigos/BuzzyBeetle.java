@@ -23,11 +23,6 @@ public class BuzzyBeetle extends Enemigo implements Visitor{
 		fabrica = factory;
 	}
 
-	@Override
-	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/BuzzyBeetle.png");
-	}
-
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
 	}

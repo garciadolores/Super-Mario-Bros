@@ -26,7 +26,7 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public Jugador crearJugador(int x, int y, Partida partida) {
-		return new Jugador(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioDerecha.png"), x, y, partida);
+		return new Jugador(new Sprite("/ImagenesEntidades/Mario/Estados/Normal/MarioDerecha.png"), x, y, partida, new MarioFactory());
 	}
 
 	@Override
@@ -36,8 +36,7 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida, PowerUp powerUp) {
-		return new BloqueDePregunta(new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePregunta.png"), x, y, this,
-				powerUp);
+		return new BloqueDePregunta(new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePregunta.png"), x, y, this, powerUp);
 	}
 
 	@Override
@@ -91,22 +90,22 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public PiranhaPlant crearPiranhaPlant(int x, int y, Partida partida) {
-		return new PiranhaPlant(new Sprite("/ImagenesEntidades/Mario/Enemigos/PiranhaPlant.png"), x, y, partida, this);
+		return new PiranhaPlant(new Sprite("/ImagenesEntidades/Mario/Enemigos/PiranhaPlant.gif"), x, y, partida, this);
 	}
 
 	@Override
 	public BuzzyBeetle crearBuzzyBeetle(int x, int y, Partida partida) {
-		return new BuzzyBeetle(new Sprite("/ImagenesEntidades/Mario/Enemigos/BuzzyBeetle.png"), x, y, partida, this);
+		return new BuzzyBeetle(new Sprite("/ImagenesEntidades/Mario/Enemigos/BuzzyBeetle.gif"), x, y, partida, this);
 	}
 
 	@Override
 	public Spiny crearSpiny(int x, int y, Partida partida) {
-		return new Spiny(new Sprite("/ImagenesEntidades/Mario/Enemigos/Spiny.png"), x, y, partida, this);
+		return new Spiny(new Sprite("/ImagenesEntidades/Mario/Enemigos/Spiny.gif"), x, y, partida, this);
 	}
 
 	@Override
 	public Lakitu crearLakitu(int x, int y, Partida partida) {
-		return new Lakitu(new Sprite("/ImagenesEntidades/Mario/Enemigos/Lakitu.png"), x, y, partida, this);
+		return new Lakitu(new Sprite("/ImagenesEntidades/Mario/Enemigos/Lakitu.gif"), x, y, partida, this);
 	}
 
 	@Override
@@ -116,7 +115,7 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public Goomba crearGoomba(int x, int y, Partida partida) {
-		return new Goomba(new Sprite("/ImagenesEntidades/Mario/Enemigos/Goomba.png"), x, y, partida, this);
+		return new Goomba(new Sprite("/ImagenesEntidades/Mario/Enemigos/Goomba.gif"), x, y, partida, this);
 	}
 
 	public String toString() {

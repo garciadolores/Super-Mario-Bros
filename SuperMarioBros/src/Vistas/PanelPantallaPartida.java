@@ -5,8 +5,6 @@ import Comportamiento.KeyInput;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
-import Fabricas.MarioFactory;
-import Fabricas.SpiderManFactory;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
@@ -17,11 +15,8 @@ import java.awt.FontFormatException;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.LinkedList;
-
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -29,8 +24,6 @@ import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JViewport;
-
-import org.w3c.dom.events.MouseEvent;
 
 public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private static final long serialVersionUID = 1L;
@@ -387,7 +380,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 				//controladorVistas.getJuego().getGeneradorNivel().generarNivel();
 				controladorVistas.accionarInicioJuego(fabrica);
 				
-				start();
+				//start();
 				revalidate();
 				repaint();
 			}

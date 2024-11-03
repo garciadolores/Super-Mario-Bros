@@ -1,5 +1,6 @@
 package Entidades.EntidadesDinamicas;
 
+import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
 import Entidades.EntidadesDinamicas.Enemigos.Goomba;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
@@ -27,8 +28,6 @@ import java.awt.Rectangle;
 import java.io.Serializable;
 import java.util.Timer;
 import java.util.TimerTask;
-
-import Comportamiento.Musica;
 
 public class Jugador extends EntidadDinamica implements EntidadJugador, Serializable {
 
@@ -269,7 +268,6 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 
 	public void tick() {
 		if (getPartida().sePuedeMover() == true) {
-//			System.out.println("velocidad del jugador: "+getVelocidadX());
 			setX(getVelocidadX() + getX());
 			setY((int) (getVelocidadY() + getY()));
 

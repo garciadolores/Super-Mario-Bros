@@ -43,12 +43,15 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private Thread thread;
 	private boolean running;
 	private Partida partidaActual;
+
 	protected JLabel puntos = new JLabel();
 	protected JLabel vidas = new JLabel();
 	protected JLabel tiempo = new JLabel();
 
 	private JPanel panelTransicion;
 	private JButton nextLevel;
+
+	protected PanelPantallaPartida panel = this;
 
 	public PanelPantallaPartida(ControladorDeVistas controladorVistas) {
 		this.controladorVistas = controladorVistas;
@@ -228,7 +231,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		etiquetaTiempo();
 	}
 
-	private synchronized void start() {
+	public synchronized void start() {
 		thread = new Thread(this);
 		thread.start();
 
@@ -288,15 +291,11 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	public void mostrarImagenEntreNivel() {
 		// Si el panel de transición ya existe, simplemente muéstralo
-		if (panelTransicion != null) {
-			panelTransicion.setVisible(true);
-			revalidate();
-			repaint();
-			return;
-		}
+
 		// Crear un JLabel para el fondo del panel
 		JLabel fondoEntreNivel = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/pantallaInicial.png"));
+		ImageIcon iconoImagen = new ImageIcon(
+				this.getClass().getResource("/ImagenesVentanas/pantallaEntreNiveles.png"));
 		fondoEntreNivel.setIcon(iconoImagen);
 		fondoEntreNivel.setLayout(null);
 		fondoEntreNivel.setBounds(0, 0, 8192, 625);
@@ -315,18 +314,13 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		revalidate();
 		repaint();
 
-		nextLevel = new JButton();
-		nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100, (ConstantesVistas.PANEL_ALTO / 2) - 150, 165, 68);
-		nextLevel.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStart.png")));
-		transparentarBoton(nextLevel);
-		registrarOyenteBotonNextLevel();
 		panelTransicion.add(botonNextLevel(), 0);
 	}
 
 	protected JButton botonNextLevel() {
 		nextLevel = new JButton();
 		nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100, (ConstantesVistas.PANEL_ALTO / 2) - 150, 165, 68);
-		nextLevel.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStart.png")));
+		nextLevel.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonNextLevel.png")));
 		transparentarBoton(nextLevel);
 		registrarOyenteBotonNextLevel();
 
@@ -343,8 +337,13 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		nextLevel.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				refrescar();
+				agregarPanelPartidaConFondoYScroll();
 				controladorVistas.getJuego().getGeneradorNivel().generarNivel();
 				controladorVistas.accionarInicioJuego(new MarioFactory());
+
+				start();
+				revalidate();
+				repaint();
 			}
 		});
 	}

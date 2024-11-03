@@ -2,6 +2,7 @@ package Vistas;
 
 import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
+import Fabricas.AbstractFactory;
 import Juego.Entidad;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
@@ -20,4 +21,6 @@ public interface ControladorEntreJuegoVista {
 	public void mostrarPantallaGanarJuego();
 
 	public void mostrarPantallaEntreNivel();
+
+	public void accionarInicioJuego(AbstractFactory factory);
 }

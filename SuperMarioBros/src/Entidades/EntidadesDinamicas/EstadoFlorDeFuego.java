@@ -6,12 +6,6 @@ import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
 import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
-import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
-import Entidades.EntidadesDinamicas.Enemigos.Goomba;
-import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
-import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
-import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
-import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.ChampinonVerde;
 import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
@@ -24,14 +18,7 @@ import Entidades.EntidadesEstaticas.TuberiaCuerpo;
 import Entidades.EntidadesEstaticas.TuberiaTope;
 import Entidades.EntidadesEstaticas.Vacio;
 import Entidades.EntidadesEstaticas.Bandera;
-import Entidades.EntidadesEstaticas.BloqueDePregunta;
-import Entidades.EntidadesEstaticas.BloqueSolido;
-import Entidades.EntidadesEstaticas.LadrilloSolido;
-import Entidades.EntidadesEstaticas.TuberiaCuerpo;
-import Entidades.EntidadesEstaticas.TuberiaTope;
-import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.Sprite;
-import Vistas.ObserverEntidades;
 import Vistas.ObserverEntidades;
 
 public class EstadoFlorDeFuego implements Jugador.EstadosMario {
@@ -43,6 +30,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		this.jugador = jugador;
 		jugador.cambiarAlto(59);
 		jugador.cambiarAncho(36);
+		jugador.getObserver().actualizar();
 	}
 
 	@Override
@@ -159,8 +147,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	public void golpear(LadrilloSolido ladrillo) {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto());
-
+			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto()+2);
 			jugador.setEnElAire(false);
 		}
 
@@ -171,10 +158,12 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
 			jugador.setPosX(ladrillo.getPosX() - jugador.getAncho());
+			jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
 			jugador.setPosX(ladrillo.getPosX() + jugador.getAncho());
+			jugador.setVelX(0);
 		}
 	}
 
@@ -182,8 +171,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	public void golpear(TuberiaCuerpo tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
-
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto()+2);
 			jugador.setEnElAire(false);
 		}
 
@@ -194,10 +182,12 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
 			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
+			jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
 			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
+			jugador.setVelX(0);
 		}
 	}
 
@@ -205,8 +195,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	public void golpear(TuberiaTope tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
-
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto()+2);
 			jugador.setEnElAire(false);
 		}
 
@@ -217,10 +206,12 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
 			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
+			jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
 			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
+			jugador.setVelX(0);
 		}
 	}
 
@@ -245,7 +236,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 		if (jugador.getBounds().intersects(goomba.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
-			jugador.getPartida().agregarEnemigoAEliminar(goomba);
+			jugador.getPartida().enemigoAEliminar(goomba);
 		}
 	}
 
@@ -260,7 +251,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 		if (jugador.getBounds().intersects(koopa.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
-			jugador.getPartida().agregarEnemigoAEliminar(koopa);
+			jugador.getPartida().enemigoAEliminar(koopa);
 		}
 	}
 
@@ -275,7 +266,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 		if (jugador.getBounds().intersects(lakitu.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
-			jugador.getPartida().agregarEnemigoAEliminar(lakitu);
+			jugador.getPartida().enemigoAEliminar(lakitu);
 		}
 	}
 
@@ -304,12 +295,15 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 		if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
-			jugador.getPartida().agregarEnemigoAEliminar(buzzyBeetle);
+			jugador.getPartida().enemigoAEliminar(buzzyBeetle);
 		}
 	}
 
 	@Override
 	public void golpear(Bandera bandera) {
+		if (jugador.getBounds().intersects(bandera.getBounds())) {
+			jugador.getPartida().getJuego().ganarNivel(jugador);
+		}
 
 	}
 
@@ -331,4 +325,5 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 			jugador.getPartida().agregarBola(bola);
 		}
 	}
+
 }

@@ -15,10 +15,6 @@ public class FlorDeFuego extends PowerUp implements Visitor {
 	private boolean subiendo = false;
 	private int posFinal;
 	private float posicionTope;
-	// private int velocidadY = -1;
-	private boolean subiendo = false;
-	private int posFinal;
-	private float posicionTope;
 
 	public FlorDeFuego(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);

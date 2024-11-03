@@ -101,7 +101,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	public void mostrarPantallaGanarJuego() {
 		// Crear un JLabel para el fondo del panel
 		JLabel fondoGanarPartida = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/pantallaInicial.jpg"));
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/pantallaInicial.png"));
 		fondoGanarPartida.setIcon(iconoImagen);
 		fondoGanarPartida.setLayout(null);
 		fondoGanarPartida.setBounds(0, 0, 8192, 625);
@@ -113,8 +113,8 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void mostrarPantallaEntreNivel() {
+		panelPantallaPartida.refrescar();
 		panelPantallaPartida.mostrarImagenEntreNivel();
-
 		// En la pantalla entre nivel debo poner un boton para continuar
 		// Al tocar dicho boton se debe borrar todo el nivel anterior y crear el nuevo
 
@@ -127,10 +127,11 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		// Partida partidaActual = nuevoGen.generarNivel();
 
 		ventana.setContentPane(panelPantallaPartida);
-		Partida partidaActual = juego.iniciar(factory);
 
+		Partida partidaActual = juego.iniciar(factory);
 		panelPantallaPartida.cargarNivel(partidaActual);
 		panelPantallaPartida.requestFocus();
+
 		refrescar();
 	}
 

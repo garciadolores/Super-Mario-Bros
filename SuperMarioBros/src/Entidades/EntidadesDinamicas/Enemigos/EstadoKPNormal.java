@@ -1,5 +1,3 @@
-
-
 package Entidades.EntidadesDinamicas.Enemigos;
 
 public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {

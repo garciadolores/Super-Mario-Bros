@@ -48,7 +48,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private AbstractFactory fabrica;
 	protected JLabel puntos = new JLabel();
 	protected JLabel vidas = new JLabel();
-
+	protected JLabel monedas = new JLabel();
 	private JPanel panelTransicion;
 	private JButton nextLevel;
 	protected PanelPantallaPartida panel = this;
@@ -92,6 +92,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		etiquetaVidas();
 		etiquetaJugador();
 		etiquetaNivel();
+		etiquetaMonedas();
 	}
 	
 	public void cambiarFabrica(AbstractFactory factory) {
@@ -152,7 +153,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	
 	public void etiquetaPuntos() {
 		try {
-			puntos.setText("puntos: " + jugador.getPuntos());
+			puntos.setText("score:" + jugador.getPuntos());
 		    Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, new File("src/Comportamiento/fuente.ttf")).deriveFont(18f);
 		    puntos.setFont(pixelFont);
 			puntos.setForeground(Color.WHITE);
@@ -167,26 +168,53 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	}
 
 	public void actualizarPuntos() {
-		puntos.setText("score: " + jugador.getPuntos());
+		puntos.setText("score:" + jugador.getPuntos());
 		revalidate();
 		repaint();
 	}
 
 	public void actualizarVidas() {
-		vidas.setText("vidas: " + jugador.getVidas());
+		vidas.setText("vidas:" + jugador.getVidas());
+		revalidate();
+		repaint();
+	}
+	
+	public void actualizarMonedas() {
+		monedas.setText("x:" + jugador.getMonedas());
 		revalidate();
 		repaint();
 	}
 
 	public void etiquetaVidas() {
 		try {
-			vidas.setText("vidas: " + jugador.getVidas());
+			vidas.setText("vidas:" + jugador.getVidas());
 		    Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, new File("src/Comportamiento/fuente.ttf")).deriveFont(18f);
 		    vidas.setFont(pixelFont);
 		    vidas.setForeground(Color.WHITE);
 		    vidas.setVisible(true);
-		    vidas.setBounds(210, 20, 200, 50);
+		    vidas.setBounds(250, 20, 200, 50);
 			add(vidas, 0);
+			revalidate();
+			repaint();
+		} catch (FontFormatException | IOException e) {
+		    e.printStackTrace();
+		}
+	}
+	
+	public void etiquetaMonedas() {
+		try {
+			monedas.setText("x"+jugador.getMonedas());
+		    Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, new File("src/Comportamiento/fuente.ttf")).deriveFont(18f);
+		    monedas.setFont(pixelFont);
+		    monedas.setForeground(Color.WHITE);
+		    monedas.setVisible(true);
+		    monedas.setBounds(580, 20, 200, 50);
+			add(monedas, 0);
+			JLabel iconoMoneda = new JLabel();
+		    ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesEntidades/"+fabrica.toString()+"/PowerUps/Moneda.png")); // Cambia la ruta a tu imagen de moneda
+		    iconoMoneda.setIcon(iconoImagen);
+		    iconoMoneda.setBounds(550, 25, 30, 30); // Ajusta la posición y tamaño del ícono según sea necesario
+		    add(iconoMoneda, 0);    
 			revalidate();
 			repaint();
 		} catch (FontFormatException | IOException e) {
@@ -243,7 +271,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		running = true;
 	}
 
-	private synchronized void stop() {
+	public synchronized void stop() {
 		try {
 			thread.join();
 			running = false;
@@ -300,7 +328,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		fondoEntreNivel.setLayout(null);
 		fondoEntreNivel.setBounds(0, 0, 8192, 625);
 		fondoEntreNivel.setVisible(true);
-
 		// Crear el panel de transición que contendrá el fondo
 		panelTransicion = new JPanel(null);
 		panelTransicion.setPreferredSize(new Dimension(800, 600));
@@ -316,6 +343,18 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 		panelTransicion.add(botonNextLevel(), 0);
 	}
+	
+    public void detener_hilos() {
+//        esta_ejecutando = false;
+        
+            if (thread != null) {
+                try {
+                    thread.join(1000); // Timeout de 1 segundo
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+    }
 
 	protected JButton botonNextLevel() {
 		nextLevel = new JButton();

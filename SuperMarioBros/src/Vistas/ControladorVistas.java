@@ -101,6 +101,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void mostrarPantallaFinJuego() {
+		ventana.setContentPane(panelPantallaDerrota);
 		panelPantallaDerrota.requestFocus();
 		refrescar();
 	}

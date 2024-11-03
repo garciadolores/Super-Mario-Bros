@@ -197,6 +197,7 @@ public class Partida {
 				panel.eliminarObserver((ObserverEntidades) power.getObserver());
 				panel.actualizarPuntos();
 				panel.actualizarVidas();
+				panel.actualizarMonedas();
 			}
 		}
 

@@ -114,63 +114,64 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
 	}
 
-	@Override
-	public void recibirDanio(Goomba goomba) {
+    @Override
+    public void recibirDanio(Goomba goomba) {
 
-		if (jugador.getBounds().intersects(goomba.getBounds()) && goomba.estaActivo()) {
-			jugador.sumarPuntos(60);
+    	if (jugador.getBounds().intersects(goomba.getBounds()) && goomba.estaActivo()){
+    		jugador.sumarPuntos(60);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
 			goomba.setEstaActivo(false);
 		}
-	}
+    }
 
-	@Override
-	public void recibirDanio(KoopaTroopa koopa) {
-		if (jugador.getBounds().intersects(koopa.getBounds()) && koopa.estaActivo()) {
-			jugador.sumarPuntos(90);
+    @Override
+    public void recibirDanio(KoopaTroopa koopa) {
+    	if (jugador.getBounds().intersects(koopa.getBounds()) && koopa.estaActivo()){
+    		jugador.sumarPuntos(90);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
 			koopa.setEstaActivo(false);
 		}
-	}
-
-	@Override
-	public void recibirDanio(Lakitu lakitu) {
-		if (jugador.getBounds().intersects(lakitu.getBounds()) && lakitu.estaActivo()) {
-			jugador.sumarPuntos(60);
+    }
+    @Override
+    public void recibirDanio(Lakitu lakitu) {
+    	if (jugador.getBounds().intersects(lakitu.getBounds()) && lakitu.estaActivo()){
+    		jugador.sumarPuntos(60);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
 			lakitu.setEstaActivo(false);
 		}
-	}
+    }
 
-	@Override
-	public void recibirDanio(PiranhaPlant plant) {
-		if (jugador.getBounds().intersects(plant.getBounds()) && plant.estaActivo()) {
-			jugador.sumarPuntos(30);
+    @Override
+    public void recibirDanio(PiranhaPlant plant) {
+    	if (jugador.getBounds().intersects(plant.getBounds()) && plant.estaActivo()){
+    		jugador.sumarPuntos(30);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) plant.getObserver());
 			plant.setEstaActivo(false);
 		}
-	}
+    }
 
-	@Override
-	public void recibirDanio(Spiny spiny) {
-		if (jugador.getBounds().intersects(spiny.getBounds()) && spiny.estaActivo()) {
+
+    @Override
+    public void recibirDanio(Spiny spiny) {
+		if (jugador.getBounds().intersects(spiny.getBounds()) && spiny.estaActivo()){
 			jugador.sumarPuntos(60);
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) spiny.getObserver());
 			spiny.setEstaActivo(false);
-		}
+		}	
 
-	}
+    }
 
-	@Override
-	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && buzzyBeetle.estaActivo()) {
-			jugador.sumarPuntos(30);
-			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
+
+    @Override
+    public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+    	if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && buzzyBeetle.estaActivo()){
+    		jugador.sumarPuntos(30);
+			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());		
 			buzzyBeetle.setEstaActivo(false);
 		}
-	}
+    }
 
-	@Override
+    @Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
@@ -180,7 +181,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloqueDePregunta.getPosY() + bloqueDePregunta.getAlto());
 			jugador.setVelY(0);
 
 			bloqueDePregunta.liberarPowerUp();
@@ -191,11 +192,11 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAlto());
+			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAlto());
+			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -209,16 +210,16 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
-			jugador.setPosY(bloque.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloque.getPosY() + bloque.getAlto());
 			jugador.setVelY(0);
 		}
 
 		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() - jugador.getAlto());
+			jugador.setPosX(bloque.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() + jugador.getAlto());
+			jugador.setPosX(bloque.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -232,16 +233,16 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(ladrillo.getBounds())) {
-			jugador.setPosY(ladrillo.getPosY() + jugador.getAlto());
+			jugador.setPosY(ladrillo.getPosY() + ladrillo.getAlto());
 			jugador.setVelY(0);
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
-			jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
+			jugador.setPosX(ladrillo.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
-			jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
+			jugador.setPosX(ladrillo.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -260,11 +261,11 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -283,11 +284,11 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -299,6 +300,10 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 			jugador.restarVidas();
 			jugador.restarPuntos(15);
 		}
+	}
+
+	@Override
+	public void lanzarBola() {
 	}
 
 	@Override

@@ -126,54 +126,57 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	}
 
-	@Override
-	public void recibirDanio(Goomba goomba) {
-		if (jugador.getBounds().intersects(goomba.getBounds())) {
+    @Override
+    public void recibirDanio(Goomba goomba) {
+    	if (jugador.getBounds().intersects(goomba.getBounds())){
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
 			jugador.sumarPuntos(60);
 		}
-	}
+    }
 
-	@Override
-	public void recibirDanio(KoopaTroopa koopa) {
-		if (jugador.getBounds().intersects(koopa.getBounds())) {
+    @Override
+    public void recibirDanio(KoopaTroopa koopa) {
+    	if (jugador.getBounds().intersects(koopa.getBounds())){
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
 			jugador.sumarPuntos(90);
 		}
-	}
+    }
 
-	@Override
-	public void recibirDanio(Lakitu lakitu) {
-		if (jugador.getBounds().intersects(lakitu.getBounds())) {
+    @Override
+    public void recibirDanio(Lakitu lakitu) {
+    	if (jugador.getBounds().intersects(lakitu.getBounds())){
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
 			jugador.sumarPuntos(60);
 		}
-	}
+    }
 
-	@Override
-	public void recibirDanio(PiranhaPlant plant) {
-		if (jugador.getBounds().intersects(plant.getBounds())) {
+    @Override
+    public void recibirDanio(PiranhaPlant plant) {
+    	if (jugador.getBounds().intersects(plant.getBounds())){
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) plant.getObserver());
 			jugador.sumarPuntos(30);
 		}
-	}
+    }
 
-	@Override
-	public void recibirDanio(Spiny spiny) {
-		if (jugador.getBounds().intersects(spiny.getBounds())) {
+
+    @Override
+    public void recibirDanio(Spiny spiny) {
+		if (jugador.getBounds().intersects(spiny.getBounds())){
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) spiny.getObserver());
 			jugador.sumarPuntos(60);
-		}
+		}	
 
-	}
+    }
 
-	@Override
-	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		if (jugador.getBounds().intersects(buzzyBeetle.getBounds())) {
+
+    @Override
+    public void recibirDanio(BuzzyBeetle buzzyBeetle) {
+    	if (jugador.getBounds().intersects(buzzyBeetle.getBounds())){
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
 			jugador.sumarPuntos(30);
 		}
-	}
+    }
+
 
 	@Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
@@ -185,7 +188,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloqueDePregunta.getPosY() + bloqueDePregunta.getAlto());
 			jugador.setVelY(0);
 
 			bloqueDePregunta.liberarPowerUp();
@@ -216,7 +219,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
-			jugador.setPosY(bloque.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloque.getPosY() + bloque.getAlto());
 			jugador.setVelY(0);
 		}
 
@@ -241,7 +244,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(ladrillo.getBounds())) {
-			jugador.setPosY(ladrillo.getPosY() + jugador.getAlto());
+			jugador.setPosY(ladrillo.getPosY() + ladrillo.getAlto());
 			jugador.setVelY(0);
 		}
 
@@ -330,5 +333,9 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	
 	public void jugadorVulnerable() {
 		jugadorInmune = false;
+	}
+
+	@Override
+	public void lanzarBola() {
 	}
 }

@@ -5,18 +5,24 @@ import Comportamiento.KeyInput;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
+import Fabricas.MarioFactory;
+import Fabricas.SpiderManFactory;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontFormatException;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.LinkedList;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -24,6 +30,9 @@ import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JViewport;
+
+import org.w3c.dom.events.MouseEvent;
+import Comportamiento.Temporizador;
 
 public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private static final long serialVersionUID = 1L;
@@ -35,6 +44,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	protected ObserverJugador observer;
 	protected Camara camara;
 	private JScrollPane scrollPane;
+	protected int limiteDerecho = 800;
+	protected Temporizador temporizador;
 
 	private Thread thread;
 	private boolean running;
@@ -42,7 +53,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private AbstractFactory fabrica;
 	protected JLabel puntos = new JLabel();
 	protected JLabel vidas = new JLabel();
-	protected JLabel monedas = new JLabel();
+	protected JLabel monedas = new JLabel();	protected JLabel tiempo = new JLabel();
+
 	private JPanel panelTransicion;
 	private JButton nextLevel;
 	protected PanelPantallaPartida panel = this;
@@ -67,9 +79,12 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
 		add(scrollPane);
+
+		temporizador = new Temporizador();
+
 		start();
 	}
-	
+
 	public void cargarNivel(Partida partida, Musica musica) {
 		partidaActual = partida;
 		fabrica = partida.getFabrica();
@@ -80,24 +95,25 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		if (partidaActual != null) {
 			this.addKeyListener(new KeyInput(partidaActual, musica));
 		}
-		//agregarPanelPartidaConFondoYScroll();
+		// agregarPanelPartidaConFondoYScroll();
 		this.requestFocus();
 		etiquetaPuntos();
 		etiquetaVidas();
 		etiquetaJugador();
 		etiquetaNivel();
 		etiquetaMonedas();
+		etiquetaTiempo();
 	}
-	
+
 	public void cambiarFabrica(AbstractFactory factory) {
 		fabrica = factory;
 	}
 
-
 	public void agregarPanelPartidaConFondoYScroll() {
 		// Crear un JLabel para el fondo del panel
 		imagenFondo = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/Camino-"+fabrica.toString()+".jpg"));
+		ImageIcon iconoImagen = new ImageIcon(
+				this.getClass().getResource("/ImagenesVentanas/Camino-" + fabrica.toString() + ".jpg"));
 		imagenFondo.setIcon(iconoImagen);
 		imagenFondo.setLayout(null);
 		imagenFondo.setBounds(0, 0, 8192, 625);
@@ -116,6 +132,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		revalidate();
 		repaint();
 	}
+
 	private void actualizarCamara() {
 
 		// Mover el viewport para seguir al jugador
@@ -133,25 +150,25 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			JLabel etiquetaJugador = new JLabel();
 			etiquetaJugador.setText(fabrica.toString());
-			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT,is).deriveFont(18f);
-		    etiquetaJugador.setFont(pixelFont);
-		    etiquetaJugador.setForeground(Color.WHITE);
-		    etiquetaJugador.setVisible(true);
-		    etiquetaJugador.setBounds(10, 0, 200, 50);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			etiquetaJugador.setFont(pixelFont);
+			etiquetaJugador.setForeground(Color.WHITE);
+			etiquetaJugador.setVisible(true);
+			etiquetaJugador.setBounds(10, 0, 200, 50);
 			add(etiquetaJugador, 0);
 			revalidate();
 			repaint();
 		} catch (FontFormatException | IOException e) {
-		    e.printStackTrace();
+			e.printStackTrace();
 		}
 	}
-	
+
 	public void etiquetaPuntos() {
 		try {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			puntos.setText("score:" + jugador.getPuntos());
-			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT,is).deriveFont(18f);
-		    puntos.setFont(pixelFont);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			puntos.setFont(pixelFont);
 			puntos.setForeground(Color.WHITE);
 			puntos.setVisible(true);
 			puntos.setBounds(10, 20, 200, 50);
@@ -159,7 +176,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			revalidate();
 			repaint();
 		} catch (FontFormatException | IOException e) {
-		    e.printStackTrace();
+			e.printStackTrace();
 		}
 	}
 
@@ -174,7 +191,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		revalidate();
 		repaint();
 	}
-	
+
 	public void actualizarMonedas() {
 		monedas.setText("x:" + jugador.getMonedas());
 		revalidate();
@@ -185,57 +202,83 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		try {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			vidas.setText("vidas:" + jugador.getVidas());
-			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT,is).deriveFont(18f);
-		    vidas.setFont(pixelFont);
-		    vidas.setForeground(Color.WHITE);
-		    vidas.setVisible(true);
-		    vidas.setBounds(250, 20, 200, 50);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			vidas.setFont(pixelFont);
+			vidas.setForeground(Color.WHITE);
+			vidas.setVisible(true);
+			vidas.setBounds(250, 20, 200, 50);
 			add(vidas, 0);
 			revalidate();
 			repaint();
 		} catch (FontFormatException | IOException e) {
-		    e.printStackTrace();
+			e.printStackTrace();
 		}
 	}
-	
+
 	public void etiquetaMonedas() {
 		try {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
-			monedas.setText("x"+jugador.getMonedas());
-			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT,is).deriveFont(18f);
-		    monedas.setFont(pixelFont);
-		    monedas.setForeground(Color.WHITE);
-		    monedas.setVisible(true);
-		    monedas.setBounds(580, 20, 200, 50);
+			monedas.setText("x" + jugador.getMonedas());
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			monedas.setFont(pixelFont);
+			monedas.setForeground(Color.WHITE);
+			monedas.setVisible(true);
+			monedas.setBounds(580, 20, 200, 50);
 			add(monedas, 0);
 			JLabel iconoMoneda = new JLabel();
-		    ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesEntidades/"+fabrica.toString()+"/PowerUps/Moneda.png")); // Cambia la ruta a tu imagen de moneda
-		    iconoMoneda.setIcon(iconoImagen);
-		    iconoMoneda.setBounds(550, 25, 30, 30); // Ajusta la posición y tamaño del ícono según sea necesario
-		    add(iconoMoneda, 0);    
+			ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesEntidades/" + fabrica.toString() + "/PowerUps/Moneda.png")); 
+			iconoMoneda.setIcon(iconoImagen);
+			iconoMoneda.setBounds(550, 25, 30, 30); 
+			add(iconoMoneda, 0);
 			revalidate();
 			repaint();
 		} catch (FontFormatException | IOException e) {
-		    e.printStackTrace();
+			e.printStackTrace();
 		}
 	}
-	
+
 	public void etiquetaNivel() {
 		try {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			JLabel etiquetaNivel = new JLabel();
 			etiquetaNivel.setText("nivel " + controladorVistas.getJuego().getNumeroNivel());
-		    Font pixelFont = Font.createFont(Font.TRUETYPE_FONT,is).deriveFont(18f);
-		    etiquetaNivel.setFont(pixelFont);
-		    etiquetaNivel.setForeground(Color.WHITE);
-		    etiquetaNivel.setVisible(true);
-		    etiquetaNivel.setBounds(410, 20, 200, 50);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			etiquetaNivel.setFont(pixelFont);
+			etiquetaNivel.setForeground(Color.WHITE);
+			etiquetaNivel.setVisible(true);
+			etiquetaNivel.setBounds(410, 20, 200, 50);
 			add(etiquetaNivel, 0);
 			revalidate();
 			repaint();
 		} catch (FontFormatException | IOException e) {
-		    e.printStackTrace();
+			e.printStackTrace();
 		}
+	}
+
+	public void etiquetaTiempo(){
+		try {
+			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
+			tiempo.setFont(pixelFont);
+			tiempo.setForeground(Color.WHITE);
+			tiempo.setVisible(true);
+			tiempo.setBounds(150, 10, 200, 50);
+			add(tiempo,0);
+			temporizador.setActivo(true);
+			revalidate();
+			repaint();
+		} catch (FontFormatException | IOException e) {
+			e.printStackTrace();
+		}
+	}
+
+	public void actualizarTiempo(){
+		tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
+	}
+
+	public Temporizador getTemporizador(){
+		return temporizador;
 	}
 
 	public Observer agregarJugador(EntidadJugador entidadJugador) {
@@ -256,12 +299,47 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		return observerEntidad;
 	}
 
+	//test
+	public Observer agregarEntidadesLogicasPanelPartida(EntidadLogica entidadLogica) {
+		ObserverEntidades observerEntidad = new ObserverEntidades(entidadLogica);
+		observerEntidad.setEnabled(true);
+		
+		observerEntidad.setAlignmentX(jugador.getPosX());
+		observerEntidad.setLocation(jugador.getPosX(), (int)jugador.getPosY());
+
+		panelPartida.add(observerEntidad, 0);
+		panelPantallaPartida.add(observerEntidad, 0);
+		add(observerEntidad, 0);
+		this.add(observerEntidad,0);
+		scrollPane.add(observerEntidad,0);
+		add(observerEntidad,0);
+		
+
+		revalidate();
+		repaint();
+		return observerEntidad;
+	}
+
 	public void eliminarObserver(ObserverEntidades observer) {
 		observer.setVisible(false);
 		this.remove(observer);
 		this.revalidate();
 		this.repaint();
 	}
+
+	/*public void cargarNivel(Partida partida) {
+		partidaActual = partida;
+		jugador = partidaActual.getJugador();
+		panelPartida = new JPanel();
+		panelPartida.setBounds(0, 0, 800, 600);
+		panelPartida.setVisible(true);
+		if (partidaActual != null) {
+			this.addKeyListener(new KeyInput(partidaActual));
+		}
+		this.requestFocus();
+		etiquetaPuntos();
+		etiquetaVidas();
+	}*/
 
 	public synchronized void start() {
 		thread = new Thread(this);
@@ -312,6 +390,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		if (partidaActual != null) {
 			partidaActual.tick(this);
 			actualizarCamara();
+			temporizador.tick();
+			actualizarTiempo();
 		}
 	}
 
@@ -319,7 +399,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		return partidaActual;
 	}
 
-	public void mostrarImagenEntreNivel() {		
+	public void mostrarImagenEntreNivel() {
 		JLabel fondoEntreNivel = new JLabel();
 		ImageIcon iconoImagen = new ImageIcon(
 				this.getClass().getResource("/ImagenesVentanas/pantallaEntreNiveles.png"));
@@ -342,22 +422,22 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 		panelTransicion.add(botonNextLevel(), 0);
 	}
-	
-    public void detener_hilos() {
-//        esta_ejecutando = false;
-        
-            if (thread != null) {
-                try {
-                    thread.join(1000); // Timeout de 1 segundo
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-            }
-    }
+
+	public void detener_hilos() {
+		// esta_ejecutando = false;
+
+		if (thread != null) {
+			try {
+				thread.join(1000); // Timeout de 1 segundo
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+			}
+		}
+	}
 
 	protected JButton botonNextLevel() {
 		nextLevel = new JButton();
-		nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100, (ConstantesVistas.PANEL_ALTO / 2) - 150, 165, 68);
+		nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 175, (ConstantesVistas.PANEL_ALTO / 2) - 50, 375, 100);
 		nextLevel.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonNextLevel.png")));
 		transparentarBoton(nextLevel);
 		registrarOyenteBotonNextLevel();
@@ -374,13 +454,12 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	protected void registrarOyenteBotonNextLevel() {
 		nextLevel.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-//				stop();
-				refrescar();	
+				// stop();
+				refrescar();
 				agregarPanelPartidaConFondoYScroll();
-				//controladorVistas.getJuego().getGeneradorNivel().generarNivel();
+				// controladorVistas.getJuego().getGeneradorNivel().generarNivel();
 				controladorVistas.accionarInicioJuego(fabrica);
-				
-				//start();
+
 				revalidate();
 				repaint();
 			}
@@ -389,6 +468,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	public void refrescar() {
 		this.removeAll();
+	}
+
+	public JPanel getPanelPartida(){
+		return panelPartida;
 	}
 
 }

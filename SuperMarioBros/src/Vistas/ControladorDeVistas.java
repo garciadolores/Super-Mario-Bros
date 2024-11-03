@@ -13,4 +13,6 @@ public interface ControladorDeVistas {
 	public void cambiarModoJuego(int modo);
 
 	public Juego getJuego();
+
+	public PanelPantallaPartida getPanelPantallaPartida();
 }

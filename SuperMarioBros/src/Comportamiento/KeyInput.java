@@ -10,9 +10,11 @@ public class KeyInput extends KeyAdapter{
     protected boolean[] presionada = new boolean[4];
     protected ObserverJugador observer;
     protected Partida partida;
+    protected Musica musica;
     
-    public KeyInput(Partida partida) {
+    public KeyInput(Partida partida, Musica mus) {
     	this.partida = partida;
+    	musica = mus;
     }
     
     public void keyPressed(KeyEvent e) {
@@ -24,9 +26,10 @@ public class KeyInput extends KeyAdapter{
 		}
     	
     	if(key == KeyEvent.VK_W) {
-			if (!jugador.getEnElAire()){
+			if (!jugador.getEnElAire() && !jugador.getMovimientoBloqueado()){
 				jugador.setVelY(-10);
 				presionada[0] = true;
+				musica.reproducirSonido("saltando");
 				jugador.getEstadoActual().setSpriteSaltando();
 				jugador.setEnElAire(true);
 				
@@ -38,15 +41,17 @@ public class KeyInput extends KeyAdapter{
     	}
     	
     	if(key == KeyEvent.VK_A) {
-    		jugador.setVelX(-5);
-    		jugador.getEstadoActual().setSpriteMoviendoseAIzquierda();
-    		presionada[1]= true;
+    		if (!jugador.getMovimientoBloqueado())
+	    		jugador.setVelX(-5);
+	    		jugador.getEstadoActual().setSpriteMoviendoseAIzquierda();
+	    		presionada[1]= true;
     	}
     	
     	if(key == KeyEvent.VK_D) {
-    		jugador.setVelX(5);
-    		jugador.getEstadoActual().setSpriteMoviendoseADerecha();
-    		presionada[2]= true;
+    		if (!jugador.getMovimientoBloqueado())
+	    		jugador.setVelX(5);
+	    		jugador.getEstadoActual().setSpriteMoviendoseADerecha();
+	    		presionada[2]= true;
     	}
     }
 	

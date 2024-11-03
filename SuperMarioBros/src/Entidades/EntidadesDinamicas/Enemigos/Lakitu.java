@@ -25,11 +25,6 @@ public class Lakitu extends Enemigo {
 		enRango = false;
 	}
 
-	@Override
-	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Lakitu.png");
-	}
-
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
 	}

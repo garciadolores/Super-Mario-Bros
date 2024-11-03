@@ -19,6 +19,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.LinkedList;
 
 import javax.swing.ImageIcon;
@@ -136,9 +137,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	public void etiquetaJugador() {
 		try {
+			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			JLabel etiquetaJugador = new JLabel();
 			etiquetaJugador.setText(fabrica.toString());
-		    Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, new File("src/Comportamiento/fuente.ttf")).deriveFont(18f);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT,is).deriveFont(18f);
 		    etiquetaJugador.setFont(pixelFont);
 		    etiquetaJugador.setForeground(Color.WHITE);
 		    etiquetaJugador.setVisible(true);
@@ -153,8 +155,9 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	
 	public void etiquetaPuntos() {
 		try {
+			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			puntos.setText("score:" + jugador.getPuntos());
-		    Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, new File("src/Comportamiento/fuente.ttf")).deriveFont(18f);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT,is).deriveFont(18f);
 		    puntos.setFont(pixelFont);
 			puntos.setForeground(Color.WHITE);
 			puntos.setVisible(true);
@@ -187,8 +190,9 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	public void etiquetaVidas() {
 		try {
+			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			vidas.setText("vidas:" + jugador.getVidas());
-		    Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, new File("src/Comportamiento/fuente.ttf")).deriveFont(18f);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT,is).deriveFont(18f);
 		    vidas.setFont(pixelFont);
 		    vidas.setForeground(Color.WHITE);
 		    vidas.setVisible(true);
@@ -203,8 +207,9 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	
 	public void etiquetaMonedas() {
 		try {
+			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			monedas.setText("x"+jugador.getMonedas());
-		    Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, new File("src/Comportamiento/fuente.ttf")).deriveFont(18f);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT,is).deriveFont(18f);
 		    monedas.setFont(pixelFont);
 		    monedas.setForeground(Color.WHITE);
 		    monedas.setVisible(true);
@@ -224,9 +229,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	
 	public void etiquetaNivel() {
 		try {
+			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			JLabel etiquetaNivel = new JLabel();
 			etiquetaNivel.setText("nivel " + controladorVistas.getJuego().getNumeroNivel());
-		    Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, new File("src/Comportamiento/fuente.ttf")).deriveFont(18f);
+		    Font pixelFont = Font.createFont(Font.TRUETYPE_FONT,is).deriveFont(18f);
 		    etiquetaNivel.setFont(pixelFont);
 		    etiquetaNivel.setForeground(Color.WHITE);
 		    etiquetaNivel.setVisible(true);
@@ -336,7 +342,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		panelTransicion.setBounds(0, 0, 800, 600); // Cubre toda el área
 		panelTransicion.setOpaque(false); // Deja que el fondo sea visible si es necesario
 
-		// Agrega el panel de transición a `PanelPantallaPartida`
+		// Agrega el panel de transición a PanelPantallaPartida
 		add(panelTransicion, Integer.valueOf(1));
 		revalidate();
 		repaint();

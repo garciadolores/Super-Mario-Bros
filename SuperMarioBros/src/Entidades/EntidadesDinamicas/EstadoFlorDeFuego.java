@@ -11,7 +11,6 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
-import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
@@ -19,6 +18,7 @@ import Entidades.EntidadesEstaticas.TuberiaCuerpo;
 import Entidades.EntidadesEstaticas.TuberiaTope;
 import Entidades.EntidadesEstaticas.Vacio;
 import Fabricas.AbstractFactory;
+import Entidades.EntidadesEstaticas.Bandera;
 import Fabricas.Sprite;
 import Vistas.ObserverEntidades;
 
@@ -27,6 +27,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	private Jugador jugador;
 	private AbstractFactory fabrica;
 	private boolean jugadorInmune;
+
 
 	public EstadoFlorDeFuego(Jugador jugador) {
 		this.jugador = jugador;
@@ -111,9 +112,11 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloqueDePregunta.getPosY() + bloqueDePregunta.getAlto());
 			jugador.setVelY(0);
+
 			bloqueDePregunta.liberarPowerUp();
+
 			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
 			bloqueDePregunta.visitar(jugador);
 			bloqueDePregunta.getPowerUp().getObserver().actualizar();
@@ -121,12 +124,10 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAncho());
-			jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAncho());
-			jugador.setVelX(0);
 		}
 	}
 
@@ -139,18 +140,16 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
-			jugador.setPosY(bloque.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloque.getPosY() + bloque.getAlto());
 			jugador.setVelY(0);
 		}
 
 		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
 			jugador.setPosX(bloque.getPosX() - jugador.getAncho());
-			jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
 			jugador.setPosX(bloque.getPosX() + jugador.getAncho());
-			jugador.setVelX(0);
 		}
 	}
 
@@ -163,10 +162,8 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(ladrillo.getBounds())) {
-			jugador.setPosY(ladrillo.getPosY() + jugador.getAlto());
+			jugador.setPosY(ladrillo.getPosY() + ladrillo.getAlto());
 			jugador.setVelY(0);
-			jugador.getPartida().bloqueAEliminar(ladrillo);
-			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) ladrillo.getObserver());
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
@@ -298,7 +295,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 		jugador.cambiarAlto(32);
 		jugador.cambiarAncho(32);
-	}
+	}	
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
@@ -324,6 +321,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 	}
 	
+	
 	public void jugadorInmune() {
 		jugadorInmune = true;
 	}
@@ -331,4 +329,24 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	public void jugadorVulnerable() {
 		jugadorInmune = false;
 	}
+
+	@Override
+	public void lanzarBola() {
+		if(jugador.getPartida().cantBolasActivas() < 3){
+
+			boolean direccionJugador = jugador.getMiraDerecha();
+
+			BolaDeFuego bola = new BolaDeFuego(new Sprite("/ImagenesEntidades/Mario/BolaDeFuego.gif"), jugador.getX(), (int)jugador.getY(), direccionJugador);
+
+			if (jugador.getMiraDerecha()) {
+				bola.setX(jugador.getPosX() + jugador.getAncho());
+				bola.setY(jugador.getPosY() + (jugador.getAlto()/2));
+			}else{
+				bola.setX(jugador.getPosX());
+				bola.setY(jugador.getPosY() + (jugador.getAlto()/2));
+			}
+			jugador.getPartida().agregarBola(bola);
+		}
+	}
+
 }

@@ -30,7 +30,7 @@ import java.util.TimerTask;
 
 import Comportamiento.Musica;
 
-public class Jugador extends EntidadDinamica implements EntidadJugador, Serializable {
+public class Jugador extends EntidadDinamica implements EntidadJugador, Serializable{
 
 	protected Observer observer;
 	protected int velocidadX;
@@ -44,13 +44,15 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	protected int monedas;
 	protected int puntos;
 	private int posicionInicialX;
-	private int posicionInicialY;
-	private boolean esInvencible = false;
+    private int posicionInicialY;
+    private boolean esInvencible = false;
     private AbstractFactory fabricaPerteneciente;
     private Musica musica;
     private boolean movimientoBloqueado = false;
     private Timer timer;
     private boolean estaMuerto = false;
+	private boolean miraDerecha;
+	private int tiempoDeGracia = 10;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y);
@@ -60,6 +62,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		monedas = 0;
 		puntos = 0;
 		fabricaPerteneciente = factory;
+		miraDerecha = true;
 	}
 
 	public interface EstadosMario {
@@ -84,7 +87,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void setSpriteSaltando();
 
 		void setSpriteSaltandoIzquierda();
-
+		
 		void recibirDanio(Goomba goomba);
 
 		void recibirDanio(KoopaTroopa koopa);
@@ -114,6 +117,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void jugadorInmune();
 
 		void jugadorVulnerable();
+
+		void lanzarBola();
 	}
 
 	public EstadosMario getEstadoActual() {
@@ -273,12 +278,23 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 			setX(getVelocidadX() + getX());
 			setY((int) (getVelocidadY() + getY()));
 
-			gravedad();
+		gravedad();
+
+		if(tiempoDeGracia != 0){
+			tiempoDeGracia--;
+		}
 
 			this.observer.actualizar();
 		}
 	}
 
+	public int getTimepoDeGracia(){
+		return tiempoDeGracia;
+	}
+	public void resetearTiempoDeGracia(){
+		tiempoDeGracia = 10;
+	}
+	
 	public void setPosX(int pos) {
 		x = pos;
 	}
@@ -326,6 +342,25 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		this.partida = partida;
 	}
 
+	public void setMiraDerecha(boolean mira){
+		miraDerecha = mira;
+	}
+
+	public boolean getMiraDerecha(){
+		return miraDerecha;
+	}
+/* 
+	@Override
+	public void setObserver(Observer observerEntidad) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'setObserver'");
+	}
+
+	/* 
+	public int getPosicionX() {
+		return posicionX;
+	}
+*/
 	public void cambiarEstadoActual(EstadosMario est) {
 		estadoAnterior = estadoActual;
 		estadoActual = est;

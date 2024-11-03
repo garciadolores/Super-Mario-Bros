@@ -10,7 +10,7 @@ public class EstadoKPRetraido implements KoopaTroopa.EstadosKoopaTroopa {
         this.koopaTroopa = koopaTroopa;
     }
 
-    public void tick() {
+    /*public void tick() {
 
         // Se detiene su velocidad
         koopaTroopa.velocidadX = 0;
@@ -22,11 +22,11 @@ public class EstadoKPRetraido implements KoopaTroopa.EstadosKoopaTroopa {
         // Actualizar observadores (UI, etc.)
         koopaTroopa.getObserver().actualizar();
 
-    }
+    }*/
 
     public String stringSprite() {
 
-        return "KPRetraido.gif";
+        return "KPRetraido.png";
 
     }
 

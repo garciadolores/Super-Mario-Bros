@@ -6,19 +6,21 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.Sprite;
 import Vistas.Observer;
 
-public abstract class PowerUp extends EntidadDinamica implements Runnable {
+public abstract class PowerUp extends EntidadDinamica /*implements Runnable */{
 	private boolean atravezable = true;
 	// protected Observer observer;
 	protected int velocidadX;
 	protected float velocidadY;
-	private boolean sube = false;
-	private int posFinal;
+	protected boolean sube;
+	protected int posFinal, posInicial;
 	private Thread thread;
 	private boolean running;
 
 	protected PowerUp(Sprite sprite, int x, int y) {
 		super(sprite, x, y);
 		posFinal = y - 32;
+		posInicial = y;
+		sube = false;
 	}
 
 	public abstract void visitar(Jugador jugador);
@@ -27,8 +29,7 @@ public abstract class PowerUp extends EntidadDinamica implements Runnable {
 
 	public abstract void tick();
 
-	public abstract void subir();
-
+/* 
 	public void run() {
 		while (running) {
 			tick();
@@ -51,8 +52,10 @@ public abstract class PowerUp extends EntidadDinamica implements Runnable {
 	public synchronized void stop() {
 		running = false;
 	}
-
+*/
 	public void setSube(boolean sube) {
-		this.sube = sube;
+		if(y != posFinal){
+			this.sube = sube;
+		}
 	}
 }

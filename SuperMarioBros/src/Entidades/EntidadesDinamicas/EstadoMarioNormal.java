@@ -350,4 +350,8 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void jugadorVulnerable() {
 		jugadorInmune = false;
 	}
+	
+	@Override
+	public void lanzarBola() {
+	}
 }

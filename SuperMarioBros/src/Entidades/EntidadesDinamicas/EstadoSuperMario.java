@@ -23,11 +23,11 @@ import Fabricas.Sprite;
 import Vistas.ObserverEntidades;
 
 public class EstadoSuperMario implements Jugador.EstadosMario {
-
+	
 	private Jugador jugador;
 	private AbstractFactory fabrica;
 	private boolean jugadorInmune;
-
+	
 	public EstadoSuperMario(Jugador jugador) {
 		this.jugador = jugador;
 		jugador.cambiarAlto(59);
@@ -190,9 +190,11 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloqueDePregunta.getPosY() + bloqueDePregunta.getAlto());
 			jugador.setVelY(0);
+
 			bloqueDePregunta.liberarPowerUp();
+
 			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
 			bloqueDePregunta.visitar(jugador);
 			bloqueDePregunta.getPowerUp().getObserver().actualizar();
@@ -218,7 +220,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
-			jugador.setPosY(bloque.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloque.getPosY() + bloque.getAlto());
 			jugador.setVelY(0);
 		}
 
@@ -242,9 +244,10 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(ladrillo.getBounds())) {
+			jugador.setPosY(ladrillo.getPosY() + ladrillo.getAlto());
 			jugador.setVelY(0);
+			ladrillo.destruir();
 			jugador.getPartida().bloqueAEliminar(ladrillo);
-			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) ladrillo.getObserver());
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
@@ -330,5 +333,9 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	
 	public void jugadorVulnerable() {
 		jugadorInmune = false;
+	}
+
+	@Override
+	public void lanzarBola() {
 	}
 }

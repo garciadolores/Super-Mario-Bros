@@ -11,6 +11,7 @@ import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontFormatException;
@@ -31,6 +32,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JViewport;
 
 import org.w3c.dom.events.MouseEvent;
+import Comportamiento.Temporizador;
 
 public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private static final long serialVersionUID = 1L;
@@ -42,6 +44,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	protected ObserverJugador observer;
 	protected Camara camara;
 	private JScrollPane scrollPane;
+	protected int limiteDerecho = 800;
+	protected Temporizador temporizador;
 
 	private Thread thread;
 	private boolean running;
@@ -49,7 +53,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private AbstractFactory fabrica;
 	protected JLabel puntos = new JLabel();
 	protected JLabel vidas = new JLabel();
-	protected JLabel monedas = new JLabel();
+	protected JLabel monedas = new JLabel();	protected JLabel tiempo = new JLabel();
+
 	private JPanel panelTransicion;
 	private JButton nextLevel;
 	protected PanelPantallaPartida panel = this;
@@ -74,6 +79,9 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 		scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
 		add(scrollPane);
+
+		temporizador = new Temporizador();
+
 		start();
 	}
 
@@ -254,6 +262,26 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		}
 	}
 
+	public void etiquetaTiempo(){
+		tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
+		tiempo.setFont(new Font(Font.MONOSPACED, Font.BOLD, 24));
+		tiempo.setForeground(Color.WHITE);
+		tiempo.setVisible(true);
+		tiempo.setBounds(150, 10, 200, 50);
+		add(tiempo,0);
+		temporizador.setActivo(true);
+		revalidate();
+		repaint();
+	}
+
+	public void actualizarTiempo(){
+		tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
+	}
+
+	public Temporizador getTemporizador(){
+		return temporizador;
+	}
+
 	public Observer agregarJugador(EntidadJugador entidadJugador) {
 		ObserverJugador observerJugador = new ObserverJugador(this, entidadJugador);
 		observer = observerJugador;
@@ -272,12 +300,47 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		return observerEntidad;
 	}
 
+	//test
+	public Observer agregarEntidadesLogicasPanelPartida(EntidadLogica entidadLogica) {
+		ObserverEntidades observerEntidad = new ObserverEntidades(entidadLogica);
+		observerEntidad.setEnabled(true);
+		
+		observerEntidad.setAlignmentX(jugador.getPosX());
+		observerEntidad.setLocation(jugador.getPosX(), (int)jugador.getPosY());
+
+		panelPartida.add(observerEntidad, 0);
+		panelPantallaPartida.add(observerEntidad, 0);
+		add(observerEntidad, 0);
+		this.add(observerEntidad,0);
+		scrollPane.add(observerEntidad,0);
+		add(observerEntidad,0);
+		
+
+		revalidate();
+		repaint();
+		return observerEntidad;
+	}
+
 	public void eliminarObserver(ObserverEntidades observer) {
 		observer.setVisible(false);
 		this.remove(observer);
 		this.revalidate();
 		this.repaint();
 	}
+
+	/*public void cargarNivel(Partida partida) {
+		partidaActual = partida;
+		jugador = partidaActual.getJugador();
+		panelPartida = new JPanel();
+		panelPartida.setBounds(0, 0, 800, 600);
+		panelPartida.setVisible(true);
+		if (partidaActual != null) {
+			this.addKeyListener(new KeyInput(partidaActual));
+		}
+		this.requestFocus();
+		etiquetaPuntos();
+		etiquetaVidas();
+	}*/
 
 	public synchronized void start() {
 		thread = new Thread(this);
@@ -328,6 +391,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		if (partidaActual != null) {
 			partidaActual.tick(this);
 			actualizarCamara();
+			temporizador.tick();
+			actualizarTiempo();
 		}
 	}
 
@@ -404,6 +469,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	public void refrescar() {
 		this.removeAll();
+	}
+
+	public JPanel getPanelPartida(){
+		return panelPartida;
 	}
 
 }

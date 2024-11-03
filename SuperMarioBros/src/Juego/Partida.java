@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import Comportamiento.Musica;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
 import Entidades.EntidadesDinamicas.PowerUps.*;
@@ -21,9 +22,12 @@ public class Partida {
 	protected LinkedList<PowerUp> powerUps;
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
+	protected LinkedList<BolaDeFuego> bolas;
 	private Enemigo enemigoEncolado = null;
 	private Enemigo enemigoEliminado = null;
-	private EntidadEstatica bloqueARemover = null;
+	private BolaDeFuego bolaEliminada = null;
+	private LadrilloSolido bloqueARemover = null;
+
 	private PowerUp powUpRemover = null;
 	protected PanelPantallaPartida panel;
 	protected AbstractFactory fabrica;
@@ -36,6 +40,7 @@ public class Partida {
 		powerUps = new LinkedList<PowerUp>();
 		bloques = new LinkedList<EntidadEstatica>();
 		enemigos = new LinkedList<Enemigo>();
+		bolas = new LinkedList<BolaDeFuego>();
 	}
 	
 	public void setPanelPantallaPartida(PanelPantallaPartida panel) {
@@ -122,6 +127,22 @@ public class Partida {
 		enemigos.addLast(enemigo);
 	}
 
+	public void agregarBola(BolaDeFuego bola){		
+		ObserverEntidades observer = new ObserverEntidades(bola);
+		bola.setObserver(observer);
+		bolas.add(bola);
+		observer.setVisible(true);
+
+		//Controlar desde panel partida!!!
+		panel.agregarEntidadesLogicasPanelPartida(bola);
+		panel.add(observer,0);
+		panel.revalidate();
+	}
+
+	public int cantBolasActivas(){
+		return bolas.size();
+	}
+
 	public PanelPantallaPartida getPanel() {
 		return panel;
 	}
@@ -145,13 +166,24 @@ public class Partida {
 			for (Enemigo enemigo : enemigos) {
 				enemigo.tick(); // Pasar el panel a tick() de los enemigos
 			}
-			if (enemigoEncolado != null) {
+	
+		for(PowerUp pwrUp : powerUps){
+			pwrUp.tick();
+		}
+
+		for(BolaDeFuego bola : bolas){
+			bola.tick();
+		}
+
+
+		if (enemigoEncolado != null) {
 				agregarEnemigo(enemigoEncolado);
 				ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
 				enemigoEncolado.setObserver(observerEntidades);
 				observerEntidades.setVisible(true);
 				panel.agregarEntidadesLogicas(enemigoEncolado);
-				// con esta linea de codigo aparece el spini
+	
+			// con esta linea de codigo aparece el spini
 				panel.add(observerEntidades, 1);
 				///////////////////////////////////////////
 				enemigoEncolado = null;
@@ -159,15 +191,24 @@ public class Partida {
 	
 			if (bloqueARemover != null) {
 				getBloques().remove(bloqueARemover);
-				bloqueARemover = null;
+				panel.getPanelPartida().repaint();
+			panel.eliminarObserver((ObserverEntidades)bloqueARemover.getObserver());
+			
+			bloqueARemover = null;
 			}
 	
+		if(bolaEliminada != null){
+			bolas.remove(bolaEliminada);
+			panel.eliminarObserver((ObserverEntidades)bolaEliminada.getObserver());		
+			bolaEliminada = null;
+		}
+
 			// Chequeo de colisiones
 			detectarColisionesEstaticas();
 			detectarColisionesPowerUp();
 			detectarColisionesEnemigos();
 			detectarColisionesEnemigosBloques();
-	
+			
 			panel.actualizarPuntos();
 		}
 
@@ -184,8 +225,25 @@ public class Partida {
 
 		for (EntidadEstatica bloque : bloques) {
 			bloque.visitar(jugador);
+			
+			if(!bolas.isEmpty()){
+				for(BolaDeFuego bola : bolas){
+					if(bola.getBounds().intersects(bloque.getBounds())){
+						bola.setVelY(-4);
+					}
+					if(bola.getBoundsLateral().intersects(bloque.getBounds())){
+						bolaEliminada = bola;
+					}					
+				}
+			}
 		}
+		/*if(bolaEliminada != null){
+			bolas.remove(bolaEliminada);
+			panel.eliminarObserver((ObserverEntidades)bolaEliminada.getObserver());		
+			bolaEliminada = null;
+		}*/
 	}
+
 
 	public synchronized void detectarColisionesPowerUp() {
 		List<PowerUp> powerUps = this.getPowerUps();
@@ -215,19 +273,10 @@ public class Partida {
 				panel.actualizarVidas();
 		}
 
-		if (enemigoEliminado != null) {
+		if(enemigoEliminado != null) {
 			enemigos.remove(enemigoEliminado);
 			enemigoEliminado = null;
-
-		}
-	}
-
-	public synchronized void detectarColisionesEnemigosBloques() {
-
-		for (Enemigo enemigo : enemigos) {
-			for (EntidadEstatica bloque : bloques) {
-				enemigo.visitar(bloque);
-			}
+			
 		}
 	}
 
@@ -239,12 +288,21 @@ public class Partida {
 		enemigoEncolado = enem;
 	}
 
-	public void bloqueAEliminar(EntidadEstatica bloque) {
-		bloqueARemover = bloque;
+	public synchronized void detectarColisionesEnemigosBloques() {
+
+		for (Enemigo enemigo : enemigos) {
+			for (EntidadEstatica bloque : bloques) {
+				enemigo.visitar(bloque);
+			}
+		}
 	}
 
+	public void bloqueAEliminar(LadrilloSolido bloque) {
+		bloqueARemover = bloque;
+	}
+	
 	public void enemigoAEliminar(Enemigo enem) {
 		enemigoEliminado = enem;
-
+		
 	}
 }

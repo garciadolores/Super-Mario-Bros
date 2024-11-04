@@ -1,5 +1,8 @@
 package Entidades.EntidadesDinamicas;
 
+import java.util.Timer;
+import java.util.TimerTask;
+
 import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
 import Entidades.EntidadesDinamicas.Enemigos.Goomba;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
@@ -27,6 +30,9 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	private Jugador jugador;
 	private AbstractFactory fabrica;
 	private boolean jugadorInmune;
+	private Timer timerInvencible;
+	private TimerTask tareaInvencible;
+	private int contador = 0;
 
 	public EstadoSuperMario(Jugador jugador) {
 		this.jugador = jugador;
@@ -34,6 +40,29 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 		jugador.cambiarAncho(36);
 		jugador.getObserver().actualizar();
 	}
+	
+	private void inicializarTareaInvencible() {
+        if (tareaInvencible != null) {
+            tareaInvencible.cancel(); // Cancelar la tarea anterior si aún está activa
+        }
+        tareaInvencible = new TimerTask() {
+            @Override
+            public void run() {
+                jugador.setEsInvencible(false);
+            }
+        };
+    }
+
+    // Método que usa el Timer y TimerTask
+    private void activarInvencibilidad() {
+        jugador.setEsInvencible(true);
+        inicializarTareaInvencible(); // Inicializar o reiniciar la tarea
+        if (timerInvencible != null) {
+            timerInvencible.cancel(); // Cancelar el Timer anterior si existe
+        }
+        timerInvencible = new Timer();
+        timerInvencible.schedule(tareaInvencible, 2000); // Programar la tarea
+    }
 
 	@Override
 	public void consumirEstrella(Estrella estrella) {
@@ -63,6 +92,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void consumirMoneda(Moneda moneda) {
 		jugador.sumarMoneda();
 		jugador.sumarPuntos(5);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarMoneda");
 	}
 
 	@Override
@@ -112,14 +142,21 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
 					+ "/Estados/SuperMario/superMarioSaltandoIzquierda.png"));
 	}
+	
+	@Override
+	public void setSpriteLanzandoBolaDeFuego() {
+		
+	}
 
 	@Override
 	public void recibirDanio(Goomba goomba) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(goomba.getBounds())) {
+			if (jugador.getBounds().intersects(goomba.getBounds()) && !jugador.esInvencible()) {
+				jugador.setEsInvencible(true);
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
+				activarInvencibilidad(); 
 			}
 		}
 		if (jugador.getBounds().intersects(goomba.getBounds()) && jugador.getEnElAire()) {
@@ -127,6 +164,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.getPartida().enemigoAEliminar(goomba);
 			jugador.setVelY(-5);
 			jugador.sumarPuntos(60);
+			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 		}
 	}
 
@@ -137,6 +175,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
+				activarInvencibilidad();
 			}
 		}
 		if (jugador.getBounds().intersects(koopa.getBounds()) && jugador.getEnElAire()) {
@@ -144,6 +183,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.getPartida().enemigoAEliminar(koopa);
 			jugador.setVelY(-5);
 			jugador.sumarPuntos(90);
+			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 		}
 	}
 
@@ -154,6 +194,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
+				activarInvencibilidad();
 			}
 		}
 		if (jugador.getBounds().intersects(lakitu.getBounds()) && jugador.getEnElAire()) {
@@ -161,6 +202,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.getPartida().enemigoAEliminar(lakitu);
 			jugador.setVelY(-5);
 			jugador.sumarPuntos(60);
+			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 		}
 	}
 
@@ -169,6 +211,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 		jugador.cambiarAlto(32);
 		jugador.cambiarAncho(32);
+		activarInvencibilidad();
 	}
 
 	@Override
@@ -176,6 +219,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 		jugador.cambiarAlto(32);
 		jugador.cambiarAncho(32);
+		activarInvencibilidad();
 	}
 
 	@Override
@@ -185,6 +229,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
+				activarInvencibilidad();
 			}
 		}
 		if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && jugador.getEnElAire()) {
@@ -192,6 +237,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.getPartida().enemigoAEliminar(buzzyBeetle);
 			jugador.setVelY(-5);
 			jugador.sumarPuntos(30);
+			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 		}
 	}
 
@@ -204,14 +250,17 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosY(bloqueDePregunta.getPosY() + bloqueDePregunta.getAlto());
+			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
 			jugador.setVelY(0);
-
 			bloqueDePregunta.liberarPowerUp();
-
+			contador++;
+			if (contador == 1) {
+				jugador.getPartida().getMusica().reproducirSonido("aparecePowerUp");
+			}
 			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
 			bloqueDePregunta.visitar(jugador);
 			bloqueDePregunta.getPowerUp().getObserver().actualizar();
+
 		}
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
@@ -262,6 +311,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.setVelY(0);
 			ladrillo.destruir();
 			jugador.getPartida().bloqueAEliminar(ladrillo);
+			jugador.getPartida().getMusica().reproducirSonido("romperBloque");
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {

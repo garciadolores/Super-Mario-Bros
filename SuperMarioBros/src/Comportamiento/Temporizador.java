@@ -13,6 +13,10 @@ public class Temporizador {
     public Temporizador(){
         this(300);
     }
+    
+    public void reiniciarTemporizador() {
+    	tiempo = 300;
+    }
 
     public int getTiempo(){
         return tiempo;
@@ -30,10 +34,12 @@ public class Temporizador {
     }
 
     public void tick(){
-        contador--;
-        if(contador == 0){
-            tiempo--;
-            contador = 60;
-        }
+    	if (activo) {
+	        contador--;
+	        if(contador == 0){
+	            tiempo--;
+	            contador = 60;
+	        }
+    	}
     }
 }

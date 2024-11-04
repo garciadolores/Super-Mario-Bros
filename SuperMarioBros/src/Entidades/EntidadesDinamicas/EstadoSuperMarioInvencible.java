@@ -30,6 +30,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	private Timer timer;
 	private AbstractFactory fabrica;
 	private boolean jugadorInmune;
+	private int contador = 0;
 
 	public EstadoSuperMarioInvencible(Jugador jugador) {
 		this.jugador = jugador;
@@ -37,6 +38,8 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 		jugador.cambiarAlto(59);
 		jugador.cambiarAncho(36);
 		jugador.getObserver().actualizar();
+		jugador.getPartida().getMusica().pausarMusicaDeFondo();
+		jugador.getPartida().getMusica().reproducirSonido("estadoEstrella");
 		iniciarTemporizador();
 	}
 
@@ -46,6 +49,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 			@Override
 			public void run() {
 				cambiarAEstadoAnterior();
+				jugador.getPartida().getMusica().reproducirMusicaDeFondo();
 			}
 		}, 5000);
 	}
@@ -77,6 +81,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void consumirMoneda(Moneda moneda) {
 		jugador.sumarMoneda();
 		jugador.sumarPuntos(5);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarMoneda");
 	}
 
 	@Override
@@ -131,6 +136,11 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
 					+ "/Estados/Estrella/SuperMarioInvencibleSaltandoIzquierda.gif"));
 
+	}
+	
+	@Override
+	public void setSpriteLanzandoBolaDeFuego() {
+		
 	}
 
 	@Override
@@ -192,14 +202,17 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosY(bloqueDePregunta.getPosY() + bloqueDePregunta.getAlto());
+			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
 			jugador.setVelY(0);
-
 			bloqueDePregunta.liberarPowerUp();
-
+			contador++;
+			if (contador == 1) {
+				jugador.getPartida().getMusica().reproducirSonido("aparecePowerUp");
+			}
 			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
 			bloqueDePregunta.visitar(jugador);
 			bloqueDePregunta.getPowerUp().getObserver().actualizar();
+
 		}
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
@@ -250,6 +263,9 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 		if (jugador.getBoundsTop().intersects(ladrillo.getBounds())) {
 			jugador.setPosY(ladrillo.getPosY() + ladrillo.getAlto());
 			jugador.setVelY(0);
+			ladrillo.destruir();
+			jugador.getPartida().bloqueAEliminar(ladrillo);
+			jugador.getPartida().getMusica().reproducirSonido("romperBloque");
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {

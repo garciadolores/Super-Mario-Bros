@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import Comportamiento.Musica;
+import Comportamiento.Temporizador;
 import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.*;
@@ -27,7 +28,7 @@ public class Partida {
 	private Enemigo enemigoEliminado = null;
 	private BolaDeFuego bolaEliminada = null;
 	private LadrilloSolido bloqueARemover = null;
-
+	private Temporizador temp;
 	private PowerUp powUpRemover = null;
 	protected PanelPantallaPartida panel;
 	protected AbstractFactory fabrica;
@@ -69,6 +70,14 @@ public class Partida {
 		for (EntidadEstatica bloque : bloques) {
 			panel.eliminarObserver((ObserverEntidades) bloque.getObserver());
 		}
+	}
+	
+	public void setTemporizador(Temporizador temporizador) {
+		temp = temporizador;
+	}
+	
+	public Temporizador getTemporizador() {
+		return temp;
 	}
 	
 	public void setFabrica(AbstractFactory factory) {

@@ -23,6 +23,10 @@ public class BuzzyBeetle extends Enemigo implements Visitor{
 		posicionY = y;
 		fabrica = factory;
 	}
+	
+	public Sprite getSprite() {
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/" + stringSprite());
+	}
 
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
@@ -61,15 +65,14 @@ public class BuzzyBeetle extends Enemigo implements Visitor{
 		this.observer.actualizar();
 	}
 
-	/*public void cambiarDireccion() {
-		int rango = 32;
-		int recorrido = Math.abs(posicionInicial - posicionX);
+    public String stringSprite() {
+        if (this.velocidadX == 1) {
+            return "BuzzyBeetleDerecha.gif";
 
-		if (recorrido > rango) {
-			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
-		}
-
-	}*/
+        } else {
+            return "BuzzyBeetleIzquierda.gif";
+        }
+    }
 
 	@Override
 	public void setObserver(Observer observerEntidad) {

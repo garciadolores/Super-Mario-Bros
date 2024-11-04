@@ -28,7 +28,6 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	private AbstractFactory fabrica;
 	private boolean jugadorInmune;
 
-
 	public EstadoFlorDeFuego(Jugador jugador) {
 		this.jugador = jugador;
 		jugador.cambiarAlto(59);
@@ -58,6 +57,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 	@Override
 	public void consumirMoneda(Moneda moneda) {
+		jugador.sumarMoneda();
 		jugador.sumarPuntos(5);
 	}
 
@@ -65,49 +65,55 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	public void setSpriteMoviendoseADerecha() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/FlorDeFuego/marioFlorDeFuegoDerecha.gif"));
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/FlorDeFuego/marioFlorDeFuegoDerecha.gif"));
 	}
 
 	@Override
 	public void setSpriteMoviendoseAIzquierda() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/FlorDeFuego/marioFlorDeFuegoIzquierda.gif"));
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/FlorDeFuego/marioFlorDeFuegoIzquierda.gif"));
 	}
 
 	@Override
 	public void setSpriteEstaticoDerecha() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/FlorDeFuego/marioFlorDeFuegoDerecha.png"));
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/FlorDeFuego/marioFlorDeFuegoDerecha.png"));
 	}
 
 	@Override
 	public void setSpriteEstaticoIzquierda() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/FlorDeFuego/marioFlorDeFuegoIzquierda.png"));
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/FlorDeFuego/marioFlorDeFuegoIzquierda.png"));
 	}
 
 	@Override
 	public void setSpriteSaltando() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/FlorDeFuego/marioFlorDeFuegoSaltando.png"));
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/FlorDeFuego/marioFlorDeFuegoSaltando.png"));
 	}
 
 	@Override
 	public void setSpriteSaltandoIzquierda() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/FlorDeFuego/marioFlorDeFuegoSaltandoIzquierda.png"));
+			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
+					+ "/Estados/FlorDeFuego/marioFlorDeFuegoSaltandoIzquierda.png"));
 	}
 
 	@Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto() + 2);
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
 			jugador.setEnElAire(false);
 		}
 
@@ -295,7 +301,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 		jugador.cambiarAlto(32);
 		jugador.cambiarAncho(32);
-	}	
+	}
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
@@ -320,30 +326,30 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 	}
-	
-	
+
 	public void jugadorInmune() {
 		jugadorInmune = true;
 	}
-	
+
 	public void jugadorVulnerable() {
 		jugadorInmune = false;
 	}
 
 	@Override
 	public void lanzarBola() {
-		if(jugador.getPartida().cantBolasActivas() < 3){
+		if (jugador.getPartida().cantBolasActivas() < 3) {
 
 			boolean direccionJugador = jugador.getMiraDerecha();
 
-			BolaDeFuego bola = new BolaDeFuego(new Sprite("/ImagenesEntidades/Mario/BolaDeFuego.gif"), jugador.getX(), (int)jugador.getY(), direccionJugador);
+			BolaDeFuego bola = new BolaDeFuego(new Sprite("/ImagenesEntidades/Mario/BolaDeFuego.gif"), jugador.getX(),
+					(int) jugador.getY(), direccionJugador);
 
 			if (jugador.getMiraDerecha()) {
 				bola.setX(jugador.getPosX() + jugador.getAncho());
-				bola.setY(jugador.getPosY() + (jugador.getAlto()/2));
-			}else{
+				bola.setY(jugador.getPosY() + (jugador.getAlto() / 2));
+			} else {
 				bola.setX(jugador.getPosX());
-				bola.setY(jugador.getPosY() + (jugador.getAlto()/2));
+				bola.setY(jugador.getPosY() + (jugador.getAlto() / 2));
 			}
 			jugador.getPartida().agregarBola(bola);
 		}

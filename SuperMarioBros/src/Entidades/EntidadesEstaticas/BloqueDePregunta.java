@@ -70,14 +70,9 @@ public class BloqueDePregunta extends EntidadEstatica {
 	}
 
 	public void liberarPowerUp() {
-		if (!golpeado) { // Solo lo libera si no ha sido golpeado previamente
+		if (!golpeado) {
 			golpeado = true;
 			powerUp.setSube(true);
-			// powerUp.setY(posicionY - 32);
-			// powerUp.subir();
-			System.out.println("llegue");
-			// powerUp.activarMovimiento(); // Opcional: método para hacer que el power-up
-			// suba o se mueva
 		}
 	}
 
@@ -85,14 +80,6 @@ public class BloqueDePregunta extends EntidadEstatica {
 	public void visitar(Jugador jugador) {
 		jugador.golpear(this);
 	}
-
-	/*
-	 * public void visitar(Jugador jugador) {
-	 * if (!golpeado) {
-	 * liberarPowerUp(); // Método para hacer que el power-up salga
-	 * }
-	 * }
-	 */
 
 	@Override
 	public void tocar(BuzzyBeetle buzzyBeetle) {

@@ -21,7 +21,7 @@ public class ChampinonVerde extends PowerUp implements Visitor {
 		velocidadY = 0;
 		posicionX = x;
 		posicionY = y;
-		posicionTope = posicionY - 32;
+		posFinal = y -32;
 	}
 
 	@Override

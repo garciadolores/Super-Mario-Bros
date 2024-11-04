@@ -10,6 +10,7 @@ public class BolaDeFuego extends EntidadDinamica{
     AbstractFactory factory;
     private int velocidadX = 6;
     private float velocidadY = 1;
+    private int posXInicial;
     private boolean direccion;
 
     public BolaDeFuego(Sprite sprite, int x, int y, boolean direccion){
@@ -20,6 +21,7 @@ public class BolaDeFuego extends EntidadDinamica{
         if(!direccion){
             velocidadX *= -1;
         }
+        posXInicial = x;
     }
     @Override
     public int getPosX() {
@@ -46,6 +48,14 @@ public class BolaDeFuego extends EntidadDinamica{
 
     private void gravedad(){
         velocidadY += 0.5f;
+    }
+
+    public int getPosXInicial() {
+        return posXInicial;
+    }
+
+    public int getVelocidadX() {
+        return velocidadX;
     }
 
     public void tick(){

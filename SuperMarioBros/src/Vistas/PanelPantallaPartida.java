@@ -144,6 +144,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		viewport.setViewPosition(new Point(nuevaVistaX, viewport.getViewPosition().y));
 		panelPantallaPartida.getHorizontalScrollBar().setValue(nuevaVistaX);
 	}
+	//test
+	public JScrollPane getScrollPane() {
+		return scrollPane;
+	}
 
 	public void etiquetaJugador() {
 		try {
@@ -303,16 +307,16 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	public Observer agregarEntidadesLogicasPanelPartida(EntidadLogica entidadLogica) {
 		ObserverEntidades observerEntidad = new ObserverEntidades(entidadLogica);
 		observerEntidad.setEnabled(true);
+		
+		//observerEntidad.setAlignmentX(jugador.getPosX());
+		//observerEntidad.setLocation(jugador.getPosX(), (int)jugador.getPosY());
 
-		observerEntidad.setAlignmentX(jugador.getPosX());
-		observerEntidad.setLocation(jugador.getPosX(), (int) jugador.getPosY());
-
-		panelPartida.add(observerEntidad, 0);
-		panelPantallaPartida.add(observerEntidad, 0);
-		add(observerEntidad, 0);
-		this.add(observerEntidad, 0);
-		scrollPane.add(observerEntidad, 0);
-		add(observerEntidad, 0);
+		//panelPartida.add(observerEntidad,0);
+		//panelPantallaPartida.add(observerEntidad, 0);
+		//add(observerEntidad, 0);
+		//this.add(observerEntidad,0);
+		//scrollPane.add(observerEntidad,0);
+		
 
 		revalidate();
 		repaint();
@@ -478,6 +482,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	public JPanel getPanelPartida() {
 		return panelPartida;
+	}
+	
+	public JScrollPane getPanelPantallaPartida() {
+		return panelPantallaPartida;
 	}
 
 }

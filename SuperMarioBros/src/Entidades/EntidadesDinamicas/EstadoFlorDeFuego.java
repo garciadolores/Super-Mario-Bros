@@ -41,6 +41,10 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		jugador.getObserver().actualizar();
 	}
 	
+	public void setJugadorInmune(boolean valor) {
+		jugadorInmune = valor;
+	}
+	
 	private void inicializarTareaInvencible() {
         if (tareaInvencible != null) {
             tareaInvencible.cancel(); // Cancelar la tarea anterior si aún está activa
@@ -285,7 +289,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(Goomba goomba) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(goomba.getBounds())) {
+			if (jugador.getBounds().intersects(goomba.getBounds()) && !jugador.esInvencible()) {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
@@ -304,7 +308,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(koopa.getBounds())) {
+			if (jugador.getBounds().intersects(koopa.getBounds()) && !jugador.esInvencible()) {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
@@ -323,7 +327,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(lakitu.getBounds())) {
+			if (jugador.getBounds().intersects(lakitu.getBounds()) && !jugador.esInvencible()) {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
@@ -358,7 +362,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(buzzyBeetle.getBounds())) {
+			if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && !jugador.esInvencible()) {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);

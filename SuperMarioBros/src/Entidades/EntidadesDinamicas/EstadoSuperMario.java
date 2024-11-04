@@ -171,7 +171,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(koopa.getBounds())) {
+			if (jugador.getBounds().intersects(koopa.getBounds()) && !jugador.esInvencible()) {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
@@ -190,7 +190,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(lakitu.getBounds())) {
+			if (jugador.getBounds().intersects(lakitu.getBounds())&& !jugador.esInvencible()) {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
@@ -225,7 +225,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(buzzyBeetle.getBounds())) {
+			if (jugador.getBounds().intersects(buzzyBeetle.getBounds())&& !jugador.esInvencible()) {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
@@ -253,9 +253,10 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
 			jugador.setVelY(0);
 			bloqueDePregunta.liberarPowerUp();
-			contador++;
-			if (contador == 1) {
+			if (contador == 1 && bloqueDePregunta.tienePowerUp()) {
+				bloqueDePregunta.liberarPowerUp();
 				jugador.getPartida().getMusica().reproducirSonido("aparecePowerUp");
+				
 			}
 			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
 			bloqueDePregunta.visitar(jugador);
@@ -401,5 +402,11 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 
 	@Override
 	public void lanzarBola() {
+	}
+
+	@Override
+	public void setJugadorInmune(boolean valor) {
+		// TODO Auto-generated method stub
+		
 	}
 }

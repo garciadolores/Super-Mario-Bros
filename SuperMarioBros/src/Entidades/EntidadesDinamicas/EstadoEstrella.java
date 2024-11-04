@@ -40,6 +40,10 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		jugador.getPartida().getMusica().reproducirSonido("estadoEstrella");
 		iniciarTemporizador();
 	}
+	
+	public void setJugadorInmune(boolean valor) {
+		jugadorInmune = valor;
+	}
 
 	private void iniciarTemporizador() {
 		timer = new Timer();

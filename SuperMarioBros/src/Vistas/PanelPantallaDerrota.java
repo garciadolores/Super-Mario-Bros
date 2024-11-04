@@ -64,8 +64,8 @@ public class PanelPantallaDerrota extends JPanel {
 	
 	protected void agregarBotonRanking() {
 		botonRanking = new JButton();
-		botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150  ,(ConstantesVistas.PANEL_ALTO / 2) + 57 , 270 , 57);
-		botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/rankingDesmarcado.png")));
+		botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150  ,(ConstantesVistas.PANEL_ALTO / 2) + 80 , 270 , 57);
+		botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRanking.png")));
 		transparentarBoton(botonRanking);
 		registrarOyenteBotonRanking(); 
 		add(botonRanking);
@@ -76,18 +76,18 @@ public class PanelPantallaDerrota extends JPanel {
 	protected void registrarOyenteBotonRanking() {
 		botonRanking.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				controladorVistas.getJuego().reiniciarJuego();
+				
 			}
 		});
 		
 		botonRanking.addMouseListener(new MouseAdapter() {
 			public void mouseEntered(MouseEvent e) {
-				botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/rankingMarcado.png")));
-				botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 170  ,(ConstantesVistas.PANEL_ALTO / 2) + 57, 293, 57);
+				botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRankingMarcado.png")));
+				botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 170  ,(ConstantesVistas.PANEL_ALTO / 2) + 80, 293, 57);
 			}
 			public void mouseExited(MouseEvent e) {
-				botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/rankingDesmarcado.png")));
-				botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150  ,(ConstantesVistas.PANEL_ALTO / 2) + 57, 270 , 57);
+				botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRanking.png")));
+				botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150  ,(ConstantesVistas.PANEL_ALTO / 2) + 80, 270 , 57);
 			}
 		});
 	}

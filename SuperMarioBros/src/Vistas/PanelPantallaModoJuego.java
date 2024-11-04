@@ -44,8 +44,7 @@ public class PanelPantallaModoJuego extends JPanel {
 
 	protected void agregarBotonIniciarJuegoMario() {
 		botonJuegoMario = new JButton();
-		botonJuegoMario.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 85, (ConstantesVistas.PANEL_ALTO / 2) - 50, 68,
-				68);
+		botonJuegoMario.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 70 , (ConstantesVistas.PANEL_ALTO / 2), 98, 68);
 		botonJuegoMario.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonJuegoMario.png")));
 		transparentarBoton(botonJuegoMario);
 		registrarOyenteBotonJuegoMario();
@@ -54,10 +53,8 @@ public class PanelPantallaModoJuego extends JPanel {
 
 	protected void agregarBotonIniciarJuegoSpiderMan() {
 		botonJuegoSpiderMan = new JButton();
-		botonJuegoSpiderMan.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 17, (ConstantesVistas.PANEL_ALTO / 2) - 50,
-				68, 68);
-		botonJuegoSpiderMan
-				.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonJuegoSpiderMan.png")));
+		botonJuegoSpiderMan.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 70 , (ConstantesVistas.PANEL_ALTO / 2) + 70, 98, 68);
+		botonJuegoSpiderMan.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonJuegoSpiderMan.png")));
 		transparentarBoton(botonJuegoSpiderMan);
 		registrarOyenteBotonJuegoSpiderMan();
 		add(botonJuegoSpiderMan, 0);

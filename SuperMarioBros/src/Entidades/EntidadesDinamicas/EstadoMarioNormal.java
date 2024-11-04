@@ -124,10 +124,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(Goomba goomba) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(goomba.getBounds()) && !jugadorInmune) {
+			if (jugador.getBounds().intersects(goomba.getBounds()) && !jugador.esInvencible() && goomba.estaActivo()) {
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
+				goomba.setEstaActivo(false);
 			}
 		}
 		if (jugador.getBounds().intersects(goomba.getBounds()) && jugador.getEnElAire()) {
@@ -141,10 +142,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(koopa.getBounds()) && !jugadorInmune) {
+			if (jugador.getBounds().intersects(koopa.getBounds()) && !jugador.esInvencible() && koopa.estaActivo()) {
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
+				koopa.setEstaActivo(false);
 			}
 		}
 		if (jugador.getBounds().intersects(koopa.getBounds()) && jugador.getEnElAire()) {
@@ -163,10 +165,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(lakitu.getBounds()) && !jugadorInmune) {
+			if (jugador.getBounds().intersects(lakitu.getBounds()) && !jugador.esInvencible() && lakitu.estaActivo()) {
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
+				lakitu.setEstaActivo(false);
 			}
 		}
 		if (jugador.getBounds().intersects(lakitu.getBounds()) && jugador.getEnElAire()) {
@@ -198,10 +201,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && !jugadorInmune) {
+			if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && !jugador.esInvencible() && buzzyBeetle.estaActivo()) {
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
+				buzzyBeetle.setEstaActivo(false);
 			}
 		}
 		if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && jugador.getEnElAire()) {
@@ -224,10 +228,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
 			jugador.setVelY(0);
-			bloqueDePregunta.liberarPowerUp();
 			contador++;
-			if (contador == 1) {
+			if (contador == 1 && bloqueDePregunta.tienePowerUp()) {
+				bloqueDePregunta.liberarPowerUp();
 				jugador.getPartida().getMusica().reproducirSonido("aparecePowerUp");
+				
 			}
 			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
 			bloqueDePregunta.visitar(jugador);
@@ -244,6 +249,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAlto());
 			jugador.setVelX(0);
 		}
+		contador = 0;
 	}
 
 	@Override
@@ -374,5 +380,11 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 
 	@Override
 	public void lanzarBola() {
+	}
+
+	@Override
+	public void setJugadorInmune(boolean valor) {
+		// TODO Auto-generated method stub
+		
 	}
 }

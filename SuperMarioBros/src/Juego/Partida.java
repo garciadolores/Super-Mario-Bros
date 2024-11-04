@@ -86,6 +86,7 @@ public class Partida {
 	
 	public void setMusica(Musica musica) {
 		this.musica = musica;
+		this.musica.setFabrica(fabrica);
 	}
 	
 	public Musica getMusica() {

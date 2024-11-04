@@ -6,6 +6,7 @@ import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
 import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
@@ -128,4 +129,8 @@ public class TuberiaTope extends EntidadEstatica {
 		}
 	}
 
+	
+	public void visitar(BolaDeFuego bola){
+		bola.tocar(this);
+	}
 }

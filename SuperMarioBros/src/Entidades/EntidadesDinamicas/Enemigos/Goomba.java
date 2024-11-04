@@ -1,6 +1,7 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
 import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
@@ -91,6 +92,10 @@ public class Goomba extends Enemigo implements Visitor{
 
 	public void visitar(EntidadEstatica bloque) {
 		bloque.tocar(this);
+	}
+
+	public void visitar(BolaDeFuego bola){
+		bola.recibirDanio(this);
 	}
 
 }

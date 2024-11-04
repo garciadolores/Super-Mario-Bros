@@ -19,6 +19,7 @@ import java.awt.FontFormatException;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseListener;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -34,8 +35,9 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JViewport;
 
-import org.w3c.dom.events.MouseEvent;
+import java.awt.event.MouseEvent;
 import Comportamiento.Temporizador;
+import java.awt.event.MouseAdapter;
 
 public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private static final long serialVersionUID = 1L;
@@ -150,6 +152,11 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		panelPantallaPartida.getHorizontalScrollBar().setValue(nuevaVistaX);
 	}
 
+	// test
+	public JScrollPane getScrollPane() {
+		return scrollPane;
+	}
+
 	public void etiquetaJugador() {
 		try {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
@@ -234,7 +241,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			ImageIcon iconoImagen = new ImageIcon(
 					this.getClass().getResource("/ImagenesEntidades/" + fabrica.toString() + "/PowerUps/Moneda.png"));
 			iconoMoneda.setIcon(iconoImagen);
-			iconoMoneda.setBounds(430, 25, 30, 30); 
+			iconoMoneda.setBounds(430, 25, 30, 30);
 			add(iconoMoneda, 0);
 			revalidate();
 			repaint();
@@ -261,16 +268,16 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		}
 	}
 
-	public void etiquetaTiempo(){
+	public void etiquetaTiempo() {
 		try {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(14f);
-			tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
+			tiempo.setText("Tiempo: \n" + temporizador.getTiempo());
 			tiempo.setFont(pixelFont);
 			tiempo.setForeground(Color.WHITE);
 			tiempo.setVisible(true);
 			tiempo.setBounds(600, 20, 200, 50);
-			add(tiempo,0);
+			add(tiempo, 0);
 			temporizador.setActivo(true);
 			revalidate();
 			repaint();
@@ -311,16 +318,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		ObserverEntidades observerEntidad = new ObserverEntidades(entidadLogica);
 		observerEntidad.setEnabled(true);
 
-		observerEntidad.setAlignmentX(jugador.getPosX());
-		observerEntidad.setLocation(jugador.getPosX(), (int) jugador.getPosY());
-
-		panelPartida.add(observerEntidad, 0);
-		panelPantallaPartida.add(observerEntidad, 0);
-		add(observerEntidad, 0);
-		this.add(observerEntidad, 0);
-		scrollPane.add(observerEntidad, 0);
-		add(observerEntidad, 0);
-
 		revalidate();
 		repaint();
 		return observerEntidad;
@@ -332,22 +329,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		this.revalidate();
 		this.repaint();
 	}
-
-	/*
-	 * public void cargarNivel(Partida partida) {
-	 * partidaActual = partida;
-	 * jugador = partidaActual.getJugador();
-	 * panelPartida = new JPanel();
-	 * panelPartida.setBounds(0, 0, 800, 600);
-	 * panelPartida.setVisible(true);
-	 * if (partidaActual != null) {
-	 * this.addKeyListener(new KeyInput(partidaActual));
-	 * }
-	 * this.requestFocus();
-	 * etiquetaPuntos();
-	 * etiquetaVidas();
-	 * }
-	 */
 
 	public synchronized void start() {
 		thread = new Thread(this);
@@ -433,7 +414,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	public void mostrarImagenEntreNivel() {
 		JLabel fondoEntreNivel = new JLabel();
 		ImageIcon iconoImagen = new ImageIcon(
-				this.getClass().getResource("/ImagenesVentanas/pantallaEntreNiveles.png"));
+				this.getClass().getResource("/ImagenesVentanas/imagenEntreNiveles.jpg"));
 		fondoEntreNivel.setIcon(iconoImagen);
 		fondoEntreNivel.setLayout(null);
 		fondoEntreNivel.setBounds(0, 0, 8192, 625);
@@ -468,7 +449,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	protected JButton botonNextLevel() {
 		nextLevel = new JButton();
-		nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 175, (ConstantesVistas.PANEL_ALTO / 2) - 50, 375, 100);
+		nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 300, (ConstantesVistas.PANEL_ALTO / 2) - 60, 600,
+				100);
 		nextLevel.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonNextLevel.png")));
 		transparentarBoton(nextLevel);
 		registrarOyenteBotonNextLevel();
@@ -492,8 +474,26 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 				repaint();
 			}
 		});
+
+		nextLevel.addMouseListener(new MouseAdapter() {
+			public void mouseEntered(MouseEvent e) {
+				nextLevel.setIcon(
+						new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonNextLevelMarcado.png")));
+				nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 300, (ConstantesVistas.PANEL_ALTO / 2) - 60,
+						600,
+						100);
+			}
+
+			public void mouseExited(MouseEvent e) {
+				nextLevel.setIcon(
+						new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonNextLevel.png")));
+				nextLevel.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 300, (ConstantesVistas.PANEL_ALTO / 2) - 60,
+						600,
+						100);
+			}
+		});
 	}
-	
+
 	public void reiniciarNivel() {
 		refrescar();
 		agregarPanelPartidaConFondoYScroll();
@@ -510,4 +510,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		return panelPartida;
 	}
 
+	public JScrollPane getPanelPantallaPartida() {
+		return panelPantallaPartida;
+	}
 }

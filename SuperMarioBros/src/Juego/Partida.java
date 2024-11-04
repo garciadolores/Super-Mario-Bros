@@ -142,10 +142,18 @@ public class Partida {
 		bolas.add(bola);
 		observer.setVisible(true);
 
-		//Controlar desde panel partida!!!
-		panel.agregarEntidadesLogicasPanelPartida(bola);
-		panel.add(observer,0);
-		panel.revalidate();
+		panel.getPanelPantallaPartida().add(observer,0);
+	}
+
+	private void ajustarBola(BolaDeFuego bola) {
+		int offSet;
+		int offSetPantalla = (int)panel.getPanelPantallaPartida().getHorizontalScrollBar().getValue();
+		if(bola.getPosXInicial() > offSetPantalla){
+			offSet = bola.getPosX();
+		}else{
+			offSet = bola.getPosXInicial() - bola.getPosX();
+		}
+		((ObserverEntidades)bola.getObserver()).setLocation( offSet - offSetPantalla , (int)bola.getPosY());
 	}
 
 	public int cantBolasActivas(){
@@ -182,6 +190,7 @@ public class Partida {
 
 		for(BolaDeFuego bola : bolas){
 			bola.tick();
+			ajustarBola(bola);
 		}
 
 

@@ -23,7 +23,6 @@ public class Juego {
 	protected Partida partidaActual;
 	protected ObserverJugador observerJ;
 	protected int numeroNivelActual = 1;
-	protected Timer timerGlobal;
 
 	public Juego() {
 		fabrica = new MarioFactory();
@@ -110,6 +109,7 @@ public class Juego {
 	public void reiniciarNivel() {
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
 			numeroNivelActual = 1;
+			partidaActual.getPanel().getTemporizador().reiniciarTemporizador();
 			partidaActual.getPanel().reiniciarNivel();
 		}
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {

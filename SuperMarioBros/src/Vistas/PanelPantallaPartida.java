@@ -7,6 +7,7 @@ import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.MarioFactory;
 import Fabricas.SpiderManFactory;
+import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
@@ -22,6 +23,8 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.LinkedList;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -55,10 +58,12 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	protected JLabel vidas = new JLabel();
 	protected JLabel monedas = new JLabel();
 	protected JLabel tiempo = new JLabel();
-
+	private boolean musicaAcelerada = false;
+	private boolean perdio = false;
 	private JPanel panelTransicion;
 	private JButton nextLevel;
 	protected PanelPantallaPartida panel = this;
+	protected Timer reiniciarNivel;
 
 	public PanelPantallaPartida(ControladorDeVistas controladorVistas, AbstractFactory factory) {
 		this.controladorVistas = controladorVistas;
@@ -275,7 +280,9 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	}
 
 	public void actualizarTiempo() {
-		tiempo.setText("Tiempo: \n" + temporizador.getTiempo());
+		if (temporizador.getActivo()) {
+			tiempo.setText("Tiempo: \n" + temporizador.getTiempo());
+		}
 	}
 
 	public Temporizador getTemporizador() {
@@ -389,11 +396,34 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	public void tick() {
 		if (partidaActual != null) {
+			partidaActual.setTemporizador(temporizador);
 			partidaActual.tick(this);
 			actualizarCamara();
 			temporizador.tick();
 			actualizarTiempo();
+		    if (temporizador.getTiempo() == 100 && !musicaAcelerada) {
+		        partidaActual.getMusica().reproducirSonido("quedaPocoTiempo");
+		        musicaAcelerada = true;
+		    }
+		    
+		    if (temporizador.getTiempo() == 0 && !perdio) {
+		    	partidaActual.getJugador().restarVidas();
+		    	partidaActual.getJugador().morir();
+		    	temporizador.setActivo(false);
+		    	reiniciarNivel = new Timer();
+		    	reiniciarNivel.schedule(new TimerTask() {
+				       @Override
+				       public void run() {
+				    	   if (partidaActual.getJugador().getVidas() != 0)
+				    		   partidaActual.getJuego().reiniciarNivel();
+				    	   else if (partidaActual.getJugador().getVidas() == 0) {
+				    		   partidaActual.getJuego().perderJuego();
+				    	   }
+				       }}, 3000);
+		    	perdio = true;
+		    }
 		}
+		
 	}
 
 	public Partida getPartidaActual() {

@@ -19,7 +19,7 @@ import javax.swing.SwingUtilities;
 import Juego.TopJugadores;
 
 public class PanelPantallaPuntaje extends JPanel {
-    
+
     public PanelPantallaPuntaje(ControladorDeVistas controladorVistas) {
         // ... inicialización de atributos y componentes ...
         controladorVistas = controladorVistas; // Si necesitas guardar el controlador
@@ -29,26 +29,30 @@ public class PanelPantallaPuntaje extends JPanel {
 
     public void mostrarRanking(TopJugadores topJugadores) {
         // 1. Crear el JDialog
-        JDialog dialog = new JDialog((JFrame) SwingUtilities.getWindowAncestor(this), "Ranking", Dialog.ModalityType.APPLICATION_MODAL); 
+        JDialog dialog = new JDialog((JFrame) SwingUtilities.getWindowAncestor(this), "Ranking",
+                Dialog.ModalityType.APPLICATION_MODAL);
 
         // 2. Crear el panel que contendrá el ranking
         JPanel rankingPanel = new JPanel();
         rankingPanel.setLayout(new BoxLayout(rankingPanel, BoxLayout.Y_AXIS)); // O el layout que prefieras
 
         // 3. Obtener los datos del ranking (de donde los tengas almacenados)
-        //String[] nombres = {"Jugador 1", "Jugador 2", "Jugador 3"}; // Ejemplo
-        //int[] puntajes = {100, 80, 50}; // Ejemplo
+        // String[] nombres = {"Jugador 1", "Jugador 2", "Jugador 3"}; // Ejemplo
+        // int[] puntajes = {100, 80, 50}; // Ejemplo
 
         // 4. Agregar los datos al panel
         topJugadores.acomodar();
-        for (int i = 0; i < topJugadores.getRanking().size() & i<5; i++) {
-            JLabel label = new JLabel(topJugadores.getRanking().get(i).getNombre()+" "+(i+1)  +" : " + topJugadores.getRanking().get(i).getPuntaje());
+        for (int i = 0; i < topJugadores.getRanking().size() & i < 5; i++) {
+            JLabel label = new JLabel(topJugadores.getRanking().get(i).getNombre() + " " + (i + 1) + " : "
+                    + topJugadores.getRanking().get(i).getPuntaje());
             rankingPanel.add(label);
         }
-        /*TopJugadores top = topJugadores;
-        for(ClasePrueba p: top.getRanking()){
-            
-        }*/
+        /*
+         * TopJugadores top = topJugadores;
+         * for(ClasePrueba p: top.getRanking()){
+         * 
+         * }
+         */
 
         // 5. Agregar el panel al diálogo
         dialog.getContentPane().add(rankingPanel);

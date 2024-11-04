@@ -121,6 +121,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void jugadorVulnerable();
 
 		void lanzarBola();
+
+		void setJugadorInmune(boolean valor);
 	}
 
 	public EstadosMario getEstadoActual() {

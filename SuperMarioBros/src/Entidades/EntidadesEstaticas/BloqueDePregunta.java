@@ -24,13 +24,13 @@ public class BloqueDePregunta extends EntidadEstatica {
 	protected boolean golpeado = false;
 	protected PowerUp powerUp;
 	protected boolean activo = true;
+	protected boolean tienePowerUp = true;
 
 	public BloqueDePregunta(Sprite sprite, int x, int y, AbstractFactory factory, PowerUp powerUp) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
-		// this.partida = partida;
 		this.powerUp = powerUp;
 	}
 
@@ -78,9 +78,14 @@ public class BloqueDePregunta extends EntidadEstatica {
 		if (!golpeado) {
 			golpeado = true;
 			powerUp.setSube(true);
+			tienePowerUp = false;
 		}
 	}
 
+	public boolean tienePowerUp() {
+		return tienePowerUp;
+	}
+	
 	@Override
 	public void visitar(Jugador jugador) {
 		jugador.golpear(this);

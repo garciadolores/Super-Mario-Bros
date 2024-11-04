@@ -97,6 +97,7 @@ public class Juego {
 	}
 
 	public void reiniciarJuego() {
+		generadorNivel.setRutaArchivo("/Juego/nivelMario-1.txt");
 		controladorVistas.reiniciarJuego();
 	}
 

@@ -42,6 +42,10 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 		jugador.getPartida().getMusica().reproducirSonido("estadoEstrella");
 		iniciarTemporizador();
 	}
+	
+	public void setJugadorInmune(boolean valor) {
+		jugadorInmune = valor;
+	}
 
 	private void iniciarTemporizador() {
 		timer = new Timer();
@@ -71,6 +75,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarVida();
+		jugador.getPartida().getMusica().reproducirSonido("ganarVida");
 	}
 
 	public void consumirFlorDeFuego(FlorDeFuego flor) {

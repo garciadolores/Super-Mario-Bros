@@ -45,6 +45,7 @@ public class PanelPantallaDerrota extends JPanel {
         setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
         imagenFondo.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
         agregarBotonRetry();
+        agregarBotonRanking();
         add(imagenFondo);
 		revalidate();
 		repaint();
@@ -59,6 +60,36 @@ public class PanelPantallaDerrota extends JPanel {
 		add(botonRetry);
 		revalidate();
 		repaint();
+	}
+	
+	protected void agregarBotonRanking() {
+		botonRanking = new JButton();
+		botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150  ,(ConstantesVistas.PANEL_ALTO / 2) + 57 , 270 , 57);
+		botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/rankingDesmarcado.png")));
+		transparentarBoton(botonRanking);
+		registrarOyenteBotonRanking(); 
+		add(botonRanking);
+		revalidate();
+		repaint();
+	}
+	
+	protected void registrarOyenteBotonRanking() {
+		botonRanking.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				controladorVistas.getJuego().reiniciarJuego();
+			}
+		});
+		
+		botonRanking.addMouseListener(new MouseAdapter() {
+			public void mouseEntered(MouseEvent e) {
+				botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/rankingMarcado.png")));
+				botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 170  ,(ConstantesVistas.PANEL_ALTO / 2) + 57, 293, 57);
+			}
+			public void mouseExited(MouseEvent e) {
+				botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/rankingDesmarcado.png")));
+				botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150  ,(ConstantesVistas.PANEL_ALTO / 2) + 57, 270 , 57);
+			}
+		});
 	}
     
 	protected void transparentarBoton(JButton boton) {

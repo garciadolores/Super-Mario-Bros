@@ -25,4 +25,6 @@ public interface ControladorEntreJuegoVista {
 	public void accionarInicioJuego(AbstractFactory factory);
 
 	public PanelPantallaPartida getPanel();
+
+	public void reiniciarJuego();
 }

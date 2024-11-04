@@ -60,6 +60,7 @@ public class KeyInput extends KeyAdapter{
 			jugador.getEstadoActual().lanzarBola();
 			presionada[4] = true;
 			jugador.resetearTiempoDeGracia();
+			jugador.getEstadoActual().setSpriteLanzandoBolaDeFuego();
 		}
     }
 	
@@ -95,6 +96,7 @@ public class KeyInput extends KeyAdapter{
 
 		if(key == KeyEvent.VK_SPACE) {
 			presionada[4] = false;
+			jugador.getEstadoActual().setSpriteEstaticoDerecha();
 		}
     }
 }

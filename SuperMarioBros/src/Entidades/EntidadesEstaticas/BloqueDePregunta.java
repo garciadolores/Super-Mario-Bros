@@ -38,6 +38,10 @@ public class BloqueDePregunta extends EntidadEstatica {
 	public Sprite getSprite() {
 		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Bloques/BloqueDePregunta.gif");
 	}
+	
+	public void setSprite(Sprite imagen) {
+		sprite = imagen;
+	}
 
 	@Override
 	public int getPosX() {

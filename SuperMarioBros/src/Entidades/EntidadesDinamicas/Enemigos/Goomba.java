@@ -43,6 +43,10 @@ public class Goomba extends Enemigo implements Visitor{
 	public float getPosY() {
 		return posicionY;
 	}
+	
+	public Sprite getSprite() {
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/" + stringSprite());
+	}
 
         @Override
 	public Rectangle getBoundsBottom(){
@@ -97,5 +101,14 @@ public class Goomba extends Enemigo implements Visitor{
 	public void visitar(BolaDeFuego bola){
 		bola.recibirDanio(this);
 	}
+	
+    public String stringSprite() {
+        if (this.velocidadX == 1) {
+            return "GoombaDerecha.gif";
+
+        } else {
+            return "GoombaIzquierda.gif";
+        }
+    }
 
 }

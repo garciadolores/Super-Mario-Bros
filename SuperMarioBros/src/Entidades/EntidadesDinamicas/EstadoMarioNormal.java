@@ -124,7 +124,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(Goomba goomba) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(goomba.getBounds()) && !jugador.esInvencible() && goomba.estaActivo()) {
+			if (jugador.getBounds().intersects(goomba.getBounds()) && !jugador.esInvencible() && goomba.estaActivo() && !jugadorInmune) {
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
@@ -142,7 +142,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(koopa.getBounds()) && !jugador.esInvencible() && koopa.estaActivo()) {
+			if (jugador.getBounds().intersects(koopa.getBounds()) && !jugador.esInvencible() && koopa.estaActivo() && !jugadorInmune) {
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
@@ -165,7 +165,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(lakitu.getBounds()) && !jugador.esInvencible() && lakitu.estaActivo()) {
+			if (jugador.getBounds().intersects(lakitu.getBounds()) && !jugador.esInvencible() && lakitu.estaActivo() && !jugadorInmune) {
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
@@ -182,26 +182,28 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 
 	@Override
 	public void recibirDanio(PiranhaPlant plant) {
-		if (jugador.getBounds().intersects(plant.getBounds())) {
+		if (jugador.getBounds().intersects(plant.getBounds()) && !jugador.esInvencible() && plant.estaActivo() && !jugadorInmune) {
 			jugador.restarPuntos(30);
 			jugador.morir();
 			jugador.restarVidas();
+			plant.setEstaActivo(false);
 		}
 	}
 
 	@Override
 	public void recibirDanio(Spiny spiny) {
-		if (jugador.getBounds().intersects(spiny.getBounds())) {
+		if (jugador.getBounds().intersects(spiny.getBounds()) && !jugador.esInvencible() && spiny.estaActivo() && !jugadorInmune) {
 			jugador.restarPuntos(30);
 			jugador.morir();
 			jugador.restarVidas();
+			spiny.setEstaActivo(false);
 		}
 	}
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && !jugador.esInvencible() && buzzyBeetle.estaActivo()) {
+			if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && !jugador.esInvencible() && buzzyBeetle.estaActivo() && !jugadorInmune) {
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();

@@ -36,6 +36,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	protected PanelPantallaModoJuego panelPantallaModoJuego;
 	protected PanelPantallaPuntaje panelPantallaPuntaje;
 	protected PanelPantallaDerrota panelPantallaDerrota;
+	protected PanelPantallaGanar panelPantallaGanar;
 	protected Juego juego;
 	protected TopJugadores topJugadores;
 	protected Musica musica;
@@ -48,6 +49,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		panelPantallaModoJuego = new PanelPantallaModoJuego(this);
 		panelPantallaPuntaje = new PanelPantallaPuntaje(this);
 		panelPantallaDerrota = new PanelPantallaDerrota(this);
+		panelPantallaGanar = new PanelPantallaGanar(this);
 		musica = new Musica();
 		configurarVentana();
 		registrarOyenteVentana();
@@ -109,16 +111,9 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void mostrarPantallaGanarJuego() {
-		// Crear un JLabel para el fondo del panel
-		JLabel fondoGanarPartida = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/pantallaInicial.png"));
-		fondoGanarPartida.setIcon(iconoImagen);
-		fondoGanarPartida.setLayout(null);
-		fondoGanarPartida.setBounds(0, 0, 8192, 625);
-
-		// Podria generar un boton que diga exit juego, y otro que diga volver al menu
-		// principal
-
+		ventana.setContentPane(panelPantallaGanar);
+		panelPantallaGanar.requestFocus();
+		refrescar();
 	}
 
 	@Override

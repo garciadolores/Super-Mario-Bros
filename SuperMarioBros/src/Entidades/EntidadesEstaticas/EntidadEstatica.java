@@ -75,6 +75,8 @@ public abstract class EntidadEstatica extends Entidad {
 
 	public abstract void visitar(Jugador jugador);
 
+	public abstract void visitar(BolaDeFuego bola);
+
 	public abstract void tocar(BuzzyBeetle buzzyBeetle);
 
 	public abstract void tocar(Goomba goomba);

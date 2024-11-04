@@ -6,6 +6,7 @@ import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
 import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
@@ -125,5 +126,9 @@ public class TuberiaCuerpo extends EntidadEstatica {
 			spiny.getBoundsLeft().intersects(this.getBounds())){
 				spiny.cambiarDireccion();
 		}
+	}
+
+	public void visitar(BolaDeFuego bola){
+		bola.tocar(this);
 	}
 }

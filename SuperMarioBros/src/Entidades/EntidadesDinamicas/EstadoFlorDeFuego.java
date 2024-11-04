@@ -342,7 +342,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 			boolean direccionJugador = jugador.getMiraDerecha();
 
 			BolaDeFuego bola = new BolaDeFuego(new Sprite("/ImagenesEntidades/Mario/BolaDeFuego.gif"), jugador.getX(),
-					(int) jugador.getY(), direccionJugador);
+					(int) jugador.getY(), direccionJugador, jugador.getPartida());
 
 			if (jugador.getMiraDerecha()) {
 				bola.setX(jugador.getPosX() + jugador.getAncho());

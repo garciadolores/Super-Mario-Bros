@@ -274,12 +274,14 @@ public class Partida {
 			
 			if(!bolas.isEmpty()){
 				for(BolaDeFuego bola : bolas){
-					if(bola.getBounds().intersects(bloque.getBounds())){
+					bloque.visitar(bola);
+
+					/*if(bola.getBounds().intersects(bloque.getBounds())){
 						bola.setVelY(-4);
 					}
 					if(bola.getBoundsLateral().intersects(bloque.getBounds())){
 						bolaEliminada = bola;
-					}					
+					}*/					
 				}
 			}
 		}
@@ -320,9 +322,7 @@ public class Partida {
 			
 				for(BolaDeFuego bola : bolas){
 					if(bola.getBounds().intersects(enemigo.getBounds())){
-						//enemigoAEliminar(enemigo);
 						enemigo.visitar(bola);
-						getPanel().remove((ObserverEntidades)enemigo.getObserver());
 						enemigoEliminado = enemigo;
 						bolaEliminada = bola;
 					}
@@ -361,6 +361,10 @@ public class Partida {
 
 	public void agregarEnemigoALista(Spiny spiny) {
 		spinyEncolado = spiny;
+	}
+
+	public void bolaAEliminar(BolaDeFuego bola){
+		bolaEliminada = bola;
 	}
 
 	public synchronized void detectarColisionesEnemigosBloques() {

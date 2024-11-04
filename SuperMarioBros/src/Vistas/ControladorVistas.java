@@ -1,16 +1,9 @@
 package Vistas;
 
 import java.awt.Dialog;
-import java.awt.Dimension;
-import javax.swing.ImageIcon;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import Comportamiento.GeneradorNivel;
-import Comportamiento.KeyInput;
 import Comportamiento.Musica;
-import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
 import Fabricas.AbstractFactory;
@@ -24,7 +17,6 @@ import java.io.FileOutputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
-import java.util.List;
 import java.io.ObjectInputStream;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -54,7 +46,6 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		configurarVentana();
 		registrarOyenteVentana();
 
-		// Ranking
 		topJugadores = new TopJugadores();
 		inicioTopJugadores();
 	}
@@ -78,13 +69,8 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		ventana.setSize(ConstantesVistas.VENTANA_ANCHO, ConstantesVistas.VENTANA_ALTO);
 		ventana.setLocationRelativeTo(null);
 		ventana.setVisible(true);
-
-		// guardado de top jugadores ranking
 		ventana.addWindowListener(new WindowAdapter() {
 			public void windowClosing(WindowEvent e) {
-				// codigoTemporal para mostrar ranking,hasta tener implementado
-				// el final de partida
-				// a falta de final de partida,se guarda cuando se cierra
 				if (panelPantallaPartida.getPartidaActual() != null) {
 					cierreDeJuego();
 				}
@@ -101,12 +87,6 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		ventana.setContentPane(panelPantallaDerrota);
 		panelPantallaDerrota.requestFocus();
 		refrescar();
-	}
-
-	@Override
-	public void mostrarPantallaPartida() {
-		// TODO Auto-generated method stub
-
 	}
 
 	@Override
@@ -139,35 +119,18 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void accionarPantallaPuntajes() {
-		// 1. Crear el PanelPantallaPuntaje
-		PanelPantallaPuntaje panelPuntajes = new PanelPantallaPuntaje(this); // Asumiendo que PanelPantallaPuntaje
-																				// necesita el ControladorDeVistas
-
+		PanelPantallaPuntaje panelPuntajes = new PanelPantallaPuntaje(this);
 		panelPuntajes.mostrarRanking(topJugadores);
-
-		// 2. Crear el JDialog
-		JDialog dialog = new JDialog(ventana, "Ranking", Dialog.ModalityType.APPLICATION_MODAL); // Usando 'ventana'
-																									// como padre
-
-		// 3. Agregar el panel al diálogo
+		JDialog dialog = new JDialog(ventana, "Ranking", Dialog.ModalityType.APPLICATION_MODAL);
 		dialog.getContentPane().add(panelPuntajes);
-
-		// 4. Configurar y mostrar el diálogo
 		dialog.pack();
-		dialog.setLocationRelativeTo(null); // Centrar en la pantalla
-		// dialog.setVisible(true);
+		dialog.setLocationRelativeTo(null);
 	}
 
 	@Override
 	public void accionarPantallaModoJuego() {
 		ventana.setContentPane(panelPantallaModoJuego);
 		refrescar();
-	}
-
-	@Override
-	public void cambiarModoJuego(int modo) {
-		// TODO Auto-generated method stub
-
 	}
 
 	public void mostrarPantallaInicial() {
@@ -238,5 +201,4 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		Observer observer = panelPantallaPartida.agregarEntidadesLogicas(powerUp);
 		powerUp.setObserver(observer);
 	}
-
 }

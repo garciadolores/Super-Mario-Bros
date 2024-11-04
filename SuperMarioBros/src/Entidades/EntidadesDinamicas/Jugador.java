@@ -385,22 +385,24 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		hacerInmune();
 		this.observer.actualizar();
 
-		timer = new Timer();
-		timer.schedule(new TimerTask() {
-			@Override
-			public void run() {
-				x = posicionInicialX;
-				y = posicionInicialY;
-				sprite = new Sprite("/ImagenesEntidades/" + getPartida().getFabrica().toString()
-						+ "/Estados/Normal/MarioDerecha.png");
-				setVelY(0);
-				movimientoBloqueado = false;
-				hacerVulnerable();
-				estaMuerto = false;
-				observer.actualizar();
-				getPartida().getMusica().reproducirMusicaDeFondo();
-			}
-		}, 3000);
+	    timer = new Timer();
+	    timer.schedule(new TimerTask() {
+	        @Override
+	        public void run() {
+	            x = posicionInicialX;
+	            y = posicionInicialY;
+	            sprite = new Sprite("/ImagenesEntidades/"+getPartida().getFabrica().toString()+"/Estados/Normal/MarioDerecha.png");
+	            setVelY(0); 
+	            movimientoBloqueado = false;
+	            hacerVulnerable();
+	            estaMuerto = false;
+	            observer.actualizar(); 
+				if (vidas == 0) {
+					getPartida().getJuego().perderJuego();
+					getPartida().getMusica().reproducirSonido("morir2");
+				}
+	        }
+	    }, 3000); 
 	}
 
 	public void hacerInmune() {

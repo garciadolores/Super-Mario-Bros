@@ -39,7 +39,6 @@ public class Juego {
 	}
 
 	public void perderJuego() {
-		partidaActual.getMusica().detenerMusicaDeFondo();
 		controladorVistas.mostrarPantallaFinJuego();
 	}
 
@@ -64,7 +63,7 @@ public class Juego {
 		return partidaActual;
 	}
 
-	protected void registrarObservers() {
+	public void registrarObservers() {
 		registrarObserverJugador(partidaActual.getJugador());
 		registrarObserversParaEntidades(partidaActual.getPowerUps());
 		registrarObserversParaEntidades(partidaActual.getEnemigos());
@@ -103,8 +102,26 @@ public class Juego {
 	public int getNumeroNivel() {
 		return numeroNivelActual;
 	}
+	
+	public void reiniciarJuego() {
+		controladorVistas.reiniciarJuego();
+	}
 
-	// Generar niveles
+	public void reiniciarNivel() {
+		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
+			numeroNivelActual = 1;
+			partidaActual.getPanel().reiniciarNivel();
+		}
+		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {
+			numeroNivelActual = 2;
+			partidaActual.getPanel().reiniciarNivel();
+		}
+		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-3.txt")) {
+			numeroNivelActual = 3;
+			partidaActual.getPanel().reiniciarNivel();
+		}
+	}
+	
 	public void ganarNivel(Jugador jugador, Partida partida) {
 
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {

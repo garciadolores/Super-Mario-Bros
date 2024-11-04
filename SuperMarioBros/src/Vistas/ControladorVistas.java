@@ -2,29 +2,24 @@ package Vistas;
 
 import java.awt.Dialog;
 import java.awt.Dimension;
-
 import javax.swing.ImageIcon;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
 import Comportamiento.GeneradorNivel;
 import Comportamiento.KeyInput;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.EntidadDinamica;
-//import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
 import Fabricas.AbstractFactory;
-//import Juego.Entidad;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Juego;
 import Juego.Partida;
 import Juego.TopJugadores;
 import java.io.FileNotFoundException;
-
 import java.io.FileOutputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -132,6 +127,10 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		panelPantallaPartida.mostrarImagenEntreNivel();
 	}
 
+	public void reiniciarJuego() {
+		this.mostrarPantallaInicial();
+	}
+	
 	@Override
 	public void accionarInicioJuego(AbstractFactory factory) {
 		ventana.setContentPane(panelPantallaPartida);

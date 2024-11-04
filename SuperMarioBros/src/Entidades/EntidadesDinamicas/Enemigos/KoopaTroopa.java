@@ -2,6 +2,7 @@ package Entidades.EntidadesDinamicas.Enemigos;
 
 import Comportamiento.Visitor;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
@@ -95,6 +96,10 @@ public class KoopaTroopa extends Enemigo implements Visitor {
 
 	public void visitar(EntidadEstatica bloque) {
 		bloque.tocar(this);
+	}
+
+	public void visitar(BolaDeFuego bola){
+		bola.recibirDanio(this);
 	}
 
 	public boolean getActivo(){

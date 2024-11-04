@@ -6,6 +6,7 @@ import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
 import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
 import Entidades.EntidadesDinamicas.Enemigos.Goomba;
@@ -138,6 +139,11 @@ public class LadrilloSolido extends EntidadEstatica {
 
 	public void destruir(){
 		destruido = true;
+	}
+
+	
+	public void visitar(BolaDeFuego bola){
+		bola.tocar(this);
 	}
 
 }

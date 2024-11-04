@@ -146,7 +146,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		panelPantallaPartida.getHorizontalScrollBar().setValue(nuevaVistaX);
 	}
 	//test
-	public JScrollPane posCamara() {
+	public JScrollPane getScrollPane() {
 		return scrollPane;
 	}
 
@@ -476,6 +476,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 
 	public JPanel getPanelPartida(){
 		return panelPartida;
+	}
+	
+	public JScrollPane getPanelPantallaPartida() {
+		return panelPantallaPartida;
 	}
 
 }

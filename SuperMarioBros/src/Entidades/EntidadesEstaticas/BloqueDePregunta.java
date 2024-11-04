@@ -72,8 +72,7 @@ public class BloqueDePregunta extends EntidadEstatica {
 	public void liberarPowerUp() {
 		if (!golpeado) {
 			golpeado = true;
-			powerUp.subir();
-			desactivar();
+			powerUp.setSube(true);
 		}
 	}
 
@@ -161,4 +160,5 @@ public class BloqueDePregunta extends EntidadEstatica {
 	public boolean estaActivo() {
 		return activo;
 	}
+
 }

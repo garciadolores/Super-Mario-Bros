@@ -76,13 +76,15 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	public void consumirMoneda(Moneda moneda) {
 		jugador.sumarMoneda();
+		jugador.sumarPuntos(5);
 	}
 
 	@Override
 	public void setSpriteMoviendoseADerecha() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/SuperMarioInvencibleDerecha.gif"));
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/Estrella/SuperMarioInvencibleDerecha.gif"));
 
 	}
 
@@ -90,7 +92,8 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void setSpriteMoviendoseAIzquierda() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/SuperMarioInvencibleIzquierda.gif"));
+			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
+					+ "/Estados/Estrella/SuperMarioInvencibleIzquierda.gif"));
 
 	}
 
@@ -98,7 +101,8 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void setSpriteEstaticoDerecha() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/SuperMarioInvencibleEstaticoDerecha.gif"));
+			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
+					+ "/Estados/Estrella/SuperMarioInvencibleEstaticoDerecha.gif"));
 
 	}
 
@@ -106,7 +110,8 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void setSpriteEstaticoIzquierda() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/SuperMarioInvencibleEstaticoIzquierda.gif"));
+			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
+					+ "/Estados/Estrella/SuperMarioInvencibleEstaticoIzquierda.gif"));
 
 	}
 
@@ -114,7 +119,8 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void setSpriteSaltando() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/SuperMarioInvencibleSaltandoDerecha.gif"));
+			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
+					+ "/Estados/Estrella/SuperMarioInvencibleSaltandoDerecha.gif"));
 
 	}
 
@@ -122,7 +128,8 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void setSpriteSaltandoIzquierda() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Estrella/SuperMarioInvencibleSaltandoIzquierda.gif"));
+			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
+					+ "/Estados/Estrella/SuperMarioInvencibleSaltandoIzquierda.gif"));
 
 	}
 
@@ -179,13 +186,13 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto()+2);
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
 
 			jugador.setEnElAire(false);
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloqueDePregunta.getPosY() + bloqueDePregunta.getAlto());
 			jugador.setVelY(0);
 
 			bloqueDePregunta.liberarPowerUp();
@@ -210,13 +217,13 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void golpear(BloqueSolido bloque) {
 		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto()+2);
+			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto() + 2);
 
 			jugador.setEnElAire(false);
 		}
 
 		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
-			jugador.setPosY(bloque.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloque.getPosY() + bloque.getAlto());
 			jugador.setVelY(0);
 		}
 
@@ -235,13 +242,13 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void golpear(LadrilloSolido ladrillo) {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto()+2);
+			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto() + 2);
 
 			jugador.setEnElAire(false);
 		}
 
 		if (jugador.getBoundsTop().intersects(ladrillo.getBounds())) {
-			jugador.setPosY(ladrillo.getPosY() + jugador.getAlto());
+			jugador.setPosY(ladrillo.getPosY() + ladrillo.getAlto());
 			jugador.setVelY(0);
 		}
 
@@ -260,7 +267,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void golpear(TuberiaCuerpo tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto()+2);
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto() + 2);
 
 			jugador.setEnElAire(false);
 		}
@@ -285,7 +292,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void golpear(TuberiaTope tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto()+2);
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto() + 2);
 
 			jugador.setEnElAire(false);
 		}
@@ -323,12 +330,16 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 		}
 
 	}
-	
+
 	public void jugadorInmune() {
 		jugadorInmune = true;
 	}
-	
+
 	public void jugadorVulnerable() {
 		jugadorInmune = false;
+	}
+
+	@Override
+	public void lanzarBola() {
 	}
 }

@@ -7,7 +7,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 public class KeyInput extends KeyAdapter{
-    protected boolean[] presionada = new boolean[4];
+    protected boolean[] presionada = new boolean[5];
     protected ObserverJugador observer;
     protected Partida partida;
     protected Musica musica;
@@ -44,15 +44,23 @@ public class KeyInput extends KeyAdapter{
     		if (!jugador.getMovimientoBloqueado())
 	    		jugador.setVelX(-5);
 	    		jugador.getEstadoActual().setSpriteMoviendoseAIzquierda();
-	    		presionada[1]= true;
+				jugador.setMiraDerecha(false);
+    		presionada[1]= true;
     	}
     	
     	if(key == KeyEvent.VK_D) {
     		if (!jugador.getMovimientoBloqueado())
 	    		jugador.setVelX(5);
 	    		jugador.getEstadoActual().setSpriteMoviendoseADerecha();
-	    		presionada[2]= true;
+				jugador.setMiraDerecha(true);
+    		presionada[2]= true;
     	}
+
+		if(key == KeyEvent.VK_SPACE && jugador.getTimepoDeGracia() == 0) {
+			jugador.getEstadoActual().lanzarBola();
+			presionada[4] = true;
+			jugador.resetearTiempoDeGracia();
+		}
     }
 	
     public void keyReleased(KeyEvent e) {
@@ -83,6 +91,10 @@ public class KeyInput extends KeyAdapter{
     	
     	if(!presionada[1] && !presionada[2]) {
     		jugador.setVelX(0);
+		}
+
+		if(key == KeyEvent.VK_SPACE) {
+			presionada[4] = false;
 		}
     }
 }

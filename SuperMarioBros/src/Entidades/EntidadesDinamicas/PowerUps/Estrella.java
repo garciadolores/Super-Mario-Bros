@@ -21,7 +21,7 @@ public class Estrella extends PowerUp implements Visitor {
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
-		posicionTope = posicionY - 32;
+		posFinal = y -32;
 	}
 
 	@Override
@@ -52,22 +52,17 @@ public class Estrella extends PowerUp implements Visitor {
 		observer = observerEntidad;
 	}
 
-	@Override
+	
 	public void tick() {
-		cambiarDireccion();
-		if (subiendo && posicionY > posFinal) {
-			posicionY += velocidadY; // Mueve hacia arriba
-		} else {
-			subiendo = false; // Deja de subir al alcanzar el tope
-			stop(); // Detiene el hilo del PowerUp
+		if(sube && posicionY >= posFinal && posicionY <= posInicial){
+			posicionY -= 1;
 		}
-
-		// Actualiza la vista si es necesario
-		if (observer != null) {
-			observer.actualizar();
+		else{
+			sube = false;
 		}
-	}
-
+		this.observer.actualizar();
+	}	
+/* 
 	public void cambiarDireccion() {
 		subiendo = true;
 		float delta = -0.03f;
@@ -87,5 +82,5 @@ public class Estrella extends PowerUp implements Visitor {
 		subiendo = true;
 		// start(); // Inicia el movimiento del PowerUp en un hilo
 		posicionY += -32;
-	}
+	}*/
 }

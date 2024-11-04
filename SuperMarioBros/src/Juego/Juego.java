@@ -33,13 +33,12 @@ public class Juego {
 	public AbstractFactory getFactory() {
 		return fabrica;
 	}
-	
+
 	public GeneradorNivel getGeneradorNivel() {
 		return generadorNivel;
 	}
 
 	public void perderJuego() {
-		partidaActual.getMusica().detenerMusicaDeFondo();
 		controladorVistas.mostrarPantallaFinJuego();
 	}
 
@@ -59,33 +58,33 @@ public class Juego {
 		partidaActual.setJuego(this);
 		return partidaActual;
 	}
-	
+
 	public Partida getPartida() {
 		return partidaActual;
 	}
 
-	protected void registrarObservers() {
+	public void registrarObservers() {
 		registrarObserverJugador(partidaActual.getJugador());
 		registrarObserversParaEntidades(partidaActual.getPowerUps());
-		registrarObserversParaEntidades(partidaActual.getBloques());
 		registrarObserversParaEntidades(partidaActual.getEnemigos());
+		registrarObserversParaEntidades(partidaActual.getBloques());
 	}
-	
+
 	public void eliminarObservers() {
-		//eliminarObserverJugador(partidaActual.getJugador());
+		// eliminarObserverJugador(partidaActual.getJugador());
 		eliminarObserverEntidades(partidaActual.getPowerUps());
-		eliminarObserverEntidades(partidaActual.getBloques());
 		eliminarObserverEntidades(partidaActual.getEnemigos());
+		eliminarObserverEntidades(partidaActual.getBloques());
 	}
-	
+
 	protected void eliminarObserverEntidades(List<? extends Entidad> entidades) {
 		for (Entidad entidad : entidades) {
 			controladorVistas.getPanel().eliminarObserver((ObserverEntidades) entidad.getObserver());
 		}
 	}
-	
+
 	protected void eliminarObserverJugador(Jugador jugador) {
-		//controladorVistas.getPanel().eliminarObserver(jugador.getObserver());
+		// controladorVistas.getPanel().eliminarObserver(jugador.getObserver());
 	}
 
 	protected void registrarObserverJugador(Jugador jugador) {
@@ -99,14 +98,32 @@ public class Juego {
 			entidad.registrarObserver(observer);
 		}
 	}
-	
+
 	public int getNumeroNivel() {
 		return numeroNivelActual;
 	}
+	
+	public void reiniciarJuego() {
+		controladorVistas.reiniciarJuego();
+	}
 
-	// Generar niveles
+	public void reiniciarNivel() {
+		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
+			numeroNivelActual = 1;
+			partidaActual.getPanel().reiniciarNivel();
+		}
+		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {
+			numeroNivelActual = 2;
+			partidaActual.getPanel().reiniciarNivel();
+		}
+		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-3.txt")) {
+			numeroNivelActual = 3;
+			partidaActual.getPanel().reiniciarNivel();
+		}
+	}
+	
 	public void ganarNivel(Jugador jugador, Partida partida) {
-		
+
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
 			numeroNivelActual = 2;
 			controladorVistas.mostrarPantallaEntreNivel();
@@ -127,8 +144,8 @@ public class Juego {
 			controladorVistas.mostrarPantallaEntreNivel();
 
 		}
-		//controladorVistas.accionarInicioJuego(fabrica);
 	}
+
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {

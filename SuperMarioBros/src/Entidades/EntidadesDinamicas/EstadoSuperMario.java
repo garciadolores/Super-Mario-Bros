@@ -116,6 +116,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
 			jugador.getPartida().enemigoAEliminar(goomba);
 			jugador.setVelY(-5);
+			jugador.sumarPuntos(60);
 		}
 	}
 
@@ -132,6 +133,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
 			jugador.getPartida().enemigoAEliminar(koopa);
 			jugador.setVelY(-5);
+			jugador.sumarPuntos(90);
 		}
 	}
 
@@ -148,6 +150,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
 			jugador.getPartida().enemigoAEliminar(lakitu);
 			jugador.setVelY(-5);
+			jugador.sumarPuntos(60);
 		}
 	}
 
@@ -178,6 +181,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
 			jugador.getPartida().enemigoAEliminar(buzzyBeetle);
 			jugador.setVelY(-5);
+			jugador.sumarPuntos(30);
 		}
 	}
 

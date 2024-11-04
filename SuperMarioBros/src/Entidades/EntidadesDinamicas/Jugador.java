@@ -394,7 +394,10 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	            hacerVulnerable();
 	            estaMuerto = false;
 	            observer.actualizar(); 
-	            getPartida().getMusica().reproducirMusicaDeFondo();
+				if (vidas == 0) {
+					getPartida().getJuego().perderJuego();
+					getPartida().getMusica().reproducirSonido("morir2");
+				}
 	        }
 	    }, 3000); 
 	}

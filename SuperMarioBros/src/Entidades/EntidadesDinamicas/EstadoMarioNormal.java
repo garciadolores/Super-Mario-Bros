@@ -108,14 +108,13 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
-				if (jugador.getVidas() == 0);
-					jugador.getPartida().getJuego().perderJuego();
 			}
 		}
 		if (jugador.getBounds().intersects(goomba.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
 			jugador.getPartida().enemigoAEliminar(goomba);
 			jugador.setVelY(-5);
+			jugador.sumarPuntos(60);
 		}
 	}
 
@@ -136,6 +135,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 				jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
 				jugador.getPartida().enemigoAEliminar(koopa);
 				jugador.setVelY(-5);
+				jugador.sumarPuntos(90);
 			}
 		}
 	}
@@ -153,6 +153,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
 			jugador.getPartida().enemigoAEliminar(lakitu);
 			jugador.setVelY(-5);
+			jugador.sumarPuntos(60);
 		}
 	}
 
@@ -187,6 +188,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
 			jugador.getPartida().enemigoAEliminar(buzzyBeetle);
 			jugador.setVelY(-5);
+			jugador.sumarPuntos(30);
 		}
 	}
 
@@ -195,7 +197,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
 			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
-
 			jugador.setEnElAire(false);
 		}
 
@@ -203,7 +204,6 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
 			jugador.setVelY(0);
 			bloqueDePregunta.liberarPowerUp();
-
 			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
 			bloqueDePregunta.visitar(jugador);
 			bloqueDePregunta.getPowerUp().getObserver().actualizar();

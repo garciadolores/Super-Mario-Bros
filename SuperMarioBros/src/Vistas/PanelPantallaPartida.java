@@ -95,7 +95,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		if (partidaActual != null) {
 			this.addKeyListener(new KeyInput(partidaActual, musica));
 		}
-		// agregarPanelPartidaConFondoYScroll();
 		this.requestFocus();
 		etiquetaPuntos();
 		etiquetaVidas();
@@ -150,7 +149,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			JLabel etiquetaJugador = new JLabel();
 			etiquetaJugador.setText(fabrica.toString());
-			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(14f);
 			etiquetaJugador.setFont(pixelFont);
 			etiquetaJugador.setForeground(Color.WHITE);
 			etiquetaJugador.setVisible(true);
@@ -167,7 +166,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		try {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			puntos.setText("score:" + jugador.getPuntos());
-			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(14f);
 			puntos.setFont(pixelFont);
 			puntos.setForeground(Color.WHITE);
 			puntos.setVisible(true);
@@ -202,11 +201,11 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		try {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			vidas.setText("vidas:" + jugador.getVidas());
-			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(14f);
 			vidas.setFont(pixelFont);
 			vidas.setForeground(Color.WHITE);
 			vidas.setVisible(true);
-			vidas.setBounds(250, 20, 200, 50);
+			vidas.setBounds(170, 20, 200, 50);
 			add(vidas, 0);
 			revalidate();
 			repaint();
@@ -219,16 +218,16 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		try {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			monedas.setText("x" + jugador.getMonedas());
-			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(14f);
 			monedas.setFont(pixelFont);
 			monedas.setForeground(Color.WHITE);
 			monedas.setVisible(true);
-			monedas.setBounds(580, 20, 200, 50);
+			monedas.setBounds(470, 20, 200, 50);
 			add(monedas, 0);
 			JLabel iconoMoneda = new JLabel();
 			ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesEntidades/" + fabrica.toString() + "/PowerUps/Moneda.png")); 
 			iconoMoneda.setIcon(iconoImagen);
-			iconoMoneda.setBounds(550, 25, 30, 30); 
+			iconoMoneda.setBounds(430, 25, 30, 30); 
 			add(iconoMoneda, 0);
 			revalidate();
 			repaint();
@@ -242,11 +241,11 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
 			JLabel etiquetaNivel = new JLabel();
 			etiquetaNivel.setText("nivel " + controladorVistas.getJuego().getNumeroNivel());
-			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(14f);
 			etiquetaNivel.setFont(pixelFont);
 			etiquetaNivel.setForeground(Color.WHITE);
 			etiquetaNivel.setVisible(true);
-			etiquetaNivel.setBounds(410, 20, 200, 50);
+			etiquetaNivel.setBounds(300, 20, 200, 50);
 			add(etiquetaNivel, 0);
 			revalidate();
 			repaint();
@@ -258,12 +257,12 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	public void etiquetaTiempo(){
 		try {
 			InputStream is = getClass().getResourceAsStream("/Comportamiento/fuente.ttf");
-			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(18f);
+			Font pixelFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(14f);
 			tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
 			tiempo.setFont(pixelFont);
 			tiempo.setForeground(Color.WHITE);
 			tiempo.setVisible(true);
-			tiempo.setBounds(150, 10, 200, 50);
+			tiempo.setBounds(600, 20, 200, 50);
 			add(tiempo,0);
 			temporizador.setActivo(true);
 			revalidate();
@@ -454,16 +453,21 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	protected void registrarOyenteBotonNextLevel() {
 		nextLevel.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				// stop();
 				refrescar();
 				agregarPanelPartidaConFondoYScroll();
-				// controladorVistas.getJuego().getGeneradorNivel().generarNivel();
 				controladorVistas.accionarInicioJuego(fabrica);
-
 				revalidate();
 				repaint();
 			}
 		});
+	}
+	
+	public void reiniciarNivel() {
+		refrescar();
+		agregarPanelPartidaConFondoYScroll();
+		controladorVistas.accionarInicioJuego(fabrica);
+		revalidate();
+		repaint();
 	}
 
 	public void refrescar() {

@@ -53,7 +53,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private AbstractFactory fabrica;
 	protected JLabel puntos = new JLabel();
 	protected JLabel vidas = new JLabel();
-	protected JLabel monedas = new JLabel();	protected JLabel tiempo = new JLabel();
+	protected JLabel monedas = new JLabel();
+	protected JLabel tiempo = new JLabel();
 
 	private JPanel panelTransicion;
 	private JButton nextLevel;
@@ -225,7 +226,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			monedas.setBounds(470, 20, 200, 50);
 			add(monedas, 0);
 			JLabel iconoMoneda = new JLabel();
-			ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesEntidades/" + fabrica.toString() + "/PowerUps/Moneda.png")); 
+			ImageIcon iconoImagen = new ImageIcon(
+					this.getClass().getResource("/ImagenesEntidades/" + fabrica.toString() + "/PowerUps/Moneda.png"));
 			iconoMoneda.setIcon(iconoImagen);
 			iconoMoneda.setBounds(430, 25, 30, 30); 
 			add(iconoMoneda, 0);
@@ -272,11 +274,11 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		}
 	}
 
-	public void actualizarTiempo(){
-		tiempo.setText("Tiempo: \n"+ temporizador.getTiempo());
+	public void actualizarTiempo() {
+		tiempo.setText("Tiempo: \n" + temporizador.getTiempo());
 	}
 
-	public Temporizador getTemporizador(){
+	public Temporizador getTemporizador() {
 		return temporizador;
 	}
 
@@ -298,21 +300,20 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		return observerEntidad;
 	}
 
-	//test
+	// test
 	public Observer agregarEntidadesLogicasPanelPartida(EntidadLogica entidadLogica) {
 		ObserverEntidades observerEntidad = new ObserverEntidades(entidadLogica);
 		observerEntidad.setEnabled(true);
-		
+
 		observerEntidad.setAlignmentX(jugador.getPosX());
-		observerEntidad.setLocation(jugador.getPosX(), (int)jugador.getPosY());
+		observerEntidad.setLocation(jugador.getPosX(), (int) jugador.getPosY());
 
 		panelPartida.add(observerEntidad, 0);
 		panelPantallaPartida.add(observerEntidad, 0);
 		add(observerEntidad, 0);
-		this.add(observerEntidad,0);
-		scrollPane.add(observerEntidad,0);
-		add(observerEntidad,0);
-		
+		this.add(observerEntidad, 0);
+		scrollPane.add(observerEntidad, 0);
+		add(observerEntidad, 0);
 
 		revalidate();
 		repaint();
@@ -326,19 +327,21 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		this.repaint();
 	}
 
-	/*public void cargarNivel(Partida partida) {
-		partidaActual = partida;
-		jugador = partidaActual.getJugador();
-		panelPartida = new JPanel();
-		panelPartida.setBounds(0, 0, 800, 600);
-		panelPartida.setVisible(true);
-		if (partidaActual != null) {
-			this.addKeyListener(new KeyInput(partidaActual));
-		}
-		this.requestFocus();
-		etiquetaPuntos();
-		etiquetaVidas();
-	}*/
+	/*
+	 * public void cargarNivel(Partida partida) {
+	 * partidaActual = partida;
+	 * jugador = partidaActual.getJugador();
+	 * panelPartida = new JPanel();
+	 * panelPartida.setBounds(0, 0, 800, 600);
+	 * panelPartida.setVisible(true);
+	 * if (partidaActual != null) {
+	 * this.addKeyListener(new KeyInput(partidaActual));
+	 * }
+	 * this.requestFocus();
+	 * etiquetaPuntos();
+	 * etiquetaVidas();
+	 * }
+	 */
 
 	public synchronized void start() {
 		thread = new Thread(this);
@@ -474,7 +477,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		this.removeAll();
 	}
 
-	public JPanel getPanelPartida(){
+	public JPanel getPanelPartida() {
 		return panelPartida;
 	}
 

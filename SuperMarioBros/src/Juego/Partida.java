@@ -23,8 +23,10 @@ public class Partida {
 	protected LinkedList<EntidadEstatica> bloques;
 	protected LinkedList<Enemigo> enemigos;
 	protected LinkedList<BolaDeFuego> bolas;
-	private Enemigo enemigoEncolado = null;
+	protected LinkedList<Spiny> spinys;
+	private Spiny spinyEncolado = null;
 	private Enemigo enemigoEliminado = null;
+	private Spiny spinyEliminado = null;
 	private BolaDeFuego bolaEliminada = null;
 	private LadrilloSolido bloqueARemover = null;
 
@@ -41,6 +43,7 @@ public class Partida {
 		bloques = new LinkedList<EntidadEstatica>();
 		enemigos = new LinkedList<Enemigo>();
 		bolas = new LinkedList<BolaDeFuego>();
+		spinys = new LinkedList<Spiny>();
 	}
 	
 	public void setPanelPantallaPartida(PanelPantallaPartida panel) {
@@ -60,6 +63,10 @@ public class Partida {
 	public void eliminarEntidades() {
 		for (Enemigo enemigo: enemigos) {
 			panel.eliminarObserver((ObserverEntidades) enemigo.getObserver());
+		}
+
+		for (Spiny spiny : spinys) {
+			panel.eliminarObserver((ObserverEntidades) spiny.getObserver());
 		}
 		
 		for (PowerUp power : powerUps) {
@@ -111,6 +118,10 @@ public class Partida {
 		return enemigos;
 	}
 
+	public LinkedList<Spiny> getSpinys() {
+		return spinys;
+	}
+
 	public void agregarJugador(Jugador jugador) {
 		this.jugador = jugador;
 	}
@@ -125,6 +136,15 @@ public class Partida {
 
 	public void agregarEnemigo(Enemigo enemigo) {
 		enemigos.addLast(enemigo);
+	}
+
+	public void agregarSpiny(Spiny spiny) {
+		ObserverEntidades observer = new ObserverEntidades(spiny);
+		spiny.setObserver(observer);
+		spinys.addLast(spiny);
+		observer.setVisible(true);
+
+		panel.getPanelPantallaPartida().add((ObserverEntidades)spiny.getObserver(), 0);
 	}
 
 	public void agregarBola(BolaDeFuego bola){		
@@ -145,6 +165,17 @@ public class Partida {
 			offSet = bola.getPosXInicial() - bola.getPosX();
 		}
 		((ObserverEntidades)bola.getObserver()).setLocation( offSet - offSetPantalla , (int)bola.getPosY());
+	}
+
+	private void ajustarSpiny(Spiny spiny) {
+		int offSet;
+		int offSetPantalla = (int)panel.getPanelPantallaPartida().getHorizontalScrollBar().getValue();
+		if(spiny.getPosXInicial() > offSetPantalla){
+			offSet = spiny.getPosX();
+		}else{
+			offSet = spiny.getPosXInicial() - spiny.getPosX();
+		}
+		((ObserverEntidades)spiny.getObserver()).setLocation( offSet - offSetPantalla , (int)spiny.getPosY());
 	}
 
 	public int cantBolasActivas(){
@@ -174,6 +205,11 @@ public class Partida {
 			for (Enemigo enemigo : enemigos) {
 				enemigo.tick(); // Pasar el panel a tick() de los enemigos
 			}
+
+			for (Spiny spiny : spinys) {
+				spiny.tick();
+				ajustarSpiny(spiny);
+			}
 	
 		for(PowerUp pwrUp : powerUps){
 			pwrUp.tick();
@@ -185,26 +221,26 @@ public class Partida {
 		}
 
 
-		if (enemigoEncolado != null) {
-				agregarEnemigo(enemigoEncolado);
-				ObserverEntidades observerEntidades = new ObserverEntidades(enemigoEncolado);
-				enemigoEncolado.setObserver(observerEntidades);
-				observerEntidades.setVisible(true);
-				panel.agregarEntidadesLogicas(enemigoEncolado);
+		if (spinyEncolado != null) {
+			agregarSpiny(spinyEncolado);
+			/*ObserverEntidades observerEntidades = new ObserverEntidades(spinyEncolado);
+			spinyEncolado.setObserver(observerEntidades);
+			observerEntidades.setVisible(true);
+			panel.agregarEntidadesLogicas(spinyEncolado);
 	
 			// con esta linea de codigo aparece el spini
-				panel.add(observerEntidades, 1);
-				///////////////////////////////////////////
-				enemigoEncolado = null;
-			}
+			panel.add(observerEntidades, 1);
+			///////////////////////////////////////////*/
+			spinyEncolado = null;
+		}
 	
-			if (bloqueARemover != null) {
-				getBloques().remove(bloqueARemover);
-				panel.getPanelPartida().repaint();
+		if (bloqueARemover != null) {
+			getBloques().remove(bloqueARemover);
+			panel.getPanelPartida().repaint();
 			panel.eliminarObserver((ObserverEntidades)bloqueARemover.getObserver());
 			
 			bloqueARemover = null;
-			}
+		}
 	
 		if(bolaEliminada != null){
 			bolas.remove(bolaEliminada);
@@ -228,6 +264,7 @@ public class Partida {
 		enemigos.clear();
 		bloques.clear();
 		powerUps.clear();
+		spinys.clear();
 	}
 
 	public synchronized void detectarColisionesEstaticas() {
@@ -280,12 +317,41 @@ public class Partida {
 				enemigo.visitar(jugador);
 				panel.actualizarPuntos();
 				panel.actualizarVidas();
+			
+				for(BolaDeFuego bola : bolas){
+					if(bola.getBounds().intersects(enemigo.getBounds())){
+						//enemigoAEliminar(enemigo);
+						enemigo.visitar(bola);
+						getPanel().remove((ObserverEntidades)enemigo.getObserver());
+						enemigoEliminado = enemigo;
+						bolaEliminada = bola;
+					}
+				}
+		}
+
+		for(Spiny spiny : spinys){
+			if(jugador.getBounds().intersects(spiny.getBounds()))
+				spiny.visitar(jugador);
+				panel.actualizarPuntos();
+				panel.actualizarVidas();
+
+				for(BolaDeFuego bola : bolas){
+					if(bola.getBounds().intersects(spiny.getBounds())){
+						enemigoAEliminar(spiny);
+						bola.recibirDanio(spiny);
+						spinyEliminado = spiny;
+						bolaEliminada = bola;
+					}
+				}
 		}
 
 		if(enemigoEliminado != null) {
 			enemigos.remove(enemigoEliminado);
 			enemigoEliminado = null;
-			
+		}
+		if(spinyEliminado != null) {
+			spinys.remove(spinyEliminado);
+			spinyEliminado = null;
 		}
 	}
 
@@ -293,8 +359,8 @@ public class Partida {
 		powUpRemover = powerUp;
 	}
 
-	public void agregarEnemigoALista(Enemigo enem) {
-		enemigoEncolado = enem;
+	public void agregarEnemigoALista(Spiny spiny) {
+		spinyEncolado = spiny;
 	}
 
 	public synchronized void detectarColisionesEnemigosBloques() {
@@ -302,6 +368,11 @@ public class Partida {
 		for (Enemigo enemigo : enemigos) {
 			for (EntidadEstatica bloque : bloques) {
 				enemigo.visitar(bloque);
+			}
+		}
+		for (Spiny spiny : spinys) {
+			for (EntidadEstatica bloque : bloques) {
+				spiny.visitar(bloque);
 			}
 		}
 	}

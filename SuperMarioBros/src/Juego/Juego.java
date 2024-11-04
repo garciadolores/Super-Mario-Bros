@@ -41,6 +41,8 @@ public class Juego {
 		controladorVistas.getPanel().revalidate();
 		controladorVistas.getPanel().repaint();
 		controladorVistas.mostrarPantallaFinJuego();
+		generadorNivel.setRutaArchivo("/Juego/nivelMario-1.txt");
+		
 	}
 
 	public void setControladorVistas(ControladorEntreJuegoVista controladorVistas) {

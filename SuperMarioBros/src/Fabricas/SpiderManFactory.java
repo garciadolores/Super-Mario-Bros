@@ -109,7 +109,7 @@ public class SpiderManFactory implements AbstractFactory {
 
 	@Override
 	public BuzzyBeetle crearBuzzyBeetle(int x, int y, Partida partida) {
-		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Spiderman/Enemigos/BuzzyBeetle.gif");
+		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Spiderman/Enemigos/BuzzyBeetleDerecha.gif");
 		return new BuzzyBeetle(rutaSprite, x, y, partida, this);
 	}
 
@@ -133,7 +133,7 @@ public class SpiderManFactory implements AbstractFactory {
 
 	@Override
 	public Goomba crearGoomba(int x, int y, Partida partida) {
-		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Spiderman/Enemigos/Goomba.gif");
+		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Spiderman/Enemigos/GoombaDerecha.gif");
 		return new Goomba(rutaSprite, x, y, partida, this);
 	}
 

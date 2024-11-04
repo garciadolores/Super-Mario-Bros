@@ -29,11 +29,7 @@ public class KoopaTroopa extends Enemigo implements Visitor {
 	}
 
 	public interface EstadosKoopaTroopa {
-
-		//void tick();
-
 		String stringSprite();
-
 	}
 
 	public void setEstaActivo(boolean esta) {

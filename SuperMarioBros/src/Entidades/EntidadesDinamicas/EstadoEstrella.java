@@ -78,6 +78,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void consumirMoneda(Moneda moneda) {
 		jugador.sumarMoneda();
 		jugador.sumarPuntos(5);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarMoneda");
 	}
 
 	public void setSpriteMoviendoseADerecha() {

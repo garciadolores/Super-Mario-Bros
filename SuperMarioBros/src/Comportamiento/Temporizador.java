@@ -11,7 +11,7 @@ public class Temporizador {
     }
 
     public Temporizador(){
-        this(7);
+        this(300);
     }
     
     public void reiniciarTemporizador() {

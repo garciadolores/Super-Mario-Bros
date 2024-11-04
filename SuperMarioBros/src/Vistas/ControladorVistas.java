@@ -64,9 +64,9 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	public PanelPantallaPartida getPanelPantallaPartida() {
 		return panelPantallaPartida;
 	}
-	
+
 	public void registrarOyenteVentana() {
-		
+
 	}
 
 	public void configurarVentana() {
@@ -89,7 +89,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 			}
 		});
 	}
-	
+
 	public PanelPantallaPartida getPanel() {
 		return panelPantallaPartida;
 	}
@@ -130,7 +130,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	public void reiniciarJuego() {
 		this.mostrarPantallaInicial();
 	}
-	
+
 	@Override
 	public void accionarInicioJuego(AbstractFactory factory) {
 		ventana.setContentPane(panelPantallaPartida);
@@ -145,23 +145,23 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	@Override
 	public void accionarPantallaPuntajes() {
 		// 1. Crear el PanelPantallaPuntaje
-		PanelPantallaPuntaje panelPuntajes = new PanelPantallaPuntaje(this); // Asumiendo que PanelPantallaPuntaje necesita el ControladorDeVistas
-        
+		PanelPantallaPuntaje panelPuntajes = new PanelPantallaPuntaje(this); // Asumiendo que PanelPantallaPuntaje
+																				// necesita el ControladorDeVistas
+
 		panelPuntajes.mostrarRanking(topJugadores);
 
 		// 2. Crear el JDialog
-		JDialog dialog = new JDialog(ventana, "Ranking", Dialog.ModalityType.APPLICATION_MODAL); // Usando 'ventana' como padre
-	
+		JDialog dialog = new JDialog(ventana, "Ranking", Dialog.ModalityType.APPLICATION_MODAL); // Usando 'ventana'
+																									// como padre
+
 		// 3. Agregar el panel al diálogo
 		dialog.getContentPane().add(panelPuntajes);
-	
+
 		// 4. Configurar y mostrar el diálogo
 		dialog.pack();
 		dialog.setLocationRelativeTo(null); // Centrar en la pantalla
-		//dialog.setVisible(true); 
+		// dialog.setVisible(true);
 	}
-
-	
 
 	@Override
 	public void accionarPantallaModoJuego() {

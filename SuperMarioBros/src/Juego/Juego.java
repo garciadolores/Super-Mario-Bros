@@ -102,7 +102,7 @@ public class Juego {
 	public int getNumeroNivel() {
 		return numeroNivelActual;
 	}
-	
+
 	public void reiniciarJuego() {
 		controladorVistas.reiniciarJuego();
 	}
@@ -121,7 +121,7 @@ public class Juego {
 			partidaActual.getPanel().reiniciarNivel();
 		}
 	}
-	
+
 	public void ganarNivel(Jugador jugador, Partida partida) {
 
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {

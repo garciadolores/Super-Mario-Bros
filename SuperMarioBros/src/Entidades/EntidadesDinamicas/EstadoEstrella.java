@@ -30,12 +30,19 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	private Timer timer;
 	private AbstractFactory fabrica;
 	private boolean jugadorInmune;
+	private int contador = 0;
 
 	public EstadoEstrella(Jugador jugador) {
 		this.jugador = jugador;
 		jugador.setEsInvencible(true);
 		jugador.getObserver().actualizar();
+		jugador.getPartida().getMusica().pausarMusicaDeFondo();
+		jugador.getPartida().getMusica().reproducirSonido("estadoEstrella");
 		iniciarTemporizador();
+	}
+	
+	public void setJugadorInmune(boolean valor) {
+		jugadorInmune = valor;
 	}
 
 	private void iniciarTemporizador() {
@@ -50,7 +57,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 				jugador.cambiarEstadoActual(jugador.getEstadoAnterior()); // Cambia el estado de Mario a normal
 				timer.cancel(); // Cancela el temporizador
 				jugador.getObserver().actualizar();
-
+				jugador.getPartida().getMusica().reproducirMusicaDeFondo();
 			}
 		}, 10000);
 	}
@@ -75,6 +82,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	public void consumirMoneda(Moneda moneda) {
 		jugador.sumarMoneda();
 		jugador.sumarPuntos(5);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarMoneda");
 	}
 
 	public void setSpriteMoviendoseADerecha() {
@@ -118,6 +126,11 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		if (!jugadorInmune)
 			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
 					+ "/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
+	}
+	
+	@Override
+	public void setSpriteLanzandoBolaDeFuego() {
+		
 	}
 
 	@Override
@@ -186,14 +199,17 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosY(bloqueDePregunta.getPosY() + bloqueDePregunta.getAlto());
+			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
 			jugador.setVelY(0);
-
 			bloqueDePregunta.liberarPowerUp();
-
+			contador++;
+			if (contador == 1) {
+				jugador.getPartida().getMusica().reproducirSonido("aparecePowerUp");
+			}
 			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
 			bloqueDePregunta.visitar(jugador);
 			bloqueDePregunta.getPowerUp().getObserver().actualizar();
+
 		}
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {

@@ -2,8 +2,6 @@ package Juego;
 
 import java.awt.EventQueue;
 import java.util.List;
-import java.util.Timer;
-
 import Comportamiento.GeneradorNivel;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
@@ -23,7 +21,6 @@ public class Juego {
 	protected Partida partidaActual;
 	protected ObserverJugador observerJ;
 	protected int numeroNivelActual = 1;
-	protected Timer timerGlobal;
 
 	public Juego() {
 		fabrica = new MarioFactory();
@@ -39,6 +36,10 @@ public class Juego {
 	}
 
 	public void perderJuego() {
+		partidaActual.limpiarEntidades();
+		controladorVistas.getPanel().refrescar();
+		controladorVistas.getPanel().revalidate();
+		controladorVistas.getPanel().repaint();
 		controladorVistas.mostrarPantallaFinJuego();
 	}
 
@@ -46,15 +47,12 @@ public class Juego {
 		this.controladorVistas = controladorVistas;
 	}
 
-	// Operaciones de interfaz ControladorEntreJuegoVista
-
 	public Partida iniciar(AbstractFactory factory, Musica musica) {
 		generadorNivel.cambiarFabrica(factory);
 		partidaActual = generadorNivel.generarNivel();
 		partidaActual.setFabrica(factory);
 		partidaActual.setMusica(musica);
 		registrarObservers();
-		controladorVistas.mostrarPantallaPartida();
 		partidaActual.setJuego(this);
 		return partidaActual;
 	}
@@ -71,7 +69,6 @@ public class Juego {
 	}
 
 	public void eliminarObservers() {
-		// eliminarObserverJugador(partidaActual.getJugador());
 		eliminarObserverEntidades(partidaActual.getPowerUps());
 		eliminarObserverEntidades(partidaActual.getEnemigos());
 		eliminarObserverEntidades(partidaActual.getBloques());
@@ -81,10 +78,6 @@ public class Juego {
 		for (Entidad entidad : entidades) {
 			controladorVistas.getPanel().eliminarObserver((ObserverEntidades) entidad.getObserver());
 		}
-	}
-
-	protected void eliminarObserverJugador(Jugador jugador) {
-		// controladorVistas.getPanel().eliminarObserver(jugador.getObserver());
 	}
 
 	protected void registrarObserverJugador(Jugador jugador) {
@@ -102,31 +95,38 @@ public class Juego {
 	public int getNumeroNivel() {
 		return numeroNivelActual;
 	}
-	
+
 	public void reiniciarJuego() {
+		generadorNivel.setRutaArchivo("/Juego/nivelMario-1.txt");
 		controladorVistas.reiniciarJuego();
 	}
 
 	public void reiniciarNivel() {
+
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
 			numeroNivelActual = 1;
+			partidaActual.getPanel().getTemporizador().reiniciarTemporizador();
 			partidaActual.getPanel().reiniciarNivel();
 		}
+
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {
 			numeroNivelActual = 2;
 			partidaActual.getPanel().reiniciarNivel();
 		}
+
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-3.txt")) {
 			numeroNivelActual = 3;
 			partidaActual.getPanel().reiniciarNivel();
 		}
 	}
-	
+
 	public void ganarNivel(Jugador jugador, Partida partida) {
 
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
 			numeroNivelActual = 2;
 			controladorVistas.mostrarPantallaEntreNivel();
+			partidaActual.getMusica().detenerMusicaDeFondo();
+			partidaActual.getMusica().reproducirSonido("ganarNivel");
 			partidaActual.setMover(false);
 			partidaActual.limpiarEntidades();
 			generadorNivel.setRutaArchivo("/Juego/nivelMario-2.txt");
@@ -135,14 +135,18 @@ public class Juego {
 		} else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {
 			numeroNivelActual = 3;
 			controladorVistas.mostrarPantallaEntreNivel();
+			partidaActual.getMusica().detenerMusicaDeFondo();
+			partidaActual.getMusica().reproducirSonido("ganarNivel");
 			partidaActual.setMover(false);
 			partidaActual.limpiarEntidades();
 			generadorNivel.setRutaArchivo("/Juego/nivelMario-3.txt");
 			registrarObservers();
 
 		} else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-3.txt")) {
-			controladorVistas.mostrarPantallaEntreNivel();
-
+			partidaActual.limpiarEntidades();
+			controladorVistas.mostrarPantallaGanarJuego();
+			partidaActual.getMusica().detenerMusicaDeFondo();
+			partidaActual.getMusica().reproducirSonido("ganarNivel");
 		}
 	}
 

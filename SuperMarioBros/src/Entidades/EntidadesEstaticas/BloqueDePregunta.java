@@ -7,6 +7,7 @@ import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
@@ -23,19 +24,23 @@ public class BloqueDePregunta extends EntidadEstatica {
 	protected boolean golpeado = false;
 	protected PowerUp powerUp;
 	protected boolean activo = true;
+	protected boolean tienePowerUp = true;
 
 	public BloqueDePregunta(Sprite sprite, int x, int y, AbstractFactory factory, PowerUp powerUp) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
-		// this.partida = partida;
 		this.powerUp = powerUp;
 	}
 
 	@Override
 	public Sprite getSprite() {
 		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Bloques/BloqueDePregunta.gif");
+	}
+	
+	public void setSprite(Sprite imagen) {
+		sprite = imagen;
 	}
 
 	@Override
@@ -73,9 +78,14 @@ public class BloqueDePregunta extends EntidadEstatica {
 		if (!golpeado) {
 			golpeado = true;
 			powerUp.setSube(true);
+			tienePowerUp = false;
 		}
 	}
 
+	public boolean tienePowerUp() {
+		return tienePowerUp;
+	}
+	
 	@Override
 	public void visitar(Jugador jugador) {
 		jugador.golpear(this);
@@ -160,5 +170,8 @@ public class BloqueDePregunta extends EntidadEstatica {
 	public boolean estaActivo() {
 		return activo;
 	}
-
+	
+	public void visitar(BolaDeFuego bola){
+		bola.tocar(this);
+	}
 }

@@ -1,5 +1,6 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
@@ -73,12 +74,12 @@ public class Lakitu extends Enemigo {
 			//permite un bucle el el cual se aparece un spiny
 			if(contador < 500 ) {
 				contador++;
-			}else {
+			}else if(partida.getSpinys().size() < 4){
 				//reinicia el contador, genera un spiny
 				contador = 0;
-				Spiny nuevoSpiny = new Spiny(new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Spiny.png"), posicionX, (int)posicionY+20, partida, fabrica);
+				Spiny nuevoSpiny = new Spiny(new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Spiny.gif"), posicionX, (int)posicionY+20, partida, fabrica);
 				//partida.getPanel().agregarEntidadesLogicas(nuevoSpiny);
-				nuevoSpiny.registrarObserver(getObserver());
+				//nuevoSpiny.registrarObserver(getObserver());
 				partida.agregarEnemigoALista(nuevoSpiny);
 			}
 			
@@ -129,5 +130,9 @@ public class Lakitu extends Enemigo {
 
 	public void visitar(EntidadEstatica bloque) {
 		bloque.tocar(this);
+	}
+
+	public void visitar(BolaDeFuego bola){
+		bola.recibirDanio(this);
 	}
 }

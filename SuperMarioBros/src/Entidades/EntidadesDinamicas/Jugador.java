@@ -87,6 +87,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void setSpriteSaltando();
 
 		void setSpriteSaltandoIzquierda();
+		
+		void setSpriteLanzandoBolaDeFuego();
 
 		void recibirDanio(Goomba goomba);
 
@@ -119,6 +121,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void jugadorVulnerable();
 
 		void lanzarBola();
+
+		void setJugadorInmune(boolean valor);
 	}
 
 	public EstadosMario getEstadoActual() {
@@ -374,35 +378,39 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	}
 
 	public void morir() {
-		this.getPartida().getMusica().detenerMusicaDeFondo();
-		this.getPartida().getMusica().reproducirSonido("morir");
-		sprite = new Sprite(
-				"/ImagenesEntidades/" + getPartida().getFabrica().toString() + "/Estados/Normal/marioMuriendo.png");
-		movimientoBloqueado = true;
-		estaMuerto = true;
-		setVelY(-10);
-		setVelX(0);
-		hacerInmune();
-		this.observer.actualizar();
-
-	    timer = new Timer();
-	    timer.schedule(new TimerTask() {
-	        @Override
-	        public void run() {
-	            x = posicionInicialX;
-	            y = posicionInicialY;
-	            sprite = new Sprite("/ImagenesEntidades/"+getPartida().getFabrica().toString()+"/Estados/Normal/MarioDerecha.png");
-	            setVelY(0); 
-	            movimientoBloqueado = false;
-	            hacerVulnerable();
-	            estaMuerto = false;
-	            observer.actualizar(); 
-				if (vidas == 0) {
-					getPartida().getJuego().perderJuego();
-					getPartida().getMusica().reproducirSonido("morir2");
-				}
-	        }
-	    }, 3000); 
+		if (!esInvencible) {
+			this.getPartida().getMusica().detenerMusicaDeFondo();
+			this.getPartida().getMusica().reproducirSonido("morir");
+			sprite = new Sprite("/ImagenesEntidades/" + getPartida().getFabrica().toString() + "/Estados/Normal/marioMuriendo.png");
+			movimientoBloqueado = true;
+			estaMuerto = true;
+			getPartida().getPanel().getTemporizador().setActivo(false);
+			setVelY(-10);
+			setVelX(0);
+			hacerInmune();
+			this.observer.actualizar();
+		    timer = new Timer();
+		    timer.schedule(new TimerTask() {
+		        @Override
+		        public void run() {
+		            x = posicionInicialX;
+		            y = posicionInicialY;
+		            sprite = new Sprite("/ImagenesEntidades/"+getPartida().getFabrica().toString()+"/Estados/Normal/MarioDerecha.png");
+		            setVelY(0); 
+		            movimientoBloqueado = false;
+		            hacerVulnerable();
+		            estaMuerto = false;
+		            observer.actualizar(); 
+					if (vidas == 0) {
+						getPartida().getJuego().perderJuego();
+						getPartida().getMusica().reproducirSonido("morir2");
+					}
+					if (vidas != 0) {
+						getPartida().getMusica().reproducirMusicaDeFondo();
+					}
+		        }
+		    }, 3000); 
+		}
 	}
 
 	public void hacerInmune() {

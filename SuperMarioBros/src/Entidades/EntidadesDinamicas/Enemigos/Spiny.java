@@ -1,6 +1,7 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
 import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
@@ -19,6 +20,7 @@ public class Spiny extends Enemigo implements Visitor{
 	private boolean irDerecha;
 	private boolean recienCreado;
 	private boolean activo = true;
+	private int posicionXInicial;
 
 	public Spiny(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -27,6 +29,7 @@ public class Spiny extends Enemigo implements Visitor{
 		fabrica = factory;
 		tocoSuelo = false;
 		velocidadX = 0;
+		posicionXInicial = x;
 		recienCreado = true;
 	}
 	
@@ -46,6 +49,10 @@ public class Spiny extends Enemigo implements Visitor{
 	@Override
 	public float getPosY() {
 		return posicionY;
+	}
+
+	public int getPosXInicial() {
+		return posicionXInicial;
 	}
 
 	public void setearDireccion() {
@@ -136,5 +143,9 @@ public class Spiny extends Enemigo implements Visitor{
 
 	public void visitar(EntidadEstatica bloque) {
 		bloque.tocar(this);
+	}
+
+	public void visitar(BolaDeFuego bola){
+		bola.recibirDanio(this);
 	}
 }

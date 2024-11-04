@@ -149,10 +149,9 @@ public class Juego {
 			registrarObservers();
 
 		} else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-3.txt")) {
-			controladorVistas.mostrarPantallaEntreNivel();
+			controladorVistas.mostrarPantallaGanarJuego();
 			partidaActual.getMusica().detenerMusicaDeFondo();
 			partidaActual.getMusica().reproducirSonido("ganarNivel");
-
 		}
 	}
 

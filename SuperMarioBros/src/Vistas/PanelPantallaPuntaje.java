@@ -29,7 +29,7 @@ public class PanelPantallaPuntaje extends JPanel {
 
     public void mostrarRanking(TopJugadores topJugadores) {
         // 1. Crear el JDialog
-        JDialog dialog = new JDialog((JFrame) SwingUtilities.getWindowAncestor(this), "Ranking", Dialog.ModalityType.APPLICATION_MODAL); 
+        JDialog dialog = new JDialog((JFrame) SwingUtilities.getWindowAncestor(this), "Top 5 Jugadores", Dialog.ModalityType.APPLICATION_MODAL); 
 
         // 2. Crear el panel que contendrá el ranking
         JPanel rankingPanel = new JPanel();
@@ -42,7 +42,7 @@ public class PanelPantallaPuntaje extends JPanel {
         // 4. Agregar los datos al panel
         topJugadores.acomodar();
         for (int i = 0; i < topJugadores.getRanking().size() & i<5; i++) {
-            JLabel label = new JLabel(topJugadores.getRanking().get(i).getNombre()+" "+(i+1)  +" : " + topJugadores.getRanking().get(i).getPuntaje());
+            JLabel label = new JLabel((i+1) + topJugadores.getRanking().get(i).getNombre()+" "  +"  Puntaje " + topJugadores.getRanking().get(i).getPuntaje());
             rankingPanel.add(label);
         }
         /*TopJugadores top = topJugadores;
@@ -55,7 +55,9 @@ public class PanelPantallaPuntaje extends JPanel {
 
         // 6. Configurar el diálogo
         dialog.pack(); // Ajustar el tamaño al contenido
-        dialog.setLocationRelativeTo(this); // Centrar el diálogo respecto al panel principal
+        //dialog.setLocationRelativeTo(this);// Centrar el diálogo respecto al panel principal
+        dialog.setLocation(845,502);
+        dialog.setSize(200, 120);
         dialog.setVisible(true); // Mostrar el diálogo
     }
 }

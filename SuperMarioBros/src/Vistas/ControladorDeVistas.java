@@ -10,6 +10,8 @@ public interface ControladorDeVistas {
 
 	public void accionarPantallaModoJuego();
 
+	public void accionarPantallaNombre();
+
 	public void cambiarModoJuego(int modo);
 
 	public Juego getJuego();

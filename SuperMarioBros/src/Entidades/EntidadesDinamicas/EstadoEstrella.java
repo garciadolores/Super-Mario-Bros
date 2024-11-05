@@ -40,7 +40,7 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		jugador.getPartida().getMusica().reproducirSonido("estadoEstrella");
 		iniciarTemporizador();
 	}
-	
+
 	public void setJugadorInmune(boolean valor) {
 		jugadorInmune = valor;
 	}
@@ -54,8 +54,8 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 			}
 
 			private void cambiarAEstadoAnterior() {
-				jugador.cambiarEstadoActual(jugador.getEstadoAnterior()); // Cambia el estado de Mario a normal
-				timer.cancel(); // Cancela el temporizador
+				jugador.cambiarEstadoActual(jugador.getEstadoAnterior());
+				timer.cancel();
 				jugador.getObserver().actualizar();
 				jugador.getPartida().getMusica().reproducirMusicaDeFondo();
 			}
@@ -131,10 +131,10 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
 					+ "/Estados/Estrella/MarioInvencibleSaltandoIzquierda.gif"));
 	}
-	
+
 	@Override
 	public void setSpriteLanzandoBolaDeFuego() {
-		
+
 	}
 
 	@Override

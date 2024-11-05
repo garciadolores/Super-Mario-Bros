@@ -67,12 +67,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		layeredPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 
-		// Crear el panel que contiene el juego
 		panelPartida = new JPanel();
 		panelPartida.setLayout(null);
 		panelPartida.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 
-		// Crear la camara
 		scrollPane = new JScrollPane(panelPartida);
 		scrollPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		scrollPane.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);

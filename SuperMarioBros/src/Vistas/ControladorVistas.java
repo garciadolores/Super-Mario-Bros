@@ -29,8 +29,8 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	protected PanelPantallaPuntaje panelPantallaPuntaje;
 	protected PanelPantallaDerrota panelPantallaDerrota;
 	protected PanelPantallaGanar panelPantallaGanar;
-	
-    protected PanelPantallaNombre panelPantallaNombre;
+
+	protected PanelPantallaNombre panelPantallaNombre;
 
 	protected Juego juego;
 	protected TopJugadores topJugadores;
@@ -45,8 +45,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		panelPantallaPuntaje = new PanelPantallaPuntaje(this);
 		panelPantallaDerrota = new PanelPantallaDerrota(this);
 		panelPantallaGanar = new PanelPantallaGanar(this);
-        
-		//lo del nombre
+
 		panelPantallaNombre = new PanelPantallaNombre(this);
 
 		musica = new Musica();
@@ -140,8 +139,9 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		panelPuntajes.mostrarRanking(topJugadores);
 
 		// 2. Crear el JDialog
-		JDialog dialog = new JDialog(ventana, "Top 5 jugadores", Dialog.ModalityType.APPLICATION_MODAL); // Usando 'ventana'
-																									// como padre
+		JDialog dialog = new JDialog(ventana, "Top 5 jugadores", Dialog.ModalityType.APPLICATION_MODAL); // Usando
+																											// 'ventana'
+		// como padre
 
 		// 3. Agregar el panel al diálogo
 		dialog.getContentPane().add(panelPuntajes);
@@ -150,10 +150,10 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		// dialog.setVisible(true);
 	}
 
-	public PanelPantallaPuntaje getPanelPantallaPuntaje(){
+	public PanelPantallaPuntaje getPanelPantallaPuntaje() {
 		return panelPantallaPuntaje;
 	}
-    
+
 	public void accionarPantallaNombre() {
 		panelPantallaNombre.PedirElNombre();
 	}

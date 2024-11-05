@@ -124,10 +124,8 @@ public class Juego {
 	}
 
 	public void ganarNivel(Jugador jugador, Partida partida) {
-
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
 			numeroNivelActual = 2;
-			int puntajeAuxiliar = partidaActual.getJugador().getPuntos();
 			controladorVistas.mostrarPantallaEntreNivel();
 			partidaActual.getMusica().detenerMusicaDeFondo();
 			partidaActual.getMusica().reproducirSonido("ganarNivel");
@@ -135,8 +133,8 @@ public class Juego {
 			partidaActual.limpiarEntidades();
 			generadorNivel.setRutaArchivo("/Juego/nivelMario-2.txt");
 			registrarObservers();
-			partidaActual.getJugador().sumarPuntos(puntajeAuxiliar);
-
+			
+			
 		} else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {
 			numeroNivelActual = 3;
 			controladorVistas.mostrarPantallaEntreNivel();

@@ -379,8 +379,9 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 				reiniciarNivel.schedule(new TimerTask() {
 					@Override
 					public void run() {
-						if (partidaActual.getJugador().getVidas() != 0)
+						if (partidaActual.getJugador().getVidas() != 0) {
 							partidaActual.getJuego().reiniciarNivel();
+						}
 						else if (partidaActual.getJugador().getVidas() == 0) {
 							partidaActual.getJuego().perderJuego();
 						}
@@ -451,7 +452,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			public void actionPerformed(ActionEvent e) {
 				refrescar();
 				agregarPanelPartidaConFondoYScroll();
+				temporizador.reiniciarTemporizador();
+				int aux = partidaActual.getJugador().getPuntos();
 				controladorVistas.accionarInicioJuego(fabrica);
+				partidaActual.getJugador().sumarPuntos(aux);
 				revalidate();
 				repaint();
 			}

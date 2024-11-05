@@ -108,6 +108,8 @@ public class Spiny extends Enemigo implements Visitor {
 		posicionX += velocidadX;
 		posicionY += velocidadY;
 		gravedad();
+		
+		this.observer.actualizar();
 	}
 
 	@Override

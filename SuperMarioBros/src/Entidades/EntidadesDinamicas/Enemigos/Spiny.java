@@ -8,12 +8,11 @@ import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
-import Vistas.ObserverEntidades;
 
 import java.awt.Rectangle;
 import java.util.List;
 
-public class Spiny extends Enemigo implements Visitor{
+public class Spiny extends Enemigo implements Visitor {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -34,15 +33,15 @@ public class Spiny extends Enemigo implements Visitor{
 		posicionXInicial = x;
 		recienCreado = true;
 	}
-	
+
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
 	}
-	
+
 	public boolean estaActivo() {
 		return activo;
 	}
-	
+
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -56,33 +55,31 @@ public class Spiny extends Enemigo implements Visitor{
 	public int getPosXInicial() {
 		return posicionXInicial;
 	}
-	
+
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/" + stringSprite());
+		return sprite;
 	}
 
 	public void setearDireccion() {
-		//al contacto con el suelo determina su direccion
 		int distanciaAJugador = posicionX - partida.getJugador().getPosX();
-		if(distanciaAJugador <= 0) {
+		if (distanciaAJugador <= 0) {
 			irDerecha = true;
-		}else {
+		} else {
 			irDerecha = false;
 		}
-
 	}
 
 	public Rectangle getBounds() {
-		return new Rectangle(posicionX,(int)posicionY,ancho,alto);
+		return new Rectangle(posicionX, (int) posicionY, ancho, alto);
 	}
-	
+
 	public void colision() {
 		List<EntidadEstatica> bloques = partida.getBloques();
-		
-		for(EntidadEstatica bloque :bloques) {
-			if(getBoundsBottom().intersects(bloque.getBoundsTop())){
+
+		for (EntidadEstatica bloque : bloques) {
+			if (getBoundsBottom().intersects(bloque.getBoundsTop())) {
 				tocoSuelo = true;
-				posicionY = bloque.getPosY()-32;
+				posicionY = bloque.getPosY() - 32;
 				velocidadY = 0;
 			}
 		}
@@ -95,28 +92,23 @@ public class Spiny extends Enemigo implements Visitor{
 	public Observer getObserver() {
 		return observer;
 	}
-	
+
 	public void tick() {
-		if(tocoSuelo && recienCreado) {
+		if (tocoSuelo && recienCreado) {
 			recienCreado = false;
 			setearDireccion();
-			if(irDerecha) {
+			if (irDerecha) {
 				velocidadX = 1;
-			}else {
+			} else {
 				velocidadX = -1;
 			}
 		}
-		
+
 		colision();
 
 		posicionX += velocidadX;
 		posicionY += velocidadY;
 		gravedad();
-		
-
-		// Actualizar observadores (UI, etc.)
-		//observer.actualizar();
-		
 	}
 
 	@Override
@@ -124,13 +116,13 @@ public class Spiny extends Enemigo implements Visitor{
 		int rango = 32;
 		int recorrido = Math.abs(posicionInicial - posicionX);
 		if (recorrido > rango) {
-			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
+			velocidadX *= -1;
 		}
 	}
 
 	@Override
 	public void setObserver(Observer observerEntidad) {
-		observer=observerEntidad;
+		observer = observerEntidad;
 	}
 
 	@Override
@@ -142,16 +134,16 @@ public class Spiny extends Enemigo implements Visitor{
 		bloque.tocar(this);
 	}
 
-	public void visitar(BolaDeFuego bola){
+	public void visitar(BolaDeFuego bola) {
 		bola.recibirDanio(this);
 	}
-	
-    public String stringSprite() {
-        if (this.velocidadX == 1) {
-            return "SpinyDerecha.gif";
 
-        } else {
-            return "SpinyIzquierda.gif";
-        }
-    }
+	public String stringSprite() {
+		if (this.velocidadX == 1) {
+			return "SpinyDerecha.gif";
+
+		} else {
+			return "SpinyIzquierda.gif";
+		}
+	}
 }

@@ -8,9 +8,8 @@ import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
-import Juego.Partida;
 
-public class PiranhaPlant extends Enemigo implements Visitor{
+public class PiranhaPlant extends Enemigo implements Visitor {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -21,7 +20,7 @@ public class PiranhaPlant extends Enemigo implements Visitor{
 		super(sprite, x, y, partida);
 		posicionX = x;
 		posicionY = y;
-		velocidadY = 0; 
+		velocidadY = 0;
 		posicionInicial = y;
 		fabrica = factory;
 		atravieza = true;
@@ -30,11 +29,11 @@ public class PiranhaPlant extends Enemigo implements Visitor{
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
 	}
-	
+
 	public boolean estaActivo() {
 		return activo;
 	}
-	
+
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -45,6 +44,10 @@ public class PiranhaPlant extends Enemigo implements Visitor{
 		return posicionY;
 	}
 
+	public Sprite getSprite() {
+		return sprite;
+	}
+
 	public void registrarObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
@@ -52,34 +55,27 @@ public class PiranhaPlant extends Enemigo implements Visitor{
 	public Observer getObserver() {
 		return observer;
 	}
-	
+
 	public void tick() {
-		// Mover en base a la velocidad y la dirección
 		cambiarDireccion();
-		
-		posicionY += ((int)velocidadY * 0.5f);
+
+		posicionY += ((int) velocidadY * 0.5f);
 		this.observer.actualizar();
 	}
-	
+
 	public void cambiarDireccion() {
-		//aceleracion
 		float delta = 0.03f;
-		
-		
-		//Llega al tope y baja
-		if(posicionY == posicionInicial) {
+		if (posicionY == posicionInicial) {
 			velocidadY += delta;
 		}
-		// Llega al fondo y sube
 		if (posicionY == posicionInicial + alto) {
 			velocidadY -= delta;
 		}
-
 	}
 
 	@Override
 	public void setObserver(Observer observerEntidad) {
-		observer=observerEntidad;
+		observer = observerEntidad;
 	}
 
 	@Override
@@ -91,7 +87,7 @@ public class PiranhaPlant extends Enemigo implements Visitor{
 		bloque.tocar(this);
 	}
 
-	public void visitar(BolaDeFuego bola){
+	public void visitar(BolaDeFuego bola) {
 		bola.recibirDanio(this);
 	}
 }

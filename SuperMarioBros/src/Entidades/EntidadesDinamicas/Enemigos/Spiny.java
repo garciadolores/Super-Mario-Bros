@@ -54,6 +54,10 @@ public class Spiny extends Enemigo implements Visitor{
 	public int getPosXInicial() {
 		return posicionXInicial;
 	}
+	
+	public Sprite getSprite() {
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/" + stringSprite());
+	}
 
 	public void setearDireccion() {
 		//al contacto con el suelo determina su direccion
@@ -74,7 +78,7 @@ public class Spiny extends Enemigo implements Visitor{
 		List<EntidadEstatica> bloques = partida.getBloques();
 		
 		for(EntidadEstatica bloque :bloques) {
-			if(getBounds().intersects(bloque.getBoundsTop())){
+			if(getBoundsBottom().intersects(bloque.getBoundsTop())){
 				tocoSuelo = true;
 				posicionY = bloque.getPosY()-32;
 				velocidadY = 0;
@@ -91,7 +95,6 @@ public class Spiny extends Enemigo implements Visitor{
 	}
 	
 	public void tick() {
-		// Mover en base a la velocidad y la dirección
 		if(tocoSuelo && recienCreado) {
 			recienCreado = false;
 			setearDireccion();
@@ -103,32 +106,20 @@ public class Spiny extends Enemigo implements Visitor{
 		}
 		
 		colision();
-		
-		//Actualizar posicion
+
 		posicionX += velocidadX;
 		posicionY += velocidadY;
-		
 		gravedad();
-		
-
-		// Actualizar observadores (UI, etc.)
 		observer.actualizar();
 	}
 
-	/*public void setearDireccion() {
-		//al contacto con el suelo determina su direccion
-		int distanciaAJugador = posicionX - partida.getJugador().getPosX();
-		if(distanciaAJugador >= 0) {
-			irDerecha = true;
-		}else {
-			
-		}irDerecha = false;
-
-	}*/
-
 	@Override
 	public void cambiarDireccion() {
-		
+		int rango = 32;
+		int recorrido = Math.abs(posicionInicial - posicionX);
+		if (recorrido > rango) {
+			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
+		}
 	}
 
 	@Override
@@ -148,4 +139,13 @@ public class Spiny extends Enemigo implements Visitor{
 	public void visitar(BolaDeFuego bola){
 		bola.recibirDanio(this);
 	}
+	
+    public String stringSprite() {
+        if (this.velocidadX == 1) {
+            return "SpinyDerecha.gif";
+
+        } else {
+            return "SpinyIzquierda.gif";
+        }
+    }
 }

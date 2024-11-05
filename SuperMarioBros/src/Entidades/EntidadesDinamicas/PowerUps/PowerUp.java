@@ -1,20 +1,15 @@
 package Entidades.EntidadesDinamicas.PowerUps;
 
-import Comportamiento.Visitor;
 import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.Sprite;
 import Vistas.Observer;
 
-public abstract class PowerUp extends EntidadDinamica /*implements Runnable */{
-	private boolean atravezable = true;
-	// protected Observer observer;
+public abstract class PowerUp extends EntidadDinamica /* implements Runnable */ {
 	protected int velocidadX;
 	protected float velocidadY;
 	protected boolean sube;
 	protected int posFinal, posInicial;
-	private Thread thread;
-	private boolean running;
 
 	protected PowerUp(Sprite sprite, int x, int y) {
 		super(sprite, x, y);
@@ -29,32 +24,8 @@ public abstract class PowerUp extends EntidadDinamica /*implements Runnable */{
 
 	public abstract void tick();
 
-/* 
-	public void run() {
-		while (running) {
-			tick();
-			try {
-				Thread.sleep(16); // Control de FPS (aprox. 60 FPS)
-			} catch (InterruptedException e) {
-				e.printStackTrace();
-			}
-		}
-	}
-
-	public synchronized void start() {
-		running = true;
-		if (thread == null) {
-			thread = new Thread(this);
-			thread.start();
-		}
-	}
-
-	public synchronized void stop() {
-		running = false;
-	}
-*/
 	public void setSube(boolean sube) {
-		if(y != posFinal){
+		if (y != posFinal) {
 			this.sube = sube;
 		}
 	}

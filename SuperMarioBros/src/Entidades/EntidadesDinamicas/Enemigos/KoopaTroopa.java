@@ -1,7 +1,6 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
 import Comportamiento.Visitor;
-import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
 import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;

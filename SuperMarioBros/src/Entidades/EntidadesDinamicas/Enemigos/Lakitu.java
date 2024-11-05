@@ -89,7 +89,7 @@ public class Lakitu extends Enemigo {
 		int recorrido = Math.abs(posJugador - posicionX - ancho);
 
 		if (recorrido >= rango) {
-			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
+			velocidadX *= -1;
 		}
 	}
 

@@ -11,17 +11,14 @@ public class Moneda extends PowerUp implements Visitor {
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
-	// private int velocidadY = -1;
-	private boolean subiendo = false;
 	private int posFinal;
-	private float posicionTope;
 
 	public Moneda(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
-		posFinal = y -32;
+		posFinal = y - 32;
 	}
 
 	@Override
@@ -53,34 +50,11 @@ public class Moneda extends PowerUp implements Visitor {
 	}
 
 	public void tick() {
-		if(sube && posicionY >= posFinal && posicionY <= posInicial){
+		if (sube && posicionY >= posFinal && posicionY <= posInicial) {
 			posicionY -= 1;
-		}
-		else{
+		} else {
 			sube = false;
 		}
 		this.observer.actualizar();
-	}	
-/* 
-	public void cambiarDireccion() {
-		
-		float delta = -0.03f;
-
-		// Llega al tope y baja
-		if (posicionY == posicionTope) {
-			velocidadY += delta;
-		}
-		// Llega al fondo y sube
-		if (posicionY <= posicionTope) {
-			velocidadY += delta;
-		}
 	}
-/*
-	public void subir() {
-		// setSube(true);
-		subiendo = true;
-		// start(); // Inicia el movimiento del PowerUp en un hilo
-		posicionY += -32;
-	}*/
-
 }

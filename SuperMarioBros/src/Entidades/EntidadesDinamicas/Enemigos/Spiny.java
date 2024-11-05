@@ -8,7 +8,6 @@ import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
-
 import java.awt.Rectangle;
 import java.util.List;
 

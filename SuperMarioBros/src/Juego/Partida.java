@@ -154,7 +154,7 @@ public class Partida {
 		spinys.addLast(spiny);
 		observer.setVisible(true);
 
-		panel.getPanelPantallaPartida().add((ObserverEntidades)spiny.getObserver(), 0);
+		panel.getPanelPantallaPartida().add((ObserverEntidades) spiny.getObserver(), 0);
 		panel.revalidate();
 		panel.repaint();
 	}
@@ -169,34 +169,22 @@ public class Partida {
 	}
 
 	private void ajustarBola(BolaDeFuego bola) {
-		int offSet;
-		int offSetPantalla = (int)panel.getPanelPantallaPartida().getHorizontalScrollBar().getValue();
-		/*if(bola.getPosXInicial() > offSetPantalla){
-			offSet = bola.getPosX();
-		} else {
-			offSet = bola.getPosXInicial() - bola.getPosX();
-		}*/
-		//
-		//int offsetX = offSet - offSetPantalla;
+
+		int offSetPantalla = (int) panel.getPanelPantallaPartida().getHorizontalScrollBar().getValue();
 
 		((ObserverEntidades) bola.getObserver()).setLocation(bola.getPosX() - offSetPantalla, (int) bola.getPosY());
-		
-		if(bola.getX() < offSetPantalla || bola.getPosX() >  offSetPantalla + panel.getWidth()){
+
+		if (bola.getX() < offSetPantalla || bola.getPosX() > offSetPantalla + panel.getWidth()) {
 			bolaAEliminar(bola);
 		}
 	}
 
 	private void ajustarSpiny(Spiny spiny) {
-		int offSet;
-		int offSetPantalla = (int)panel.getPanelPantallaPartida().getHorizontalScrollBar().getValue();
 
-		/*if(spiny.getPosXInicial() > offSetPantalla){
-			offSet = spiny.getPosX();
-		} else {
-			offSet = spiny.getPosXInicial() - spiny.getPosX();
-		}*/
-		((ObserverEntidades)spiny.getObserver()).setLocation( spiny.getPosX() - offSetPantalla , (int)spiny.getPosY());
-		
+		int offSetPantalla = (int) panel.getPanelPantallaPartida().getHorizontalScrollBar().getValue();
+
+		((ObserverEntidades) spiny.getObserver()).setLocation(spiny.getPosX() - offSetPantalla, (int) spiny.getPosY());
+
 	}
 
 	public int cantBolasActivas() {
@@ -226,7 +214,7 @@ public class Partida {
 			}
 
 			for (Spiny spiny : spinys) {
-				
+
 				spiny.tick();
 				ajustarSpiny(spiny);
 			}

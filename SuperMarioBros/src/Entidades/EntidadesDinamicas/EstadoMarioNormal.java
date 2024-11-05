@@ -123,27 +123,27 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 
 	@Override
 	public void recibirDanio(Goomba goomba) {
-		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(goomba.getBounds()) && !jugador.esInvencible() && goomba.estaActivo()
-					&& !jugadorInmune) {
-				jugador.restarPuntos(30);
-				jugador.morir();
-				jugador.restarVidas();
-				goomba.setEstaActivo(false);
-			}
-		}
-		if (jugador.getBounds().intersects(goomba.getBounds()) && jugador.getEnElAire()) {
+		if (jugador.getBoundsBottom().intersects(goomba.getBoundsTop()) && !jugador.esInvencible() && goomba.estaActivo() && !jugadorInmune){
+			jugador.setVelY(-5);
+			jugador.setPosY(goomba.getPosY() - jugador.getAlto());
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
 			jugador.getPartida().enemigoAEliminar(goomba);
-			jugador.setVelY(-5);
 			jugador.sumarPuntos(60);
 			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
+		} else if ((jugador.getBoundsTop().intersects(goomba.getBoundsBottom()) ||
+		 jugador.getBoundsRight().intersects(goomba.getBoundsLeft()) ||
+		 jugador.getBoundsLeft().intersects(goomba.getBoundsRight()) || !jugador.getEnElAire())
+		 && !jugador.esInvencible() && goomba.estaActivo() && !jugadorInmune) {
+			jugador.restarPuntos(30);
+			jugador.morir();
+			jugador.restarVidas();
+			goomba.setEstaActivo(false);
 		}
 	}
 
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
-		if (jugador.getBoundsBottom().intersects(koopa.getBoundsTop())) {
+		if (jugador.getBoundsBottom().intersects(koopa.getBoundsTop()) && !jugador.esInvencible() && koopa.estaActivo() && !jugadorInmune){
 			if (koopa.getGolpes() == 1) {
 				koopa.agregarGolpes();
 				jugador.setVelY(-5);
@@ -155,23 +155,10 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 				jugador.sumarPuntos(90);
 				jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 			}
-		} else if ((jugador.getBoundsTop().intersects(koopa.getBoundsBottom()) && !jugador.esInvencible()
-				&& koopa.estaActivo() && !jugadorInmune)
-				|| (!jugador.getEnElAire() && !jugador.esInvencible() && koopa.estaActivo() && !jugadorInmune)) {
-			jugador.restarPuntos(45);
-			jugador.morir();
-			jugador.restarVidas();
-			koopa.setEstaActivo(false);
-		} else if ((jugador.getBoundsRight().intersects(koopa.getBoundsLeft()) && !jugador.esInvencible()
-				&& koopa.estaActivo() && !jugadorInmune)
-				|| (!jugador.getEnElAire() && !jugador.esInvencible() && koopa.estaActivo() && !jugadorInmune)) {
-			jugador.restarPuntos(45);
-			jugador.morir();
-			jugador.restarVidas();
-			koopa.setEstaActivo(false);
-		} else if ((jugador.getBoundsLeft().intersects(koopa.getBoundsRight()) && !jugador.esInvencible()
-				&& koopa.estaActivo() && !jugadorInmune)
-				|| (!jugador.getEnElAire() && !jugador.esInvencible() && koopa.estaActivo() && !jugadorInmune)) {
+		} else if ((jugador.getBoundsTop().intersects(koopa.getBoundsBottom()) ||
+		 jugador.getBoundsRight().intersects(koopa.getBoundsLeft()) ||
+		 jugador.getBoundsLeft().intersects(koopa.getBoundsRight()) || !jugador.getEnElAire())
+		 && !jugador.esInvencible() && koopa.estaActivo() && !jugadorInmune) {
 			jugador.restarPuntos(45);
 			jugador.morir();
 			jugador.restarVidas();
@@ -222,21 +209,22 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && !jugador.esInvencible()
-					&& buzzyBeetle.estaActivo() && !jugadorInmune) {
-				jugador.restarPuntos(15);
-				jugador.morir();
-				jugador.restarVidas();
-				buzzyBeetle.setEstaActivo(false);
-			}
-		}
-		if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && jugador.getEnElAire()) {
-			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
-			jugador.getPartida().enemigoAEliminar(buzzyBeetle);
-			jugador.setVelY(-5);
-			jugador.sumarPuntos(30);
-			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
+		if (jugador.getBoundsBottom().intersects(buzzyBeetle.getBoundsTop()) && !jugador.esInvencible() && buzzyBeetle.estaActivo() && !jugadorInmune){
+				jugador.setVelY(-5);
+				jugador.setPosY(buzzyBeetle.getPosY() - jugador.getAlto());
+				jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
+				jugador.getPartida().enemigoAEliminar(buzzyBeetle);
+				jugador.sumarPuntos(30);
+				jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
+			
+		} else if ((jugador.getBoundsTop().intersects(buzzyBeetle.getBoundsBottom()) ||
+		 jugador.getBoundsRight().intersects(buzzyBeetle.getBoundsLeft()) ||
+		 jugador.getBoundsLeft().intersects(buzzyBeetle.getBoundsRight()) || !jugador.getEnElAire())
+		 && !jugador.esInvencible() && buzzyBeetle.estaActivo() && !jugadorInmune) {
+			jugador.restarPuntos(15);
+			jugador.morir();
+			jugador.restarVidas();
+			buzzyBeetle.setEstaActivo(false);
 		}
 	}
 

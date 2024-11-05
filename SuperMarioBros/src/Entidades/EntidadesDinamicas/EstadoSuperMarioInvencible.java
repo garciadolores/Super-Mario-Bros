@@ -331,6 +331,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 	public void golpear(Vacio vacio) {
 		if (jugador.getBounds().intersects(vacio.getBounds())) {
 			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+			timer.cancel();
 			jugador.restarVidas();
 			jugador.restarPuntos(15);
 			jugador.morir();

@@ -320,10 +320,11 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 	@Override
 	public void golpear(Vacio vacio) {
 		if (jugador.getBounds().intersects(vacio.getBounds())) {
-			timer.cancel();
 			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+			timer.cancel();
 			jugador.restarVidas();
 			jugador.restarPuntos(15);
+			jugador.morir();
 		}
 	}
 

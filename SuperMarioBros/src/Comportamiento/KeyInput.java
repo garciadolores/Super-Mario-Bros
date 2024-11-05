@@ -27,7 +27,7 @@ public class KeyInput extends KeyAdapter{
     	
     	if(key == KeyEvent.VK_W) {
 			if (!jugador.getEnElAire() && !jugador.getMovimientoBloqueado()){
-				jugador.setVelY(-10);
+				jugador.setVelY(-11);
 				presionada[0] = true;
 				musica.reproducirSonido("saltando");
 				jugador.getEstadoActual().setSpriteSaltando();

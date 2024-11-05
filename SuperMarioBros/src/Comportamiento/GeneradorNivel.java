@@ -16,23 +16,17 @@ import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
 
 public class GeneradorNivel {
 	protected AbstractFactory fabrica;
-	public static final int TAMANIO_BLOQUE = 32; // Tamaño de cada bloque (32x32 píxeles, por ejemplo)
-	// public int contador = 1;
+	public static final int TAMANIO_BLOQUE = 32;
 	public String rutaArchivo;
 
 	public GeneradorNivel(AbstractFactory fabrica, String rutaArch) {
 		this.fabrica = fabrica;
-		// contador = cont;
 		rutaArchivo = rutaArch;
 	}
 
 	public void cambiarFabrica(AbstractFactory fabrica) {
 		this.fabrica = fabrica;
 	}
-
-	// public String linkRutaArchivo(int numeroDeRuta) {
-	// return "/Juego/nivelMario-" + numeroDeRuta + ".txt";
-	// }
 
 	public String getRutaArchivo() {
 		return rutaArchivo;
@@ -42,23 +36,13 @@ public class GeneradorNivel {
 		rutaArchivo = rutaArch;
 	}
 
-	// public void setContador(int cont) {
-	// contador = cont;
-	// }
-
-	// public int getContador() {
-	// return contador;
-	// }
-
 	public Partida generarNivel() {
 		Partida partidaActual = new Partida();
 
-		// try (InputStream is =
-		// getClass().getResourceAsStream(linkRutaArchivo(getContador()));
 		try (InputStream is = getClass().getResourceAsStream(getRutaArchivo());
 				BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
 			String linea;
-			int fila = 0; // Controla la fila en la que estamos
+			int fila = 0;
 
 			while ((linea = br.readLine()) != null) {
 				for (int col = 0; col < linea.length(); col++) {
@@ -66,15 +50,12 @@ public class GeneradorNivel {
 					int x = col * TAMANIO_BLOQUE;
 					int y = fila * TAMANIO_BLOQUE - 16;
 
-					// Crear entidad según el símbolo
 					switch (simbolo) {
 
-						// jugador
 						case 'J':
 							crearJugador(x, y, partidaActual);
 							break;
 
-						// plataformas
 						case '#':
 							crearBloqueSolido(x, y, partidaActual);
 							break;
@@ -94,7 +75,6 @@ public class GeneradorNivel {
 							crearBandera(x, y, partidaActual);
 							break;
 
-						// enemigos
 						case 'G':
 							crearGoomba(x, y, partidaActual);
 							break;
@@ -114,7 +94,6 @@ public class GeneradorNivel {
 							crearSpiny(x, y, partidaActual);
 							break;
 
-						// bloques de pregunta con power ups
 						case 'A':
 							crearBloquePregunta(x, y, partidaActual, crearChampinonVerde(x, y, partidaActual));
 							break;
@@ -131,7 +110,6 @@ public class GeneradorNivel {
 							crearBloquePregunta(x, y, partidaActual, crearEstrella(x, y, partidaActual));
 							break;
 
-						// power ups
 						case '1':
 							crearChampinonVerde(x, y, partidaActual);
 							break;
@@ -149,7 +127,7 @@ public class GeneradorNivel {
 							break;
 
 						default:
-							// No hacer nada para otros caracteres
+
 							break;
 					}
 				}
@@ -162,7 +140,6 @@ public class GeneradorNivel {
 		return partidaActual;
 	}
 
-	// Métodos para crear las entidades del juego
 	public void crearLakitu(int x, int y, Partida partida) {
 		partida.getEnemigos().addLast(fabrica.crearLakitu(x, y, partida));
 	}

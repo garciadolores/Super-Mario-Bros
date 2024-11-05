@@ -42,8 +42,9 @@ public class PanelPantallaNombre extends JPanel{
     public void PedirElNombre(){
         // Crear el JDialog como modal
         JDialog dialog = new JDialog((JFrame) null, "Ingresa su Nombre", true);
+        dialog.setLocation(805,485);
         dialog.setSize(300, 150);
-        dialog.setLocationRelativeTo(null);
+        //dialog.setLocationRelativeTo(null);
         dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         
         // Crear un JPanel para organizar los componentes
@@ -68,8 +69,6 @@ public class PanelPantallaNombre extends JPanel{
         
         dialog.setVisible(true);  // Mostrar el diálogo
         this.repaint();
-        
-        System.out.println("El nombre es: " + nombreJugador);
     }
 
     public String getNombreJugador() {

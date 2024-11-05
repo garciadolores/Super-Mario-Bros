@@ -27,6 +27,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	private Jugador jugador;
 	private AbstractFactory fabrica;
 	private boolean jugadorInmune;
+	private int contador = 0;
 
 	public EstadoMarioNormal(Jugador jugador) {
 		this.jugador = jugador;
@@ -38,67 +39,86 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void consumirEstrella(Estrella estrella) {
 		jugador.cambiarEstadoActual(new EstadoEstrella(jugador));
 		jugador.sumarPuntos(20);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
 		jugador.cambiarEstadoActual(new EstadoSuperMario(jugador));
 		jugador.sumarPuntos(10);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarVida();
 		jugador.sumarPuntos(100);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
 		jugador.cambiarEstadoActual(new EstadoFlorDeFuego(jugador));
 		jugador.sumarPuntos(5);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirMoneda(Moneda moneda) {
 		jugador.sumarMoneda();
 		jugador.sumarPuntos(5);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarMoneda");
 	}
 
 	@Override
 	public void setSpriteMoviendoseADerecha() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Normal/derecha.gif"));
+			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Estados/Normal/derecha.gif"));
 	}
+
 	@Override
 	public void setSpriteMoviendoseAIzquierda() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Normal/izquierda.gif"));
+			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Estados/Normal/izquierda.gif"));
 	}
+
 	@Override
 	public void setSpriteEstaticoDerecha() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Normal/MarioDerecha.png"));
+			jugador.setSprite(
+					new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Estados/Normal/MarioDerecha.png"));
 	}
+
 	@Override
 	public void setSpriteEstaticoIzquierda() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Normal/MarioIzquierda.png"));
+			jugador.setSprite(
+					new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Estados/Normal/MarioIzquierda.png"));
 	}
+
 	@Override
 	public void setSpriteSaltando() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Normal/MarioSaltando.png"));
+			jugador.setSprite(
+					new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Estados/Normal/MarioSaltando.png"));
 	}
+
 	@Override
 	public void setSpriteSaltandoIzquierda() {
 		fabrica = jugador.getFabrica();
 		if (!jugadorInmune)
-			jugador.setSprite(new Sprite("/ImagenesEntidades/"+fabrica.toString()+"/Estados/Normal/MarioSaltandoIzquierda.png"));
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/Normal/MarioSaltandoIzquierda.png"));
+	}
+	
+	@Override
+	public void setSpriteLanzandoBolaDeFuego() {
+		
 	}
 
 	@Override
@@ -108,15 +128,13 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 				jugador.restarPuntos(30);
 				jugador.morir();
 				jugador.restarVidas();
-				if (jugador.getVidas() == 0);
-					jugador.getPartida().getJuego().perderJuego();
 			}
 		}
 		if (jugador.getBounds().intersects(goomba.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
 			jugador.getPartida().enemigoAEliminar(goomba);
 			jugador.setVelY(-5);
-			jugador.sumarPuntos(60);
+			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 		}
 	}
 
@@ -130,14 +148,14 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			}
 		}
 		if (jugador.getBounds().intersects(koopa.getBounds()) && jugador.getEnElAire()) {
-			if (koopa.getGolpes() == 1){
+			if (koopa.getGolpes() == 1) {
 				koopa.agregarGolpes();
 				jugador.setVelY(-5);
-			} else if (koopa.getGolpes() == 2){
+			} else if (koopa.getGolpes() == 2) {
 				jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
 				jugador.getPartida().enemigoAEliminar(koopa);
 				jugador.setVelY(-5);
-				jugador.sumarPuntos(90);
+				jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 			}
 		}
 	}
@@ -155,7 +173,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
 			jugador.getPartida().enemigoAEliminar(lakitu);
 			jugador.setVelY(-5);
-			jugador.sumarPuntos(60);
+			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 		}
 	}
 
@@ -190,7 +208,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
 			jugador.getPartida().enemigoAEliminar(buzzyBeetle);
 			jugador.setVelY(-5);
-			jugador.sumarPuntos(30);
+			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 		}
 	}
 
@@ -198,7 +216,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto()+1);
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
 
 			jugador.setEnElAire(false);
 		}
@@ -207,7 +225,10 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
 			jugador.setVelY(0);
 			bloqueDePregunta.liberarPowerUp();
-
+			contador++;
+			if (contador == 1) {
+				jugador.getPartida().getMusica().reproducirSonido("aparecePowerUp");
+			}
 			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
 			bloqueDePregunta.visitar(jugador);
 			bloqueDePregunta.getPowerUp().getObserver().actualizar();
@@ -229,7 +250,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(BloqueSolido bloque) {
 		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY(bloque.getPosY() - jugador.getAlto()+1);
+			jugador.setPosY(bloque.getPosY() - jugador.getAlto());
 
 			jugador.setEnElAire(false);
 		}
@@ -254,7 +275,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(LadrilloSolido ladrillo) {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY(ladrillo.getPosY() - jugador.getAlto()+1);
+			jugador.setPosY(ladrillo.getPosY() - jugador.getAlto());
 
 			jugador.setEnElAire(false);
 		}
@@ -279,7 +300,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(TuberiaCuerpo tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto()+1);
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto() + 1);
 
 			jugador.setEnElAire(false);
 		}
@@ -304,7 +325,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(TuberiaTope tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto()+1);
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto() + 1);
 
 			jugador.setEnElAire(false);
 		}
@@ -342,12 +363,16 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 		}
 
 	}
-	
+
 	public void jugadorInmune() {
 		jugadorInmune = true;
 	}
-	
+
 	public void jugadorVulnerable() {
 		jugadorInmune = false;
+	}
+
+	@Override
+	public void lanzarBola() {
 	}
 }

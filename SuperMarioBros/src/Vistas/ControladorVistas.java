@@ -2,29 +2,24 @@ package Vistas;
 
 import java.awt.Dialog;
 import java.awt.Dimension;
-
 import javax.swing.ImageIcon;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
 import Comportamiento.GeneradorNivel;
 import Comportamiento.KeyInput;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.EntidadDinamica;
-//import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
 import Fabricas.AbstractFactory;
-//import Juego.Entidad;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Juego;
 import Juego.Partida;
 import Juego.TopJugadores;
 import java.io.FileNotFoundException;
-
 import java.io.FileOutputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -41,6 +36,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	protected PanelPantallaModoJuego panelPantallaModoJuego;
 	protected PanelPantallaPuntaje panelPantallaPuntaje;
 	protected PanelPantallaDerrota panelPantallaDerrota;
+	protected PanelPantallaGanar panelPantallaGanar;
 	
     protected PanelPantallaNombre panelPantallaNombre;
 
@@ -56,6 +52,7 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		panelPantallaModoJuego = new PanelPantallaModoJuego(this);
 		panelPantallaPuntaje = new PanelPantallaPuntaje(this);
 		panelPantallaDerrota = new PanelPantallaDerrota(this);
+		panelPantallaGanar = new PanelPantallaGanar(this);
         
 		//lo del nombre
 		panelPantallaNombre = new PanelPantallaNombre(this);
@@ -76,9 +73,9 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	public PanelPantallaPartida getPanelPantallaPartida() {
 		return panelPantallaPartida;
 	}
-	
+
 	public void registrarOyenteVentana() {
-		
+
 	}
 
 	public void configurarVentana() {
@@ -92,22 +89,24 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		// guardado de top jugadores ranking
 		ventana.addWindowListener(new WindowAdapter() {
 			public void windowClosing(WindowEvent e) {
-				// codigoTemporal para mostrar ranking,hasta tener implementado
-				// el final de partida
-				// a falta de final de partida,se guarda cuando se cierra
 				if (panelPantallaPartida.getPartidaActual() != null) {
 					cierreDeJuego();
 				}
 			}
 		});
 	}
-	
+
 	public PanelPantallaPartida getPanel() {
 		return panelPantallaPartida;
 	}
 
 	@Override
 	public void mostrarPantallaFinJuego() {
+		if (topJugadores != null) {
+			int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
+			String NomJugador = panelPantallaNombre.getNombreJugador();
+			topJugadores.agregarJugadorRanking(new PuntosJugador(" Nombre: " + NomJugador, puntos));
+		}
 		ventana.setContentPane(panelPantallaDerrota);
 		panelPantallaDerrota.requestFocus();
 		refrescar();
@@ -121,22 +120,24 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void mostrarPantallaGanarJuego() {
-		// Crear un JLabel para el fondo del panel
-		JLabel fondoGanarPartida = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/pantallaInicial.png"));
-		fondoGanarPartida.setIcon(iconoImagen);
-		fondoGanarPartida.setLayout(null);
-		fondoGanarPartida.setBounds(0, 0, 8192, 625);
-
-		// Podria generar un boton que diga exit juego, y otro que diga volver al menu
-		// principal
-
+		if (topJugadores != null) {
+			int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
+			String NomJugador = panelPantallaNombre.getNombreJugador();
+			topJugadores.agregarJugadorRanking(new PuntosJugador(" Nombre: " + NomJugador, puntos));
+		}
+		ventana.setContentPane(panelPantallaGanar);
+		panelPantallaGanar.requestFocus();
+		refrescar();
 	}
 
 	@Override
 	public void mostrarPantallaEntreNivel() {
 		panelPantallaPartida.refrescar();
 		panelPantallaPartida.mostrarImagenEntreNivel();
+	}
+
+	public void reiniciarJuego() {
+		this.mostrarPantallaInicial();
 	}
 
 	@Override
@@ -170,13 +171,13 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		dialog.setLocationRelativeTo(null); // Centrar en la pantalla
 		// dialog.setVisible(true);
 	}
+
+	public PanelPantallaPuntaje getPanelPantallaPuntaje(){
+		return panelPantallaPuntaje;
+	}
     
-	//lo del nombre
 	public void accionarPantallaNombre() {
-		panelPantallaNombre.PedirElNombre(); // Muestra el JDialog para el nombre
-	
-		// Al cerrar el JDialog, cambiamos a la pantalla de selección de modos de juego
-		//accionarPantallaModoJuego();
+		panelPantallaNombre.PedirElNombre();
 	}
 
 	@Override
@@ -225,11 +226,6 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	private void cierreDeJuego() {
 		try {
-			if (topJugadores != null) {
-				int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
-				String NomJugador = panelPantallaNombre.getNombreJugador();
-				topJugadores.agregarJugadorRanking(new PuntosJugador(" Nombre: " + NomJugador, puntos));
-			}
 			FileOutputStream fileOutputStream = new FileOutputStream("./score.tdp");
 			ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
 			objectOutputStream.writeObject(this.topJugadores);

@@ -13,8 +13,8 @@ import javax.swing.JLayeredPane;
 //import Juego.Juego;
 
 public class PanelPantallaPrincipal extends JLayeredPane {
-	
-	private static final long serialVersionUID = -3884090044789061650L;	
+
+	private static final long serialVersionUID = -3884090044789061650L;
 	private ControladorDeVistas controladorVistas;
 	private JLabel imagenFondo;
 	private JButton botonIniciar;
@@ -28,35 +28,37 @@ public class PanelPantallaPrincipal extends JLayeredPane {
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
 	}
-	
+
 	protected void agregarImagenFondo() {
 		imagenFondo = new JLabel();
-		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/pantallaInicial.png"));	
-		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
+		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/pantallaInicial.png"));
+		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO,
+				ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
 		Icon iconoImagenEscalado = new ImageIcon(imagenEscalada);
 		imagenFondo.setIcon(iconoImagenEscalado);
-		imagenFondo.setBounds(0,0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
+		imagenFondo.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		add(imagenFondo);
 	}
-	
+
 	protected void agregarBotonIniciar() {
 		botonIniciar = new JButton();
-		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100  ,(ConstantesVistas.PANEL_ALTO / 2) - 150, 165 , 68);
+		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100, (ConstantesVistas.PANEL_ALTO / 2) - 150, 165,
+				68);
 		botonIniciar.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStart.png")));
 		transparentarBoton(botonIniciar);
-		registrarOyenteBotonIniciar(); 
+		registrarOyenteBotonIniciar();
 		add(botonIniciar, 0);
 	}
-	
+
 	protected void agregarBotonPuntaje() {
 		botonPuntajes = new JButton();
-		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 370, 165 , 68);
+		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100, ConstantesVistas.PANEL_ALTO - 370, 165, 68);
 		botonPuntajes.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRanking.png")));
 		transparentarBoton(botonPuntajes);
-		registrarOyenteBotonPuntajes(); 
+		registrarOyenteBotonPuntajes();
 		add(botonPuntajes, 0);
 	}
-	
+
 	protected void registrarOyenteBotonIniciar() {
 		botonIniciar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -66,34 +68,38 @@ public class PanelPantallaPrincipal extends JLayeredPane {
 				controladorVistas.accionarPantallaModoJuego();
 			}
 		});
-		
+
 		botonIniciar.addMouseListener(new MouseAdapter() {
 			public void mouseEntered(MouseEvent e) {
-				botonIniciar.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStartMarcado.png")));
+				botonIniciar
+						.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStartMarcado.png")));
 			}
+
 			public void mouseExited(MouseEvent e) {
 				botonIniciar.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStart.png")));
 			}
 		});
 	}
-	
+
 	protected void registrarOyenteBotonPuntajes() {
 		botonPuntajes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				controladorVistas.accionarPantallaPuntajes();
 			}
 		});
-		
+
 		botonPuntajes.addMouseListener(new MouseAdapter() {
 			public void mouseEntered(MouseEvent e) {
-				botonPuntajes.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRankingMarcado.png")));
+				botonPuntajes.setIcon(
+						new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRankingMarcado.png")));
 			}
+
 			public void mouseExited(MouseEvent e) {
 				botonPuntajes.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRanking.png")));
 			}
 		});
 	}
-	
+
 	protected void transparentarBoton(JButton boton) {
 		boton.setOpaque(false);
 		boton.setBorderPainted(false);

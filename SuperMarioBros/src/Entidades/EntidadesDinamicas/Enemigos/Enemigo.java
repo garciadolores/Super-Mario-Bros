@@ -1,6 +1,8 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
 import java.awt.Rectangle;
+
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.EntidadDinamica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
@@ -138,10 +140,15 @@ public abstract class Enemigo extends EntidadDinamica {
 	public void setPartida(Partida partida) {
 		this.partida = partida;
 	}
+	public Partida getPartida() {
+		return partida;
+	}
 
     public abstract void visitar(Jugador jugador);
 
 	public abstract void visitar(EntidadEstatica bloque);
+
+	public abstract void visitar(BolaDeFuego bola);
 
 	public abstract Observer getObserver();
 

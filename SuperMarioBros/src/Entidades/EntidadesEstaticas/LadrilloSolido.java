@@ -6,6 +6,14 @@ import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
 import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
+import Entidades.EntidadesDinamicas.Jugador;
+import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
+import Entidades.EntidadesDinamicas.Enemigos.Goomba;
+import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
+import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
+import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
+import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
@@ -16,12 +24,14 @@ public class LadrilloSolido extends EntidadEstatica {
 	protected int posicionX;
 	protected int posicionY;
 	protected AbstractFactory fabrica;
+	protected boolean destruido;
 
 	public LadrilloSolido(Sprite sprite, int x, int y, AbstractFactory factory) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
+		destruido = false;
 	}
 
 	@Override
@@ -125,6 +135,15 @@ public class LadrilloSolido extends EntidadEstatica {
 			spiny.getBoundsLeft().intersects(this.getBounds())){
 				spiny.cambiarDireccion();
 		}
+	}
+
+	public void destruir(){
+		destruido = true;
+	}
+
+	
+	public void visitar(BolaDeFuego bola){
+		bola.tocar(this);
 	}
 
 }

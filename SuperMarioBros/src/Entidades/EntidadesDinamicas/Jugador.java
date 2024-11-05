@@ -46,11 +46,13 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	private int posicionInicialX;
 	private int posicionInicialY;
 	private boolean esInvencible = false;
-    private AbstractFactory fabricaPerteneciente;
-    private Musica musica;
-    private boolean movimientoBloqueado = false;
-    private Timer timer;
-    private boolean estaMuerto = false;
+	private AbstractFactory fabricaPerteneciente;
+	private Musica musica;
+	private boolean movimientoBloqueado = false;
+	private Timer timer;
+	private boolean estaMuerto = false;
+	private boolean miraDerecha;
+	private int tiempoDeGracia = 10;
 
 	public Jugador(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y);
@@ -60,6 +62,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		monedas = 0;
 		puntos = 0;
 		fabricaPerteneciente = factory;
+		miraDerecha = true;
 	}
 
 	public interface EstadosMario {
@@ -84,6 +87,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void setSpriteSaltando();
 
 		void setSpriteSaltandoIzquierda();
+		
+		void setSpriteLanzandoBolaDeFuego();
 
 		void recibirDanio(Goomba goomba);
 
@@ -110,10 +115,12 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void golpear(Vacio vacio);
 
 		void golpear(Bandera bandera);
-		
+
 		void jugadorInmune();
 
 		void jugadorVulnerable();
+
+		void lanzarBola();
 	}
 
 	public EstadosMario getEstadoActual() {
@@ -147,7 +154,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	public Partida getPartida() {
 		return partida;
 	}
-	
+
 	public AbstractFactory getFabrica() {
 		return fabricaPerteneciente;
 	}
@@ -261,7 +268,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	public Observer getObserver() {
 		return observer;
 	}
-	
+
 	public void resetearVelocidad() {
 		setVelX(0);
 		setVelY(0);
@@ -269,14 +276,25 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 
 	public void tick() {
 		if (getPartida().sePuedeMover() == true) {
-//			System.out.println("velocidad del jugador: "+getVelocidadX());
 			setX(getVelocidadX() + getX());
 			setY((int) (getVelocidadY() + getY()));
 
 			gravedad();
 
+			if (tiempoDeGracia != 0) {
+				tiempoDeGracia--;
+			}
+
 			this.observer.actualizar();
 		}
+	}
+
+	public int getTimepoDeGracia() {
+		return tiempoDeGracia;
+	}
+
+	public void resetearTiempoDeGracia() {
+		tiempoDeGracia = 10;
 	}
 
 	public void setPosX(int pos) {
@@ -326,6 +344,27 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		this.partida = partida;
 	}
 
+	public void setMiraDerecha(boolean mira) {
+		miraDerecha = mira;
+	}
+
+	public boolean getMiraDerecha() {
+		return miraDerecha;
+	}
+
+	/*
+	 * @Override
+	 * public void setObserver(Observer observerEntidad) {
+	 * // TODO Auto-generated method stub
+	 * throw new
+	 * UnsupportedOperationException("Unimplemented method 'setObserver'");
+	 * }
+	 * 
+	 * /*
+	 * public int getPosicionX() {
+	 * return posicionX;
+	 * }
+	 */
 	public void cambiarEstadoActual(EstadosMario est) {
 		estadoAnterior = estadoActual;
 		estadoActual = est;
@@ -337,37 +376,45 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	}
 
 	public void morir() {
-	    this.getPartida().getMusica().detenerMusicaDeFondo();
-	    this.getPartida().getMusica().reproducirSonido("morir");
-	    sprite = new Sprite("/ImagenesEntidades/"+getPartida().getFabrica().toString()+"/Estados/Normal/marioMuriendo.png");
-	    movimientoBloqueado = true;
-	    estaMuerto = true;
-	    setVelY(-10); 
-	    setVelX(0); 
-	    hacerInmune();
-	    this.observer.actualizar();
-
-	    timer = new Timer();
-	    timer.schedule(new TimerTask() {
-	        @Override
-	        public void run() {
-	            x = posicionInicialX;
-	            y = posicionInicialY;
-	            sprite = new Sprite("/ImagenesEntidades/"+getPartida().getFabrica().toString()+"/Estados/Normal/MarioDerecha.png");
-	            setVelY(0); 
-	            movimientoBloqueado = false;
-	            hacerVulnerable();
-	            estaMuerto = false;
-	            observer.actualizar(); 
-	            getPartida().getMusica().reproducirMusicaDeFondo();
-	        }
-	    }, 3000); 
+		if (!esInvencible) {
+			this.getPartida().getMusica().detenerMusicaDeFondo();
+			this.getPartida().getMusica().reproducirSonido("morir");
+			sprite = new Sprite("/ImagenesEntidades/" + getPartida().getFabrica().toString() + "/Estados/Normal/marioMuriendo.png");
+			movimientoBloqueado = true;
+			estaMuerto = true;
+			getPartida().getPanel().getTemporizador().setActivo(false);
+			setVelY(-10);
+			setVelX(0);
+			hacerInmune();
+			this.observer.actualizar();
+		    timer = new Timer();
+		    timer.schedule(new TimerTask() {
+		        @Override
+		        public void run() {
+		            x = posicionInicialX;
+		            y = posicionInicialY;
+		            sprite = new Sprite("/ImagenesEntidades/"+getPartida().getFabrica().toString()+"/Estados/Normal/MarioDerecha.png");
+		            setVelY(0); 
+		            movimientoBloqueado = false;
+		            hacerVulnerable();
+		            estaMuerto = false;
+		            observer.actualizar(); 
+					if (vidas == 0) {
+						getPartida().getJuego().perderJuego();
+						getPartida().getMusica().reproducirSonido("morir2");
+					}
+					if (vidas != 0) {
+						getPartida().getMusica().reproducirMusicaDeFondo();
+					}
+		        }
+		    }, 3000); 
+		}
 	}
 
 	public void hacerInmune() {
 		estadoActual.jugadorInmune();
 	}
-	
+
 	public void hacerVulnerable() {
 		estadoActual.jugadorVulnerable();
 	}
@@ -396,51 +443,50 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		estadoActual.recibirDanio(buzzyBeetle);
 	}
 
-	public void golpear(BloqueDePregunta bloqueDePregunta){
+	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (estaMuerto)
 			return;
 		estadoActual.golpear(bloqueDePregunta);
 	}
-	
-	public void golpear(BloqueSolido bloque){
+
+	public void golpear(BloqueSolido bloque) {
 		if (estaMuerto)
 			return;
 		estadoActual.golpear(bloque);
 	}
 
-	public void golpear(LadrilloSolido ladrillo){
+	public void golpear(LadrilloSolido ladrillo) {
 		if (estaMuerto)
 			return;
 		estadoActual.golpear(ladrillo);
 	}
 
-	public void golpear(TuberiaCuerpo tuberia){
+	public void golpear(TuberiaCuerpo tuberia) {
 		if (estaMuerto)
 			return;
 		estadoActual.golpear(tuberia);
 	}
 
-	public void golpear(TuberiaTope tuberia){
+	public void golpear(TuberiaTope tuberia) {
 		if (estaMuerto)
 			return;
 		estadoActual.golpear(tuberia);
 	}
 
-	public void golpear(Vacio vacio){
+	public void golpear(Vacio vacio) {
 		if (estaMuerto)
 			return;
 		estadoActual.golpear(vacio);
 	}
-	
-	public void golpear(Bandera bandera){
+
+	public void golpear(Bandera bandera) {
 		if (estaMuerto)
 			return;
 		estadoActual.golpear(bandera);
 	}
-	
-    public boolean getMovimientoBloqueado() {
-    	return movimientoBloqueado;
-    }
-    
-    
+
+	public boolean getMovimientoBloqueado() {
+		return movimientoBloqueado;
+	}
+
 }

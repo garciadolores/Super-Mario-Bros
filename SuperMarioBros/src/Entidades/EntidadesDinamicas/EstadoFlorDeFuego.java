@@ -278,7 +278,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	@Override
 	public void golpear(Vacio vacio) {
 		if (jugador.getBounds().intersects(vacio.getBounds())) {
-			//jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 			jugador.restarVidas();
 			jugador.restarPuntos(15);
 			jugador.morir();

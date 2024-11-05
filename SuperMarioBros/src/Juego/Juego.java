@@ -36,6 +36,7 @@ public class Juego {
 	}
 
 	public void perderJuego() {
+		partidaActual.getMusica().detenerMusicaDeQuedaPocoTiempo();
 		partidaActual.limpiarEntidades();
 		controladorVistas.getPanel().refrescar();
 		controladorVistas.getPanel().revalidate();
@@ -107,18 +108,21 @@ public class Juego {
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-1.txt")) {
 			numeroNivelActual = 1;
 			partidaActual.getPanel().getTemporizador().reiniciarTemporizador();
+			partidaActual.getMusica().detenerMusicaDeQuedaPocoTiempo();
 			partidaActual.getPanel().reiniciarNivel();
 		}
 
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {
 			numeroNivelActual = 2;
 			partidaActual.getPanel().getTemporizador().reiniciarTemporizador();
+			partidaActual.getMusica().detenerMusicaDeQuedaPocoTiempo();
 			partidaActual.getPanel().reiniciarNivel();
 		}
 
 		if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-3.txt")) {
 			numeroNivelActual = 3;
 			partidaActual.getPanel().getTemporizador().reiniciarTemporizador();
+			partidaActual.getMusica().detenerMusicaDeQuedaPocoTiempo();
 			partidaActual.getPanel().reiniciarNivel();
 		}
 	}
@@ -133,7 +137,7 @@ public class Juego {
 			partidaActual.limpiarEntidades();
 			generadorNivel.setRutaArchivo("/Juego/nivelMario-2.txt");
 			registrarObservers();
-			
+			partidaActual.getMusica().detenerMusicaDeQuedaPocoTiempo();
 			
 		} else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-2.txt")) {
 			numeroNivelActual = 3;
@@ -144,12 +148,14 @@ public class Juego {
 			partidaActual.limpiarEntidades();
 			generadorNivel.setRutaArchivo("/Juego/nivelMario-3.txt");
 			registrarObservers();
+			partidaActual.getMusica().detenerMusicaDeQuedaPocoTiempo();
 
 		} else if (generadorNivel.getRutaArchivo().equals("/Juego/nivelMario-3.txt")) {
 			partidaActual.limpiarEntidades();
 			controladorVistas.mostrarPantallaGanarJuego();
 			partidaActual.getMusica().detenerMusicaDeFondo();
 			partidaActual.getMusica().reproducirSonido("ganarNivel");
+			partidaActual.getMusica().detenerMusicaDeQuedaPocoTiempo();
 		}
 	}
 

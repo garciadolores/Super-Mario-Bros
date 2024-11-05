@@ -367,7 +367,8 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			temporizador.tick();
 			actualizarTiempo();
 			if (temporizador.getTiempo() == 100 && !musicaAcelerada) {
-				partidaActual.getMusica().reproducirSonido("quedaPocoTiempo");
+				partidaActual.getMusica().detenerMusicaDeFondo();
+				partidaActual.getMusica().reproducirMusicaDeQuedaPocoTiempo();
 				musicaAcelerada = true;
 			}
 
@@ -453,9 +454,12 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 				refrescar();
 				agregarPanelPartidaConFondoYScroll();
 				temporizador.reiniciarTemporizador();
-				int aux = partidaActual.getJugador().getPuntos();
+				int puntosAuxiliar = partidaActual.getJugador().getPuntos();
+				int monedasAuxiliar = partidaActual.getJugador().getMonedas();
 				controladorVistas.accionarInicioJuego(fabrica);
-				partidaActual.getJugador().sumarPuntos(aux);
+				partidaActual.getJugador().sumarPuntos(puntosAuxiliar);
+				partidaActual.getJugador().sumarMonedas(monedasAuxiliar);
+				actualizarMonedas();
 				revalidate();
 				repaint();
 			}

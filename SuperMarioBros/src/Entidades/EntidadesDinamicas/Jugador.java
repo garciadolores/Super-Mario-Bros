@@ -226,6 +226,10 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 	public void sumarMoneda() {
 		monedas++;
 	}
+	
+	public void sumarMonedas(int cant) {
+		monedas += cant;
+	}
 
 	public void sumarPuntos(int suma) {
 		puntos += suma;

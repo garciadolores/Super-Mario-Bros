@@ -10,6 +10,7 @@ import Fabricas.AbstractFactory;
 
 public class Musica {
 	private Clip musicaDeFondo;
+	private Clip musicaDeQuedaPocoTiempo;
 	private boolean musicaActiva;
 	private long pausa;
 	private AbstractFactory fabrica;
@@ -70,6 +71,29 @@ public class Musica {
             efecto_sonido.start();
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+    
+    public void reproducirMusicaDeQuedaPocoTiempo() {
+        if (!musicaActiva) return;
+
+        try {
+            BufferedInputStream buffered_stream = new BufferedInputStream(
+                getClass().getResourceAsStream("/Comportamiento/Canciones/Mario/quedaPocoTiempo.wav")
+            );
+            AudioInputStream audio_stream = AudioSystem.getAudioInputStream(buffered_stream);
+            musicaDeQuedaPocoTiempo = AudioSystem.getClip(); 
+            musicaDeQuedaPocoTiempo.open(audio_stream);
+            musicaDeQuedaPocoTiempo.start();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void detenerMusicaDeQuedaPocoTiempo() {
+        if (musicaDeQuedaPocoTiempo != null && musicaDeQuedaPocoTiempo.isRunning()) {
+        	musicaDeQuedaPocoTiempo.stop();
+        	musicaDeQuedaPocoTiempo.close();
         }
     }
     

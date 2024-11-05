@@ -8,6 +8,8 @@ import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
+import Vistas.ObserverEntidades;
+
 import java.awt.Rectangle;
 import java.util.List;
 
@@ -78,8 +80,7 @@ public class Spiny extends Enemigo implements Visitor {
 		for (EntidadEstatica bloque : bloques) {
 			if (getBoundsBottom().intersects(bloque.getBoundsTop())) {
 				tocoSuelo = true;
-				posicionY = bloque.getPosY() - 32;
-				velocidadY = 0;
+				this.visitar(bloque);
 			}
 		}
 	}

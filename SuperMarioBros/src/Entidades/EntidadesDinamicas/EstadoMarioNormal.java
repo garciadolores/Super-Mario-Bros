@@ -318,7 +318,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(TuberiaCuerpo tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto() + 1);
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
 
 			jugador.setEnElAire(false);
 		}
@@ -343,7 +343,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void golpear(TuberiaTope tuberia) {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto() + 1);
+			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
 
 			jugador.setEnElAire(false);
 		}

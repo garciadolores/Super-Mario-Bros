@@ -70,21 +70,26 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 	@Override
 	public void consumirEstrella(Estrella estrella) {
 		jugador.cambiarEstadoActual(new EstadoSuperMarioInvencible(jugador));
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
 		jugador.sumarPuntos(50);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarPuntos(100);
+		jugador.sumarVida();
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
 		jugador.sumarPuntos(50);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override

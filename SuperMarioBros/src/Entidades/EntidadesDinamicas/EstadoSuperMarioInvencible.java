@@ -66,10 +66,12 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	public void consumirEstrella(Estrella estrella) {
 		jugador.sumarPuntos(35);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
 		jugador.sumarPuntos(50);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 
 	}
 
@@ -80,6 +82,7 @@ public class EstadoSuperMarioInvencible implements Jugador.EstadosMario {
 
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
 		jugador.sumarPuntos(30);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 
 	}
 

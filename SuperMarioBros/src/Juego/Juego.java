@@ -2,8 +2,6 @@ package Juego;
 
 import java.awt.EventQueue;
 import java.util.List;
-import java.util.Timer;
-
 import Comportamiento.GeneradorNivel;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
@@ -43,13 +41,13 @@ public class Juego {
 		controladorVistas.getPanel().revalidate();
 		controladorVistas.getPanel().repaint();
 		controladorVistas.mostrarPantallaFinJuego();
+		generadorNivel.setRutaArchivo("/Juego/nivelMario-1.txt");
+		
 	}
 
 	public void setControladorVistas(ControladorEntreJuegoVista controladorVistas) {
 		this.controladorVistas = controladorVistas;
 	}
-
-	// Operaciones de interfaz ControladorEntreJuegoVista
 
 	public Partida iniciar(AbstractFactory factory, Musica musica) {
 		generadorNivel.cambiarFabrica(factory);
@@ -57,7 +55,6 @@ public class Juego {
 		partidaActual.setFabrica(factory);
 		partidaActual.setMusica(musica);
 		registrarObservers();
-		controladorVistas.mostrarPantallaPartida();
 		partidaActual.setJuego(this);
 		return partidaActual;
 	}
@@ -74,7 +71,6 @@ public class Juego {
 	}
 
 	public void eliminarObservers() {
-		// eliminarObserverJugador(partidaActual.getJugador());
 		eliminarObserverEntidades(partidaActual.getPowerUps());
 		eliminarObserverEntidades(partidaActual.getEnemigos());
 		eliminarObserverEntidades(partidaActual.getBloques());
@@ -84,10 +80,6 @@ public class Juego {
 		for (Entidad entidad : entidades) {
 			controladorVistas.getPanel().eliminarObserver((ObserverEntidades) entidad.getObserver());
 		}
-	}
-
-	protected void eliminarObserverJugador(Jugador jugador) {
-		// controladorVistas.getPanel().eliminarObserver(jugador.getObserver());
 	}
 
 	protected void registrarObserverJugador(Jugador jugador) {
@@ -107,6 +99,7 @@ public class Juego {
 	}
 
 	public void reiniciarJuego() {
+		generadorNivel.setRutaArchivo("/Juego/nivelMario-1.txt");
 		controladorVistas.reiniciarJuego();
 	}
 

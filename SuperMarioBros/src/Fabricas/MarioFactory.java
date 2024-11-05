@@ -110,13 +110,13 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public BuzzyBeetle crearBuzzyBeetle(int x, int y, Partida partida) {
-		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Mario/Enemigos/BuzzyBeetle.gif");
+		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Mario/Enemigos/BuzzyBeetleDerecha.gif");
 		return new BuzzyBeetle(rutaSprite, x, y, partida, this);
 	}
 
 	@Override
 	public Spiny crearSpiny(int x, int y, Partida partida) {
-		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Mario/Enemigos/Spiny.gif");
+		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Mario/Enemigos/SpinyDerecha.gif");
 		return new Spiny(rutaSprite, x, y, partida, this);
 	}
 
@@ -134,7 +134,7 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public Goomba crearGoomba(int x, int y, Partida partida) {
-		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Mario/Enemigos/Goomba.gif");
+		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Mario/Enemigos/GoombaDerecha.gif");
 		return new Goomba(rutaSprite, x, y, partida, this);
 	}
 

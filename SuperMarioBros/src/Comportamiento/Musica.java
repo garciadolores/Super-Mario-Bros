@@ -19,11 +19,15 @@ public class Musica {
 		pausa = 0;
 	}
 	
+	public void setFabrica(AbstractFactory factory) {
+		fabrica = factory;
+	}
+	
 	public void reproducirMusicaDeFondo() {
 		try {
 			 if (musicaDeFondo == null || !musicaDeFondo.isOpen()) {
 	                BufferedInputStream buffered_stream = new BufferedInputStream(
-	                    getClass().getResourceAsStream("/Comportamiento/Canciones/Mario/musicaDeFondo.wav")
+	                    getClass().getResourceAsStream("/Comportamiento/Canciones/"+fabrica.toString()+"/musicaDeFondo.wav")
 	                );
 	                AudioInputStream audio_stream = AudioSystem.getAudioInputStream(buffered_stream);
 	                musicaDeFondo = AudioSystem.getClip();

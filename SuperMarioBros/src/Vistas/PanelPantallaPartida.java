@@ -5,25 +5,18 @@ import Comportamiento.KeyInput;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
-import Fabricas.MarioFactory;
-import Fabricas.SpiderManFactory;
-import Fabricas.Sprite;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 import Juego.Partida;
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontFormatException;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseListener;
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.LinkedList;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -75,6 +68,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		JLayeredPane layeredPane = new JLayeredPane();
 		layeredPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
+
 		// Crear el panel que contiene el juego
 		panelPartida = new JPanel();
 		panelPartida.setLayout(null);
@@ -117,7 +111,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	}
 
 	public void agregarPanelPartidaConFondoYScroll() {
-		// Crear un JLabel para el fondo del panel
 		imagenFondo = new JLabel();
 		ImageIcon iconoImagen = new ImageIcon(
 				this.getClass().getResource("/ImagenesVentanas/Camino-" + fabrica.toString() + ".jpg"));
@@ -125,7 +118,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		imagenFondo.setLayout(null);
 		imagenFondo.setBounds(0, 0, 8192, 625);
 
-		// Crear el panel de partida que contendrá el fondo y otras entidades
 		panelPartida = new JPanel(null);
 		panelPartida.setPreferredSize(new Dimension(8161, 600));
 		panelPartida.setLayout(null);
@@ -141,9 +133,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	}
 
 	private void actualizarCamara() {
-
-		// Mover el viewport para seguir al jugador
-
 		int jugadorX = partidaActual.getJugador().getPosX();
 
 		JViewport viewport = scrollPane.getViewport();
@@ -152,7 +141,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		panelPantallaPartida.getHorizontalScrollBar().setValue(nuevaVistaX);
 	}
 
-	// test
 	public JScrollPane getScrollPane() {
 		return scrollPane;
 	}
@@ -382,29 +370,30 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			actualizarCamara();
 			temporizador.tick();
 			actualizarTiempo();
-		    if (temporizador.getTiempo() == 100 && !musicaAcelerada) {
-		        partidaActual.getMusica().reproducirSonido("quedaPocoTiempo");
-		        musicaAcelerada = true;
-		    }
-		    
-		    if (temporizador.getTiempo() == 0 && !perdio) {
-		    	partidaActual.getJugador().restarVidas();
-		    	partidaActual.getJugador().morir();
-		    	temporizador.setActivo(false);
-		    	reiniciarNivel = new Timer();
-		    	reiniciarNivel.schedule(new TimerTask() {
-				       @Override
-				       public void run() {
-				    	   if (partidaActual.getJugador().getVidas() != 0)
-				    		   partidaActual.getJuego().reiniciarNivel();
-				    	   else if (partidaActual.getJugador().getVidas() == 0) {
-				    		   partidaActual.getJuego().perderJuego();
-				    	   }
-				       }}, 3000);
-		    	perdio = true;
-		    }
+			if (temporizador.getTiempo() == 100 && !musicaAcelerada) {
+				partidaActual.getMusica().reproducirSonido("quedaPocoTiempo");
+				musicaAcelerada = true;
+			}
+
+			if (temporizador.getTiempo() == 0 && !perdio) {
+				partidaActual.getJugador().restarVidas();
+				partidaActual.getJugador().morir();
+				temporizador.setActivo(false);
+				reiniciarNivel = new Timer();
+				reiniciarNivel.schedule(new TimerTask() {
+					@Override
+					public void run() {
+						if (partidaActual.getJugador().getVidas() != 0)
+							partidaActual.getJuego().reiniciarNivel();
+						else if (partidaActual.getJugador().getVidas() == 0) {
+							partidaActual.getJuego().perderJuego();
+						}
+					}
+				}, 3000);
+				perdio = true;
+			}
 		}
-		
+
 	}
 
 	public Partida getPartidaActual() {
@@ -419,15 +408,14 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		fondoEntreNivel.setLayout(null);
 		fondoEntreNivel.setBounds(0, 0, 8192, 625);
 		fondoEntreNivel.setVisible(true);
-		// Crear el panel de transición que contendrá el fondo
+
 		panelTransicion = new JPanel(null);
 		panelTransicion.setPreferredSize(new Dimension(800, 600));
 		panelTransicion.setLayout(null);
 		panelTransicion.add(fondoEntreNivel);
-		panelTransicion.setBounds(0, 0, 800, 600); // Cubre toda el área
-		panelTransicion.setOpaque(false); // Deja que el fondo sea visible si es necesario
+		panelTransicion.setBounds(0, 0, 800, 600);
+		panelTransicion.setOpaque(false);
 
-		// Agrega el panel de transición a PanelPantallaPartida
 		add(panelTransicion, Integer.valueOf(1));
 		revalidate();
 		repaint();
@@ -436,11 +424,9 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	}
 
 	public void detener_hilos() {
-		// esta_ejecutando = false;
-
 		if (thread != null) {
 			try {
-				thread.join(1000); // Timeout de 1 segundo
+				thread.join(1000);
 			} catch (InterruptedException e) {
 				Thread.currentThread().interrupt();
 			}

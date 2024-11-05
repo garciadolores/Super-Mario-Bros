@@ -40,6 +40,10 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 		jugador.getPartida().getMusica().reproducirSonido("estadoEstrella");
 		iniciarTemporizador();
 	}
+	
+	public void setJugadorInmune(boolean valor) {
+		jugadorInmune = valor;
+	}
 
 	private void iniciarTemporizador() {
 		timer = new Timer();
@@ -60,19 +64,23 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 
 	public void consumirEstrella(Estrella estrella) {
 		jugador.sumarPuntos(35);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
 		jugador.sumarPuntos(50);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarVida();
 		jugador.sumarPuntos(100);
+		jugador.getPartida().getMusica().reproducirSonido("ganarVida");
 	}
 
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
 		jugador.sumarPuntos(30);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	public void consumirMoneda(Moneda moneda) {

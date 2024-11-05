@@ -10,7 +10,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JLayeredPane;
-//import Juego.Juego;
 
 public class PanelPantallaPrincipal extends JLayeredPane {
 
@@ -42,8 +41,7 @@ public class PanelPantallaPrincipal extends JLayeredPane {
 
 	protected void agregarBotonIniciar() {
 		botonIniciar = new JButton();
-		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100, (ConstantesVistas.PANEL_ALTO / 2) - 150, 165,
-				68);
+		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150, (ConstantesVistas.PANEL_ALTO / 2) , 293, 57);
 		botonIniciar.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonStart.png")));
 		transparentarBoton(botonIniciar);
 		registrarOyenteBotonIniciar();
@@ -52,7 +50,7 @@ public class PanelPantallaPrincipal extends JLayeredPane {
 
 	protected void agregarBotonPuntaje() {
 		botonPuntajes = new JButton();
-		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100, ConstantesVistas.PANEL_ALTO - 370, 165, 68);
+		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150, ConstantesVistas.PANEL_ALTO - 250, 293, 57);
 		botonPuntajes.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRanking.png")));
 		transparentarBoton(botonPuntajes);
 		registrarOyenteBotonPuntajes();

@@ -64,19 +64,23 @@ public class EstadoEstrella implements Jugador.EstadosMario {
 
 	public void consumirEstrella(Estrella estrella) {
 		jugador.sumarPuntos(35);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
 		jugador.sumarPuntos(50);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarVida();
 		jugador.sumarPuntos(100);
+		jugador.getPartida().getMusica().reproducirSonido("ganarVida");
 	}
 
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
 		jugador.sumarPuntos(30);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	public void consumirMoneda(Moneda moneda) {

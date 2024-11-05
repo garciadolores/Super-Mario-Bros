@@ -53,7 +53,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarVida();
 		jugador.sumarPuntos(100);
-		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
+		jugador.getPartida().getMusica().reproducirSonido("ganarVida");
 	}
 
 	@Override

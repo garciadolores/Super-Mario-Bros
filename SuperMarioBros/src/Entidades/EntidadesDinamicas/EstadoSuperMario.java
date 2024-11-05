@@ -67,24 +67,28 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void consumirEstrella(Estrella estrella) {
 		jugador.cambiarEstadoActual(new EstadoSuperMarioInvencible(jugador));
 		jugador.sumarPuntos(30);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 
 	}
 
 	@Override
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
 		jugador.sumarPuntos(50);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarVida();
 		jugador.sumarPuntos(100);
+		jugador.getPartida().getMusica().reproducirSonido("ganarVida");
 	}
 
 	@Override
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
 		jugador.cambiarEstadoActual(new EstadoFlorDeFuego(jugador));
 		jugador.sumarPuntos(30);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override

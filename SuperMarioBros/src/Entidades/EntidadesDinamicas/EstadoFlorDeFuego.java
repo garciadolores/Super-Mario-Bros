@@ -162,7 +162,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto() );
 			jugador.setVelY(0);
 			bloqueDePregunta.liberarPowerUp();
 			contador++;

@@ -56,7 +56,7 @@ public class Spiny extends Enemigo implements Visitor {
 	}
 
 	public Sprite getSprite() {
-		return new Sprite("ImagenesEntidades/"+fabrica.toString()+"/Enemigos/"+stringSprite());
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/" + stringSprite());
 	}
 
 	public void setearDireccion() {
@@ -108,6 +108,8 @@ public class Spiny extends Enemigo implements Visitor {
 		posicionX += velocidadX;
 		posicionY += velocidadY;
 		gravedad();
+		
+		this.observer.actualizar();
 	}
 
 	@Override

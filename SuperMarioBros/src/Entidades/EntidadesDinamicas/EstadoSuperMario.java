@@ -260,7 +260,7 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto() - 1);
 			jugador.setEnElAire(false);
 		}
 
@@ -281,12 +281,10 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAncho());
-			//jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAncho());
-			//jugador.setVelX(0);
 		}
 	}
 

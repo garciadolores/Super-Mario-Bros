@@ -393,6 +393,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		    timer.schedule(new TimerTask() {
 		        @Override
 		        public void run() {
+		        	getPartida().getPanel().getTemporizador().setActivo(true);
 		            x = posicionInicialX;
 		            y = posicionInicialY;
 		            sprite = new Sprite("/ImagenesEntidades/"+getPartida().getFabrica().toString()+"/Estados/Normal/MarioDerecha.png");

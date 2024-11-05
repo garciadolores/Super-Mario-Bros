@@ -43,15 +43,15 @@ public abstract class EntidadEstatica extends Entidad {
 
 	@Override
 	public Rectangle getBoundsTop() {
-		return new Rectangle((int) (getPosX()), // + 32/4),
+		return new Rectangle((int) (getPosX()),
 				(int) getPosY(),
-				ancho, /// 2,
-				alto);/// 2);
+				ancho,
+				alto);
 	}
 
 	@Override
 	public Rectangle getBoundsRight() {
-		return new Rectangle((int) getPosX() + 7 * ancho / 8, // controlar el 7
+		return new Rectangle((int) getPosX() + 7 * ancho / 8,
 				(int) getPosY() + alto / 4,
 				ancho / 8,
 				alto / 2);

@@ -11,9 +11,7 @@ import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Juego.Partida;
 import Vistas.Observer;
-import Vistas.PanelPantallaPartida;
 
 public class BloqueDePregunta extends EntidadEstatica {
 
@@ -23,7 +21,6 @@ public class BloqueDePregunta extends EntidadEstatica {
 	protected AbstractFactory fabrica;
 	protected boolean golpeado = false;
 	protected PowerUp powerUp;
-	protected boolean activo = true;
 	protected boolean tienePowerUp = true;
 
 	public BloqueDePregunta(Sprite sprite, int x, int y, AbstractFactory factory, PowerUp powerUp) {
@@ -34,11 +31,10 @@ public class BloqueDePregunta extends EntidadEstatica {
 		this.powerUp = powerUp;
 	}
 
-	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Bloques/BloqueDePregunta.gif");
+		return sprite;
 	}
-	
+
 	public void setSprite(Sprite imagen) {
 		sprite = imagen;
 	}
@@ -79,13 +75,14 @@ public class BloqueDePregunta extends EntidadEstatica {
 			golpeado = true;
 			powerUp.setSube(true);
 			tienePowerUp = false;
+			desactivar();
 		}
 	}
 
 	public boolean tienePowerUp() {
 		return tienePowerUp;
 	}
-	
+
 	@Override
 	public void visitar(Jugador jugador) {
 		jugador.golpear(this);
@@ -162,16 +159,11 @@ public class BloqueDePregunta extends EntidadEstatica {
 	}
 
 	public void desactivar() {
-		activo = false;
 		sprite = new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePreguntaApagado.png");
 		this.observer.actualizar();
 	}
 
-	public boolean estaActivo() {
-		return activo;
-	}
-	
-	public void visitar(BolaDeFuego bola){
+	public void visitar(BolaDeFuego bola) {
 		bola.tocar(this);
 	}
 }

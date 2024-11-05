@@ -9,9 +9,6 @@ import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
-import Vistas.ObserverEntidades;
-
-import java.awt.Rectangle;
 
 public abstract class Enemigo extends EntidadDinamica {
 
@@ -33,7 +30,7 @@ public abstract class Enemigo extends EntidadDinamica {
 		velocidadX = -1;
 		this.partida = partida;
 	}
-	
+
 	public void setPosX(int pos) {
 		posicionX = pos;
 	}
@@ -68,31 +65,25 @@ public abstract class Enemigo extends EntidadDinamica {
 
 	public void gravedad() {
 		setVelY(velocidadY + 0.5f);
-		
+
 	}
 
 	public boolean estaEnElSuelo() {
-		// Lógica para detectar si está en el suelo
 		return false;
 	}
-	
+
 	public void tick() {
-		// Mover en base a la velocidad y la dirección
 		posicionX += velocidadX;
 		posicionY += velocidadY;
-		
-		// Aplicar gravedad si no está en el suelo
 		gravedad();
-
-		// Actualizar observadores (UI, etc.)
 		this.observer.actualizar();
 	}
 
-	public void cambiarDireccion(){
-		velocidadX= velocidadX*(-1);
+	public void cambiarDireccion() {
+		velocidadX = velocidadX * (-1);
 	}
 
-        @Override
+	@Override
 	public Rectangle getBounds() {
 		return new Rectangle(getPosX(),
 				(int) getPosY(),
@@ -128,33 +119,30 @@ public abstract class Enemigo extends EntidadDinamica {
 				alto / 2);
 	}
 
-	public Rectangle getBoundsLateral(){
-        return new Rectangle( getPosX()-2,(int) getPosY(),ancho+4,alto/2);
+	public Rectangle getBoundsLateral() {
+		return new Rectangle(getPosX() - 2, (int) getPosY(), ancho + 4, alto / 2);
 	}
 
-	public void reacomodar(int altBloque){
-		if(!atravieza){
+	public void reacomodar(int altBloque) {
+		if (!atravieza) {
 			posicionY = altBloque - alto;
-			velocidadY=0;
+			velocidadY = 0;
 		}
 	}
 
 	public void setPartida(Partida partida) {
 		this.partida = partida;
 	}
+
 	public Partida getPartida() {
 		return partida;
 	}
 
-    public abstract void visitar(Jugador jugador);
+	public abstract void visitar(Jugador jugador);
 
 	public abstract void visitar(EntidadEstatica bloque);
 
 	public abstract void visitar(BolaDeFuego bola);
 
 	public abstract Observer getObserver();
-
-	// public void registrarObserver(Observer observer) {
-	// this.observer = observer;
-	// }
 }

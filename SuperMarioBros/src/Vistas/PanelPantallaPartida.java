@@ -1,6 +1,5 @@
 package Vistas;
 
-import Comportamiento.Camara;
 import Comportamiento.KeyInput;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
@@ -40,7 +39,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private Jugador jugador;
 	private JScrollPane panelPantallaPartida;
 	protected ObserverJugador observer;
-	protected Camara camara;
 	private JScrollPane scrollPane;
 	protected int limiteDerecho = 800;
 	protected Temporizador temporizador;
@@ -69,12 +67,10 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 		layeredPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 
-		// Crear el panel que contiene el juego
 		panelPartida = new JPanel();
 		panelPartida.setLayout(null);
 		panelPartida.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 
-		// Crear la camara
 		scrollPane = new JScrollPane(panelPartida);
 		scrollPane.setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		scrollPane.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);

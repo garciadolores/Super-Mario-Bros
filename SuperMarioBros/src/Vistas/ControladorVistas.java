@@ -1,8 +1,5 @@
 package Vistas;
 
-import java.awt.Dialog;
-import javax.swing.JDialog;
-import javax.swing.JFrame;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
@@ -12,14 +9,17 @@ import Juego.EntidadLogica;
 import Juego.Juego;
 import Juego.Partida;
 import Juego.TopJugadores;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.ObjectOutputStream;
-import java.io.ObjectInputStream;
+import java.awt.Dialog;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
 
 public class ControladorVistas implements ControladorDeVistas, ControladorEntreJuegoVista {
 	protected JFrame ventana;
@@ -29,6 +29,9 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	protected PanelPantallaPuntaje panelPantallaPuntaje;
 	protected PanelPantallaDerrota panelPantallaDerrota;
 	protected PanelPantallaGanar panelPantallaGanar;
+
+	protected PanelPantallaNombre panelPantallaNombre;
+
 	protected Juego juego;
 	protected TopJugadores topJugadores;
 	protected Musica musica;
@@ -42,6 +45,9 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 		panelPantallaPuntaje = new PanelPantallaPuntaje(this);
 		panelPantallaDerrota = new PanelPantallaDerrota(this);
 		panelPantallaGanar = new PanelPantallaGanar(this);
+
+		panelPantallaNombre = new PanelPantallaNombre(this);
+
 		musica = new Musica();
 		configurarVentana();
 		registrarOyenteVentana();
@@ -84,6 +90,11 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void mostrarPantallaFinJuego() {
+		if (topJugadores != null) {
+			int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
+			String NomJugador = panelPantallaNombre.getNombreJugador();
+			topJugadores.agregarJugadorRanking(new PuntosJugador(" Nombre: " + NomJugador, puntos));
+		}
 		ventana.setContentPane(panelPantallaDerrota);
 		panelPantallaDerrota.requestFocus();
 		refrescar();
@@ -91,6 +102,11 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	@Override
 	public void mostrarPantallaGanarJuego() {
+		if (topJugadores != null) {
+			int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
+			String NomJugador = panelPantallaNombre.getNombreJugador();
+			topJugadores.agregarJugadorRanking(new PuntosJugador(" Nombre: " + NomJugador, puntos));
+		}
 		ventana.setContentPane(panelPantallaGanar);
 		panelPantallaGanar.requestFocus();
 		refrescar();
@@ -121,10 +137,25 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 	public void accionarPantallaPuntajes() {
 		PanelPantallaPuntaje panelPuntajes = new PanelPantallaPuntaje(this);
 		panelPuntajes.mostrarRanking(topJugadores);
-		JDialog dialog = new JDialog(ventana, "Ranking", Dialog.ModalityType.APPLICATION_MODAL);
+
+		// 2. Crear el JDialog
+		JDialog dialog = new JDialog(ventana, "Top 5 jugadores", Dialog.ModalityType.APPLICATION_MODAL); // Usando
+																											// 'ventana'
+		// como padre
+
+		// 3. Agregar el panel al diálogo
 		dialog.getContentPane().add(panelPuntajes);
 		dialog.pack();
-		dialog.setLocationRelativeTo(null);
+		dialog.setLocationRelativeTo(null); // Centrar en la pantalla
+		// dialog.setVisible(true);
+	}
+
+	public PanelPantallaPuntaje getPanelPantallaPuntaje() {
+		return panelPantallaPuntaje;
+	}
+
+	public void accionarPantallaNombre() {
+		panelPantallaNombre.PedirElNombre();
 	}
 
 	@Override
@@ -167,10 +198,6 @@ public class ControladorVistas implements ControladorDeVistas, ControladorEntreJ
 
 	private void cierreDeJuego() {
 		try {
-			if (topJugadores != null) {
-				int puntos = panelPantallaPartida.getPartidaActual().getJugador().getPuntos();
-				topJugadores.agregarJugadorRanking(new PuntosJugador(" Jugador", puntos));
-			}
 			FileOutputStream fileOutputStream = new FileOutputStream("./score.tdp");
 			ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
 			objectOutputStream.writeObject(this.topJugadores);

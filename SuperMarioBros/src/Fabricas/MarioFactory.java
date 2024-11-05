@@ -38,7 +38,7 @@ public class MarioFactory implements AbstractFactory {
 
 	@Override
 	public BloqueDePregunta crearBloqueDePregunta(int x, int y, Partida partida, PowerUp powerUp) {
-		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePregunta.png");
+		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePregunta.gif");
 		return new BloqueDePregunta(rutaSprite, x, y, this,
 				powerUp);
 	}

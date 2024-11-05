@@ -1,7 +1,6 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
 import Comportamiento.Visitor;
-import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
 import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
@@ -68,11 +67,11 @@ public class KoopaTroopa extends Enemigo implements Visitor {
 		observer = observerEntidad;
 	}
 
-	public void agregarGolpes(){
+	public void agregarGolpes() {
 		golpes++;
 	}
 
-	public int getGolpes(){
+	public int getGolpes() {
 		return golpes;
 	}
 
@@ -94,16 +93,16 @@ public class KoopaTroopa extends Enemigo implements Visitor {
 		bloque.tocar(this);
 	}
 
-	public void visitar(BolaDeFuego bola){
+	public void visitar(BolaDeFuego bola) {
 		bola.recibirDanio(this);
 	}
 
-	public boolean getActivo(){
+	public boolean getActivo() {
 		return activo;
 	}
 
-	public void impacto(){
-		if(activo){
+	public void impacto() {
+		if (activo) {
 			estado = new EstadoKPRetraido(this);
 			velocidadX = 0;
 			activo = false;

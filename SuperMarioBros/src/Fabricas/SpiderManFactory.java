@@ -115,7 +115,7 @@ public class SpiderManFactory implements AbstractFactory {
 
 	@Override
 	public Spiny crearSpiny(int x, int y, Partida partida) {
-		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Spiderman/Enemigos/Spiny.gif");
+		Sprite rutaSprite = new Sprite("/ImagenesEntidades/Spiderman/Enemigos/SpinyDerecha.gif");
 		return new Spiny(rutaSprite, x, y, partida, this);
 	}
 

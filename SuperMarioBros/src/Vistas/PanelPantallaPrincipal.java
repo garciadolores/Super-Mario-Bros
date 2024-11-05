@@ -60,6 +60,9 @@ public class PanelPantallaPrincipal extends JLayeredPane {
 	protected void registrarOyenteBotonIniciar() {
 		botonIniciar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				//aca va el accionar del panel nombre
+				controladorVistas.accionarPantallaNombre();
+				//--------------------------------------
 				controladorVistas.accionarPantallaModoJuego();
 			}
 		});

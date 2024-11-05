@@ -33,7 +33,6 @@ public class PanelPantallaDerrota extends JPanel {
         setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
         setLayout(null);
         agregarImagenFondo();
-//        configurar_tecla_volver();
     }
 
     protected void agregarImagenFondo() {
@@ -76,7 +75,9 @@ public class PanelPantallaDerrota extends JPanel {
 	protected void registrarOyenteBotonRanking() {
 		botonRanking.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+                controladorVistas.accionarPantallaPuntajes();
+                //controladorVistas.getPanelPantallaPuntaje().setDireccion(850,767);
+				controladorVistas.getJuego().reiniciarJuego();
 			}
 		});
 		

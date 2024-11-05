@@ -277,12 +277,12 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAncho());
-			jugador.setVelX(0);
+			//jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAncho());
-			jugador.setVelX(0);
+			//jugador.setVelX(0);
 		}
 	}
 
@@ -301,12 +301,12 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 
 		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
 			jugador.setPosX(bloque.getPosX() - jugador.getAncho());
-			jugador.setVelX(0);
+			//jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
 			jugador.setPosX(bloque.getPosX() + jugador.getAncho());
-			jugador.setVelX(0);
+			//jugador.setVelX(0);
 		}
 	}
 
@@ -328,12 +328,12 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
 			jugador.setPosX(ladrillo.getPosX() - jugador.getAncho());
-			jugador.setVelX(0);
+			//jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
 			jugador.setPosX(ladrillo.getPosX() + jugador.getAncho());
-			jugador.setVelX(0);
+			//jugador.setVelX(0);
 		}
 	}
 
@@ -352,12 +352,12 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
 			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
-			jugador.setVelX(0);
+			//jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
 			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
-			jugador.setVelX(0);
+			//jugador.setVelX(0);
 		}
 	}
 
@@ -376,12 +376,12 @@ public class EstadoSuperMario implements Jugador.EstadosMario {
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
 			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
-			jugador.setVelX(0);
+			//jugador.setVelX(0);
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
 			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
-			jugador.setVelX(0);
+			//jugador.setVelX(0);
 		}
 	}
 

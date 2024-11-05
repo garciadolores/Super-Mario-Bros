@@ -8,6 +8,8 @@ import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
+import Vistas.ObserverEntidades;
+
 import java.awt.Rectangle;
 import java.util.List;
 
@@ -112,7 +114,8 @@ public class Spiny extends Enemigo implements Visitor{
 		
 
 		// Actualizar observadores (UI, etc.)
-		observer.actualizar();
+		//observer.actualizar();
+		
 	}
 
 	/*public void setearDireccion() {

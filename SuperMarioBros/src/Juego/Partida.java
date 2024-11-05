@@ -3,6 +3,8 @@ package Juego;
 import java.util.LinkedList;
 import java.util.List;
 
+import javax.swing.JViewport;
+
 import Comportamiento.Musica;
 import Comportamiento.Temporizador;
 import Entidades.EntidadesDinamicas.BolaDeFuego;
@@ -154,6 +156,8 @@ public class Partida {
 		observer.setVisible(true);
 
 		panel.getPanelPantallaPartida().add((ObserverEntidades)spiny.getObserver(), 0);
+		panel.revalidate();
+		panel.repaint();
 	}
 
 	public void agregarBola(BolaDeFuego bola){		
@@ -168,23 +172,32 @@ public class Partida {
 	private void ajustarBola(BolaDeFuego bola) {
 		int offSet;
 		int offSetPantalla = (int)panel.getPanelPantallaPartida().getHorizontalScrollBar().getValue();
-		if(bola.getPosXInicial() > offSetPantalla){
+		/*if(bola.getPosXInicial() > offSetPantalla){
 			offSet = bola.getPosX();
 		}else{
 			offSet = bola.getPosXInicial() - bola.getPosX();
+		}*/
+		//
+		//int offsetX = offSet - offSetPantalla;
+
+		((ObserverEntidades) bola.getObserver()).setLocation(bola.getPosX() - offSetPantalla, (int) bola.getPosY());
+		
+		if(bola.getX() < offSetPantalla || bola.getPosX() >  offSetPantalla + panel.getWidth()){
+			bolaAEliminar(bola);
 		}
-		((ObserverEntidades)bola.getObserver()).setLocation( offSet - offSetPantalla , (int)bola.getPosY());
 	}
 
 	private void ajustarSpiny(Spiny spiny) {
 		int offSet;
 		int offSetPantalla = (int)panel.getPanelPantallaPartida().getHorizontalScrollBar().getValue();
-		if(spiny.getPosXInicial() > offSetPantalla){
+
+		/*if(spiny.getPosXInicial() > offSetPantalla){
 			offSet = spiny.getPosX();
 		}else{
 			offSet = spiny.getPosXInicial() - spiny.getPosX();
-		}
-		((ObserverEntidades)spiny.getObserver()).setLocation( offSet - offSetPantalla , (int)spiny.getPosY());
+		}*/
+		((ObserverEntidades)spiny.getObserver()).setLocation( spiny.getPosX() - offSetPantalla , (int)spiny.getPosY());
+		
 	}
 
 	public int cantBolasActivas(){
@@ -216,6 +229,7 @@ public class Partida {
 			}
 
 			for (Spiny spiny : spinys) {
+				
 				spiny.tick();
 				ajustarSpiny(spiny);
 			}
@@ -264,6 +278,7 @@ public class Partida {
 			detectarColisionesEnemigosBloques();
 			
 			panel.actualizarPuntos();
+			panel.revalidate();
 		}
 
 	}

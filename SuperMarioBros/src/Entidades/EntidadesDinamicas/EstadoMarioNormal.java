@@ -146,6 +146,7 @@ public class EstadoMarioNormal implements Jugador.EstadosMario {
 			if (koopa.getGolpes() == 1) {
 				koopa.agregarGolpes();
 				jugador.setVelY(-5);
+				jugador.setPosY(koopa.getPosY()-jugador.getAlto());
 			} else if (koopa.getGolpes() == 2) {
 				jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
 				jugador.getPartida().enemigoAEliminar(koopa);

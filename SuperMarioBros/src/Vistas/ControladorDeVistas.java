@@ -10,6 +10,10 @@ public interface ControladorDeVistas {
 
 	public void accionarPantallaModoJuego();
 
+	public PanelPantallaPuntaje getPanelPantallaPuntaje();
+
+	public void accionarPantallaNombre();
+
 	public Juego getJuego();
 
 	public PanelPantallaPartida getPanelPantallaPartida();

@@ -6,9 +6,6 @@ import javax.swing.JLabel;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 
-// Abstraccion de los dos tipos de observadores disponibles (grafico y jugador)
-// Encapsula todo el comportamiento en comun.
-
 public abstract class ObserverGrafico extends JLabel implements Observer {
 
 	private static final long serialVersionUID = 1L;

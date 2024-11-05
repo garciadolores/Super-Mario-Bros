@@ -1,6 +1,5 @@
 package Vistas;
 
-import Comportamiento.Camara;
 import Comportamiento.KeyInput;
 import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Jugador;
@@ -40,7 +39,6 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 	private Jugador jugador;
 	private JScrollPane panelPantallaPartida;
 	protected ObserverJugador observer;
-	protected Camara camara;
 	private JScrollPane scrollPane;
 	protected int limiteDerecho = 800;
 	protected Temporizador temporizador;

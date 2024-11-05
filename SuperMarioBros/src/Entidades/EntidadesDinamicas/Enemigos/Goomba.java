@@ -44,7 +44,7 @@ public class Goomba extends Enemigo implements Visitor {
 	}
 
 	public Sprite getSprite() {
-		return sprite;
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/" + stringSprite());
 	}
 
 	@Override

@@ -87,7 +87,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		void setSpriteSaltando();
 
 		void setSpriteSaltandoIzquierda();
-
+		
 		void setSpriteLanzandoBolaDeFuego();
 
 		void recibirDanio(Goomba goomba);
@@ -354,6 +354,19 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		return miraDerecha;
 	}
 
+	/*
+	 * @Override
+	 * public void setObserver(Observer observerEntidad) {
+	 * // TODO Auto-generated method stub
+	 * throw new
+	 * UnsupportedOperationException("Unimplemented method 'setObserver'");
+	 * }
+	 * 
+	 * /*
+	 * public int getPosicionX() {
+	 * return posicionX;
+	 * }
+	 */
 	public void cambiarEstadoActual(EstadosMario est) {
 		estadoAnterior = estadoActual;
 		estadoActual = est;
@@ -368,8 +381,7 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		if (!esInvencible) {
 			this.getPartida().getMusica().detenerMusicaDeFondo();
 			this.getPartida().getMusica().reproducirSonido("morir");
-			sprite = new Sprite(
-					"/ImagenesEntidades/" + getPartida().getFabrica().toString() + "/Estados/Normal/marioMuriendo.png");
+			sprite = new Sprite("/ImagenesEntidades/" + getPartida().getFabrica().toString() + "/Estados/Normal/marioMuriendo.png");
 			movimientoBloqueado = true;
 			estaMuerto = true;
 			getPartida().getPanel().getTemporizador().setActivo(false);
@@ -377,19 +389,19 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 			setVelX(0);
 			hacerInmune();
 			this.observer.actualizar();
-			timer = new Timer();
-			timer.schedule(new TimerTask() {
-				@Override
-				public void run() {
-					x = posicionInicialX;
-					y = posicionInicialY;
-					sprite = new Sprite("/ImagenesEntidades/" + getPartida().getFabrica().toString()
-							+ "/Estados/Normal/MarioDerecha.png");
-					setVelY(0);
-					movimientoBloqueado = false;
-					hacerVulnerable();
-					estaMuerto = false;
-					observer.actualizar();
+		    timer = new Timer();
+		    timer.schedule(new TimerTask() {
+		        @Override
+		        public void run() {
+		        	getPartida().getPanel().getTemporizador().setActivo(true);
+		            x = posicionInicialX;
+		            y = posicionInicialY;
+		            sprite = new Sprite("/ImagenesEntidades/"+getPartida().getFabrica().toString()+"/Estados/Normal/MarioDerecha.png");
+		            setVelY(0); 
+		            movimientoBloqueado = false;
+		            hacerVulnerable();
+		            estaMuerto = false;
+		            observer.actualizar(); 
 					if (vidas == 0) {
 						getPartida().getJuego().perderJuego();
 						getPartida().getMusica().reproducirSonido("morir2");
@@ -397,8 +409,8 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 					if (vidas != 0) {
 						getPartida().getMusica().reproducirMusicaDeFondo();
 					}
-				}
-			}, 3000);
+		        }
+		    }, 3000); 
 		}
 	}
 

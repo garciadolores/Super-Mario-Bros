@@ -175,7 +175,7 @@ public class PanelPantallaPartida extends JLayeredPane implements Runnable {
 			e.printStackTrace();
 		}
 	}
-
+	
 	public void actualizarPuntos() {
 		puntos.setText("score:" + jugador.getPuntos());
 		revalidate();

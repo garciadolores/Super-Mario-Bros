@@ -9,21 +9,21 @@ import Juego.EntidadLogica;
 // Abstraccion de los dos tipos de observadores disponibles (grafico y jugador)
 // Encapsula todo el comportamiento en comun.
 
-public abstract class ObserverGrafico extends JLabel implements Observer{
-	
+public abstract class ObserverGrafico extends JLabel implements Observer {
+
 	private static final long serialVersionUID = 1L;
 	private EntidadLogica entidad_observada;
-	
+
 	protected ObserverGrafico(EntidadLogica entidad_observada) {
 		super();
 		this.entidad_observada = entidad_observada;
 	}
-	
+
 	protected ObserverGrafico(EntidadJugador jugadorObservado) {
 		super();
 		this.entidad_observada = jugadorObservado;
 	}
-	
+
 	public void actualizar() {
 		actualizarImagen();
 		actualizar_posicion_tamano();
@@ -34,12 +34,12 @@ public abstract class ObserverGrafico extends JLabel implements Observer{
 		ImageIcon icono = new ImageIcon(getClass().getResource(ruta_imagen));
 		setIcon(icono);
 	}
-	
+
 	protected void actualizar_posicion_tamano() {
 		int x = AdaptadorPosicionPixel.transformarX(entidad_observada.getPosX());
-		int y = (int)entidad_observada.getPosY();
+		int y = (int) entidad_observada.getPosY();
 		int ancho = this.getIcon().getIconWidth();
 		int alto = this.getIcon().getIconHeight();
-		setBounds(x,(int) y, ancho, alto);
+		setBounds(x, (int) y, ancho, alto);
 	}
 }

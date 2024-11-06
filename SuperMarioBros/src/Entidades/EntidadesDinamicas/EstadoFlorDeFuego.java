@@ -11,105 +11,176 @@ import Entidades.EntidadesDinamicas.PowerUps.Estrella;
 import Entidades.EntidadesDinamicas.PowerUps.FlorDeFuego;
 import Entidades.EntidadesDinamicas.PowerUps.Moneda;
 import Entidades.EntidadesDinamicas.PowerUps.SuperChampinon;
+import Entidades.EntidadesEstaticas.Bandera;
 import Entidades.EntidadesEstaticas.BloqueDePregunta;
 import Entidades.EntidadesEstaticas.BloqueSolido;
 import Entidades.EntidadesEstaticas.LadrilloSolido;
 import Entidades.EntidadesEstaticas.TuberiaCuerpo;
 import Entidades.EntidadesEstaticas.TuberiaTope;
 import Entidades.EntidadesEstaticas.Vacio;
+import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
 import Vistas.ObserverEntidades;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 
 	private Jugador jugador;
+	private AbstractFactory fabrica;
+	private boolean jugadorInmune;
+	private Timer timerInvencible;
+	private TimerTask tareaInvencible;
+	private int contador = 0;
 
 	public EstadoFlorDeFuego(Jugador jugador) {
 		this.jugador = jugador;
+		jugador.cambiarAlto(59);
+		jugador.cambiarAncho(36);
+		jugador.getObserver().actualizar();
+	}
+
+	public void setJugadorInmune(boolean valor) {
+		jugadorInmune = valor;
+	}
+
+	private void inicializarTareaInvencible() {
+		if (tareaInvencible != null) {
+			tareaInvencible.cancel();
+		}
+		tareaInvencible = new TimerTask() {
+			@Override
+			public void run() {
+				jugador.setEsInvencible(false);
+			}
+		};
+	}
+
+	private void activarInvencibilidad() {
+		jugador.setEsInvencible(true);
+		inicializarTareaInvencible();
+		if (timerInvencible != null) {
+			timerInvencible.cancel();
+		}
+		timerInvencible = new Timer();
+		timerInvencible.schedule(tareaInvencible, 2000);
 	}
 
 	@Override
 	public void consumirEstrella(Estrella estrella) {
-		jugador.cambiarEstadoActual(new EstadoEstrella(jugador));
+		jugador.cambiarEstadoActual(new EstadoSuperMarioInvencible(jugador));
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirSuperChampinon(SuperChampinon superChampi) {
 		jugador.sumarPuntos(50);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirChampinonVerde(ChampinonVerde champiVerde) {
 		jugador.sumarPuntos(100);
+		jugador.sumarVida();
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirFlorDeFuego(FlorDeFuego flor) {
 		jugador.sumarPuntos(50);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarPowerUp");
 	}
 
 	@Override
 	public void consumirMoneda(Moneda moneda) {
+		jugador.sumarMoneda();
 		jugador.sumarPuntos(5);
+		jugador.getPartida().getMusica().reproducirSonido("agarrarMoneda");
 	}
 
 	@Override
 	public void setSpriteMoviendoseADerecha() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoDerecha.gif"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/FlorDeFuego/marioFlorDeFuegoDerecha.gif"));
 	}
 
 	@Override
 	public void setSpriteMoviendoseAIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoIzquierda.gif"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/FlorDeFuego/marioFlorDeFuegoIzquierda.gif"));
 	}
 
 	@Override
 	public void setSpriteEstaticoDerecha() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoDerecha.png"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/FlorDeFuego/marioFlorDeFuegoDerecha.png"));
 	}
 
 	@Override
 	public void setSpriteEstaticoIzquierda() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoIzquierda.png"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/FlorDeFuego/marioFlorDeFuegoIzquierda.png"));
 	}
 
 	@Override
 	public void setSpriteSaltando() {
-		jugador.setSprite(new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoSaltando.png"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite(
+					"/ImagenesEntidades/" + fabrica.toString() + "/Estados/FlorDeFuego/marioFlorDeFuegoSaltando.png"));
 	}
 
 	@Override
 	public void setSpriteSaltandoIzquierda() {
-		jugador.setSprite(
-				new Sprite("/ImagenesEntidades/Mario/Estados/FlorDeFuego/marioFlorDeFuegoSaltandoIzquierda.png"));
+		fabrica = jugador.getFabrica();
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
+					+ "/Estados/FlorDeFuego/marioFlorDeFuegoSaltandoIzquierda.png"));
+	}
+
+	@Override
+	public void setSpriteLanzandoBolaDeFuego() {
+		if (!jugadorInmune)
+			jugador.setSprite(new Sprite("/ImagenesEntidades/" + fabrica.toString()
+					+ "/Estados/FlorDeFuego/marioFlorDeFuegoBolaDeFuego.png"));
 	}
 
 	@Override
 	public void golpear(BloqueDePregunta bloqueDePregunta) {
 		if (jugador.getBoundsBottom().intersects(bloqueDePregunta.getBounds())) {
 			jugador.setVelY(0);
-			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto());
-
+			jugador.setPosY((int) bloqueDePregunta.getPosY() - jugador.getAlto() - 1);
 			jugador.setEnElAire(false);
 		}
 
 		if (jugador.getBoundsTop().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloqueDePregunta.getPosY() + jugador.getAlto() );
 			jugador.setVelY(0);
-
 			bloqueDePregunta.liberarPowerUp();
-
+			contador++;
+			if (contador == 1) {
+				jugador.getPartida().getMusica().reproducirSonido("aparecePowerUp");
+			}
 			bloqueDePregunta.getPowerUp().setY((int) (bloqueDePregunta.getPosY() - 32));
 			bloqueDePregunta.visitar(jugador);
 			bloqueDePregunta.getPowerUp().getObserver().actualizar();
+
 		}
 
 		if (jugador.getBoundsRight().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAlto());
+			jugador.setPosX(bloqueDePregunta.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloqueDePregunta.getBounds())) {
-			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAlto());
+			jugador.setPosX(bloqueDePregunta.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -118,21 +189,20 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		if (jugador.getBoundsBottom().intersects(bloque.getBounds())) {
 			jugador.setVelY(0);
 			jugador.setPosY((int) bloque.getPosY() - jugador.getAlto());
-
 			jugador.setEnElAire(false);
 		}
 
 		if (jugador.getBoundsTop().intersects(bloque.getBounds())) {
-			jugador.setPosY(bloque.getPosY() + jugador.getAlto());
+			jugador.setPosY(bloque.getPosY() + bloque.getAlto());
 			jugador.setVelY(0);
 		}
 
 		if (jugador.getBoundsRight().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() - jugador.getAlto());
+			jugador.setPosX(bloque.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(bloque.getBounds())) {
-			jugador.setPosX(bloque.getPosX() + jugador.getAlto());
+			jugador.setPosX(bloque.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -141,21 +211,23 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		if (jugador.getBoundsBottom().intersects(ladrillo.getBounds())) {
 			jugador.setVelY(0);
 			jugador.setPosY((int) ladrillo.getPosY() - jugador.getAlto());
-
 			jugador.setEnElAire(false);
 		}
 
 		if (jugador.getBoundsTop().intersects(ladrillo.getBounds())) {
-			jugador.setPosY(ladrillo.getPosY() + jugador.getAlto());
+			jugador.setPosY(ladrillo.getPosY() + ladrillo.getAlto());
 			jugador.setVelY(0);
+			ladrillo.destruir();
+			jugador.getPartida().bloqueAEliminar(ladrillo);
+			jugador.getPartida().getMusica().reproducirSonido("romperBloque");
 		}
 
 		if (jugador.getBoundsRight().intersects(ladrillo.getBounds())) {
-			jugador.setPosX(ladrillo.getPosX() - jugador.getAlto());
+			jugador.setPosX(ladrillo.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(ladrillo.getBounds())) {
-			jugador.setPosX(ladrillo.getPosX() + jugador.getAlto());
+			jugador.setPosX(ladrillo.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -164,7 +236,6 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
 			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
-
 			jugador.setEnElAire(false);
 		}
 
@@ -174,11 +245,11 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -187,7 +258,6 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		if (jugador.getBoundsBottom().intersects(tuberia.getBounds())) {
 			jugador.setVelY(0);
 			jugador.setPosY((int) tuberia.getPosY() - jugador.getAlto());
-
 			jugador.setEnElAire(false);
 		}
 
@@ -197,11 +267,11 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		}
 
 		if (jugador.getBoundsRight().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() - jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() - jugador.getAncho());
 		}
 
 		if (jugador.getBoundsLeft().intersects(tuberia.getBounds())) {
-			jugador.setPosX(tuberia.getPosX() + jugador.getAlto());
+			jugador.setPosX(tuberia.getPosX() + jugador.getAncho());
 		}
 	}
 
@@ -211,52 +281,77 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 			jugador.restarVidas();
 			jugador.restarPuntos(15);
-			jugador.resetearPosicion();
+			jugador.morir();
 		}
 	}
 
 	@Override
 	public void recibirDanio(Goomba goomba) {
-		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(goomba.getBounds())) {
-				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
-				jugador.cambiarAlto(32);
-				jugador.cambiarAncho(32);
-			}
-		}
-		if (jugador.getBounds().intersects(goomba.getBounds()) && jugador.getEnElAire()) {
+		if (jugador.getBoundsBottom().intersects(goomba.getBoundsTop()) && !jugador.esInvencible() && goomba.estaActivo() && !jugadorInmune){
+			jugador.setVelY(-5);
+			jugador.setPosY(goomba.getPosY() - jugador.getAlto());
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) goomba.getObserver());
-			jugador.getPartida().agregarEnemigoAEliminar(goomba);
+			jugador.getPartida().enemigoAEliminar(goomba);
+			jugador.sumarPuntos(60);
+			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
+		} else if ((jugador.getBoundsTop().intersects(goomba.getBoundsBottom()) ||
+		 jugador.getBoundsRight().intersects(goomba.getBoundsLeft()) ||
+		 jugador.getBoundsLeft().intersects(goomba.getBoundsRight()) || !jugador.getEnElAire())
+		 && !jugador.esInvencible() && goomba.estaActivo() && !jugadorInmune) {
+			jugador.setPosY(goomba.getPosY() - jugador.getAlto());
+			jugador.setVelY(-5);
+			goomba.setEstaActivo(false);
+			jugador.setEsInvencible(true);
+			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+			jugador.cambiarAlto(32);
+			jugador.cambiarAncho(32);
+			activarInvencibilidad();
 		}
 	}
 
 	@Override
 	public void recibirDanio(KoopaTroopa koopa) {
-		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(koopa.getBounds())) {
-				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
-				jugador.cambiarAlto(32);
-				jugador.cambiarAncho(32);
+		if (jugador.getBoundsBottom().intersects(koopa.getBoundsTop()) && !jugador.esInvencible() && koopa.estaActivo() && !jugadorInmune){
+			if (koopa.getGolpes() == 1) {
+				koopa.agregarGolpes();
+				jugador.setVelY(-5);
+				jugador.setPosY(koopa.getPosY() - jugador.getAlto());
+			} else if (koopa.getGolpes() == 2) {
+				jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
+				jugador.getPartida().enemigoAEliminar(koopa);
+				jugador.setVelY(-5);
+				jugador.sumarPuntos(90);
+				jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 			}
-		}
-		if (jugador.getBounds().intersects(koopa.getBounds()) && jugador.getEnElAire()) {
-			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) koopa.getObserver());
-			jugador.getPartida().agregarEnemigoAEliminar(koopa);
+		} else if ((jugador.getBoundsTop().intersects(koopa.getBoundsBottom()) ||
+		 jugador.getBoundsRight().intersects(koopa.getBoundsLeft()) ||
+		 jugador.getBoundsLeft().intersects(koopa.getBoundsRight()) || !jugador.getEnElAire())
+		 && !jugador.esInvencible() && koopa.estaActivo() && !jugadorInmune) {
+			jugador.setPosY(koopa.getPosY() - jugador.getAlto());
+			jugador.setVelY(-5);
+			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+			jugador.cambiarAlto(32);
+			jugador.cambiarAncho(32);
+			activarInvencibilidad();
 		}
 	}
 
 	@Override
 	public void recibirDanio(Lakitu lakitu) {
 		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(lakitu.getBounds())) {
+			if (jugador.getBounds().intersects(lakitu.getBounds()) && !jugador.esInvencible() && !jugadorInmune) {
 				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 				jugador.cambiarAlto(32);
 				jugador.cambiarAncho(32);
+				activarInvencibilidad();
 			}
 		}
 		if (jugador.getBounds().intersects(lakitu.getBounds()) && jugador.getEnElAire()) {
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) lakitu.getObserver());
-			jugador.getPartida().agregarEnemigoAEliminar(lakitu);
+			jugador.getPartida().enemigoAEliminar(lakitu);
+			jugador.setVelY(-5);
+			jugador.sumarPuntos(60);
+			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
 		}
 	}
 
@@ -265,6 +360,7 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 		jugador.cambiarAlto(32);
 		jugador.cambiarAncho(32);
+		activarInvencibilidad();
 	}
 
 	@Override
@@ -272,20 +368,67 @@ public class EstadoFlorDeFuego implements Jugador.EstadosMario {
 		jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
 		jugador.cambiarAlto(32);
 		jugador.cambiarAncho(32);
-	}	
+		activarInvencibilidad();
+	}
 
 	@Override
 	public void recibirDanio(BuzzyBeetle buzzyBeetle) {
-		if (!jugador.getEnElAire()) {
-			if (jugador.getBounds().intersects(buzzyBeetle.getBounds())) {
-				jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
-				jugador.cambiarAlto(32);
-				jugador.cambiarAncho(32);
-			}
-		}
-		if (jugador.getBounds().intersects(buzzyBeetle.getBounds()) && jugador.getEnElAire()) {
+		if (jugador.getBoundsBottom().intersects(buzzyBeetle.getBoundsTop()) && !jugador.esInvencible() && buzzyBeetle.estaActivo() && !jugadorInmune){
+			jugador.setVelY(-5);
+			jugador.setPosY(buzzyBeetle.getPosY() - jugador.getAlto());
 			jugador.getPartida().getPanel().eliminarObserver((ObserverEntidades) buzzyBeetle.getObserver());
-			jugador.getPartida().agregarEnemigoAEliminar(buzzyBeetle);
+			jugador.getPartida().enemigoAEliminar(buzzyBeetle);
+			jugador.sumarPuntos(30);
+			jugador.getPartida().getMusica().reproducirSonido("matarEnemigo");
+		} else if ((jugador.getBoundsTop().intersects(buzzyBeetle.getBoundsBottom()) ||
+		 jugador.getBoundsRight().intersects(buzzyBeetle.getBoundsLeft()) ||
+		 jugador.getBoundsLeft().intersects(buzzyBeetle.getBoundsRight()) || !jugador.getEnElAire())
+		 && !jugador.esInvencible() && buzzyBeetle.estaActivo() && !jugadorInmune) {
+			jugador.setPosY(buzzyBeetle.getPosY() - jugador.getAlto());
+			jugador.setVelY(-5);
+			buzzyBeetle.setEstaActivo(false);
+			jugador.setEsInvencible(true);
+			jugador.cambiarEstadoActual(new EstadoMarioNormal(jugador));
+			jugador.cambiarAlto(32);
+			jugador.cambiarAncho(32);
+			activarInvencibilidad();
+		}
+	}
+
+	@Override
+	public void golpear(Bandera bandera) {
+		if (jugador.getBounds().intersects(bandera.getBounds())) {
+			jugador.getPartida().getJuego().ganarNivel(jugador, jugador.getPartida());
+		}
+
+	}
+
+	public void jugadorInmune() {
+		jugadorInmune = true;
+	}
+
+	public void jugadorVulnerable() {
+		jugadorInmune = false;
+	}
+
+	@Override
+	public void lanzarBola() {
+		if (jugador.getPartida().cantBolasActivas() < 3) {
+
+			boolean direccionJugador = jugador.getMiraDerecha();
+
+			BolaDeFuego bola = new BolaDeFuego(
+					new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/BolaDeFuego.gif"), jugador.getX(),
+					(int) jugador.getY(), direccionJugador, jugador.getPartida());
+			jugador.getPartida().getMusica().reproducirSonido("lanzandoBolaDeFuego");
+			if (jugador.getMiraDerecha()) {
+				bola.setX(jugador.getPosX() + jugador.getAncho());
+				bola.setY(jugador.getPosY() + (jugador.getAlto() / 2));
+			} else {
+				bola.setX(jugador.getPosX());
+				bola.setY(jugador.getPosY() + (jugador.getAlto() / 2));
+			}
+			jugador.getPartida().agregarBola(bola);
 		}
 	}
 }

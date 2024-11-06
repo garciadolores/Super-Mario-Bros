@@ -7,12 +7,11 @@ import Entidades.EntidadesDinamicas.Enemigos.Lakitu;
 import Entidades.EntidadesDinamicas.Enemigos.PiranhaPlant;
 import Entidades.EntidadesDinamicas.Enemigos.Spiny;
 import Entidades.EntidadesDinamicas.PowerUps.PowerUp;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Fabricas.AbstractFactory;
 import Fabricas.Sprite;
-import Juego.Partida;
 import Vistas.Observer;
-import Vistas.PanelPantallaPartida;
 
 public class BloqueDePregunta extends EntidadEstatica {
 
@@ -22,20 +21,22 @@ public class BloqueDePregunta extends EntidadEstatica {
 	protected AbstractFactory fabrica;
 	protected boolean golpeado = false;
 	protected PowerUp powerUp;
-	// protected Partida partida;
+	protected boolean tienePowerUp = true;
 
 	public BloqueDePregunta(Sprite sprite, int x, int y, AbstractFactory factory, PowerUp powerUp) {
 		super(sprite, x, y);
 		posicionX = x;
 		posicionY = y;
 		fabrica = factory;
-		// this.partida = partida;
 		this.powerUp = powerUp;
 	}
 
-	@Override
 	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Bloques/BloqueDePregunta.gif");
+		return sprite;
+	}
+
+	public void setSprite(Sprite imagen) {
+		sprite = imagen;
 	}
 
 	@Override
@@ -70,29 +71,22 @@ public class BloqueDePregunta extends EntidadEstatica {
 	}
 
 	public void liberarPowerUp() {
-		if (!golpeado) { // Solo lo libera si no ha sido golpeado previamente
+		if (!golpeado) {
 			golpeado = true;
-			powerUp.subir();
-			// powerUp.setY(posicionY - 32);
-			// powerUp.subir();
-			System.out.println("llegue");
-			// powerUp.activarMovimiento(); // Opcional: método para hacer que el power-up
-			// suba o se mueva
+			powerUp.setSube(true);
+			tienePowerUp = false;
+			desactivar();
 		}
+	}
+
+	public boolean tienePowerUp() {
+		return tienePowerUp;
 	}
 
 	@Override
 	public void visitar(Jugador jugador) {
 		jugador.golpear(this);
 	}
-
-	/*
-	 * public void visitar(Jugador jugador) {
-	 * if (!golpeado) {
-	 * liberarPowerUp(); // Método para hacer que el power-up salga
-	 * }
-	 * }
-	 */
 
 	@Override
 	public void tocar(BuzzyBeetle buzzyBeetle) {
@@ -164,4 +158,12 @@ public class BloqueDePregunta extends EntidadEstatica {
 		}
 	}
 
+	public void desactivar() {
+		sprite = new Sprite("/ImagenesEntidades/Mario/Bloques/BloqueDePreguntaApagado.png");
+		this.observer.actualizar();
+	}
+
+	public void visitar(BolaDeFuego bola) {
+		bola.tocar(this);
+	}
 }

@@ -1,7 +1,7 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
 import Comportamiento.Visitor;
-import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa.EstadosKoopaTroopa;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
@@ -9,13 +9,14 @@ import Fabricas.Sprite;
 import Juego.Partida;
 import Vistas.Observer;
 
-public class KoopaTroopa extends Enemigo implements Visitor{
+public class KoopaTroopa extends Enemigo implements Visitor {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
 	protected AbstractFactory fabrica;
 	protected EstadosKoopaTroopa estado;
 	protected boolean activo = true;
+	protected int golpes;
 
 	public KoopaTroopa(Sprite sprite, int x, int y, Partida partida, AbstractFactory factory) {
 		super(sprite, x, y, partida);
@@ -23,25 +24,21 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 		posicionY = y;
 		fabrica = factory;
 		this.estado = new EstadoKPNormal(this);
-
+		golpes = 1;
 	}
 
 	public interface EstadosKoopaTroopa {
-
-		void tick();
-
 		String stringSprite();
-
 	}
 
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
 	}
-	
+
 	public boolean estaActivo() {
 		return activo;
 	}
-	
+
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -65,18 +62,26 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 		return observer;
 	}
 
-	/*@Override
-	public void cambiarDireccion() {
-		
-	}*/
-
 	@Override
 	public void setObserver(Observer observerEntidad) {
 		observer = observerEntidad;
 	}
 
+	public void agregarGolpes() {
+		golpes++;
+	}
+
+	public int getGolpes() {
+		return golpes;
+	}
+
 	public void tick() {
-		estado.tick();
+		posicionX = posicionX + velocidadX;
+		posicionY = posicionY + velocidadY;
+
+		gravedad();
+
+		this.observer.actualizar();
 	}
 
 	@Override
@@ -88,4 +93,19 @@ public class KoopaTroopa extends Enemigo implements Visitor{
 		bloque.tocar(this);
 	}
 
+	public void visitar(BolaDeFuego bola) {
+		bola.recibirDanio(this);
+	}
+
+	public boolean getActivo() {
+		return activo;
+	}
+
+	public void impacto() {
+		if (activo) {
+			estado = new EstadoKPRetraido(this);
+			velocidadX = 0;
+			activo = false;
+		}
+	}
 }

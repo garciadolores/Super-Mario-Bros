@@ -1,6 +1,7 @@
 package Entidades.EntidadesDinamicas.Enemigos;
 
 import Comportamiento.Visitor;
+import Entidades.EntidadesDinamicas.BolaDeFuego;
 import Entidades.EntidadesDinamicas.Jugador;
 import Entidades.EntidadesEstaticas.EntidadEstatica;
 import Fabricas.AbstractFactory;
@@ -9,8 +10,7 @@ import Juego.Partida;
 import Vistas.Observer;
 import java.awt.Rectangle;
 
-
-public class Goomba extends Enemigo implements Visitor{
+public class Goomba extends Enemigo implements Visitor {
 	protected Observer observer;
 	protected int posicionX;
 	protected float posicionY;
@@ -25,19 +25,14 @@ public class Goomba extends Enemigo implements Visitor{
 		fabrica = factory;
 	}
 
-	@Override
-	public Sprite getSprite() {
-		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/Goomba.png");
-	}
-
 	public void setEstaActivo(boolean esta) {
 		activo = esta;
 	}
-	
+
 	public boolean estaActivo() {
 		return activo;
 	}
-	
+
 	@Override
 	public int getPosX() {
 		return posicionX;
@@ -48,22 +43,23 @@ public class Goomba extends Enemigo implements Visitor{
 		return posicionY;
 	}
 
-        @Override
-	public Rectangle getBoundsBottom(){
+	public Sprite getSprite() {
+		return new Sprite("/ImagenesEntidades/" + fabrica.toString() + "/Enemigos/" + stringSprite());
+	}
+
+	@Override
+	public Rectangle getBoundsBottom() {
 		return new Rectangle(getPosX() + 8,
-							(int) getPosY() + (getAlto() / 2),
-							getAncho()/2,
-							getAlto()-12);
+				(int) getPosY() + (getAlto() / 2),
+				getAncho() / 2,
+				getAlto() - 12);
 	}
 
 	public void tick() {
-		// Mover en base a la velocidad y la dirección
-		//cambiarDireccion();
 		posicionX += velocidadX;
 		posicionY += velocidadY;
 
 		gravedad();
-		// Actualizar observadores (UI, etc.)
 		observer.actualizar();
 	}
 
@@ -72,7 +68,7 @@ public class Goomba extends Enemigo implements Visitor{
 		int recorrido = Math.abs(posicionInicial - posicionX);
 
 		if (recorrido > rango) {
-			velocidadX *= -1; // Cambia la dirección en X cuando colisiona
+			velocidadX *= -1;
 		}
 	}
 
@@ -89,13 +85,25 @@ public class Goomba extends Enemigo implements Visitor{
 		observer = observerEntidad;
 	}
 
-    @Override
-    public void visitar(Jugador jugador) {
-        jugador.recibirDanio(this);
-    }
+	@Override
+	public void visitar(Jugador jugador) {
+		jugador.recibirDanio(this);
+	}
 
 	public void visitar(EntidadEstatica bloque) {
 		bloque.tocar(this);
 	}
 
+	public void visitar(BolaDeFuego bola) {
+		bola.recibirDanio(this);
+	}
+
+	public String stringSprite() {
+		if (this.velocidadX == 1) {
+			return "GoombaDerecha.gif";
+
+		} else {
+			return "GoombaIzquierda.gif";
+		}
+	}
 }

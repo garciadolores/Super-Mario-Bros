@@ -7,12 +7,14 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 public class KeyInput extends KeyAdapter{
-    protected boolean[] presionada = new boolean[4];
+    protected boolean[] presionada = new boolean[5];
     protected ObserverJugador observer;
     protected Partida partida;
+    protected Musica musica;
     
-    public KeyInput(Partida partida) {
+    public KeyInput(Partida partida, Musica mus) {
     	this.partida = partida;
+    	musica = mus;
     }
     
     public void keyPressed(KeyEvent e) {
@@ -24,9 +26,10 @@ public class KeyInput extends KeyAdapter{
 		}
     	
     	if(key == KeyEvent.VK_W) {
-			if (!jugador.getEnElAire()){
-				jugador.setVelY(-10);
+			if (!jugador.getEnElAire() && !jugador.getMovimientoBloqueado()){
+				jugador.setVelY(-11);
 				presionada[0] = true;
+				musica.reproducirSonido("saltando");
 				jugador.getEstadoActual().setSpriteSaltando();
 				jugador.setEnElAire(true);
 				
@@ -38,16 +41,27 @@ public class KeyInput extends KeyAdapter{
     	}
     	
     	if(key == KeyEvent.VK_A) {
-    		jugador.setVelX(-5);
-    		jugador.getEstadoActual().setSpriteMoviendoseAIzquierda();
+    		if (!jugador.getMovimientoBloqueado())
+	    		jugador.setVelX(-5);
+	    		jugador.getEstadoActual().setSpriteMoviendoseAIzquierda();
+				jugador.setMiraDerecha(false);
     		presionada[1]= true;
     	}
     	
     	if(key == KeyEvent.VK_D) {
-    		jugador.setVelX(5);
-    		jugador.getEstadoActual().setSpriteMoviendoseADerecha();
+    		if (!jugador.getMovimientoBloqueado())
+	    		jugador.setVelX(5);
+	    		jugador.getEstadoActual().setSpriteMoviendoseADerecha();
+				jugador.setMiraDerecha(true);
     		presionada[2]= true;
     	}
+
+		if(key == KeyEvent.VK_SPACE && jugador.getTimepoDeGracia() == 0) {
+			jugador.getEstadoActual().lanzarBola();
+			presionada[4] = true;
+			jugador.resetearTiempoDeGracia();
+			jugador.getEstadoActual().setSpriteLanzandoBolaDeFuego();
+		}
     }
 	
     public void keyReleased(KeyEvent e) {
@@ -78,6 +92,11 @@ public class KeyInput extends KeyAdapter{
     	
     	if(!presionada[1] && !presionada[2]) {
     		jugador.setVelX(0);
+		}
+
+		if(key == KeyEvent.VK_SPACE) {
+			presionada[4] = false;
+			jugador.getEstadoActual().setSpriteEstaticoDerecha();
 		}
     }
 }

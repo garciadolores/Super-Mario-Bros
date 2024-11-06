@@ -1,5 +1,3 @@
-
-
 package Entidades.EntidadesDinamicas.Enemigos;
 
 public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
@@ -9,31 +7,6 @@ public class EstadoKPNormal implements KoopaTroopa.EstadosKoopaTroopa {
     public EstadoKPNormal(KoopaTroopa koopaTroopa) {
         this.koopaTroopa = koopaTroopa;
     }
-
-    @Override
-    public void tick() {
-        // Mover en base a la velocidad y la dirección
-        // cambiarDireccion();
-        koopaTroopa.posicionX += koopaTroopa.velocidadX;
-        koopaTroopa.posicionY += koopaTroopa.velocidadY;
-
-        koopaTroopa.gravedad();
-
-        // Actualizar observadores (UI, etc.)
-        koopaTroopa.getObserver().actualizar();
-
-    }
-
-    /*public void cambiarDireccion() {
-        int rango = 32;
-        int recorrido = Math.abs(koopaTroopa.posicionInicial - koopaTroopa.posicionX);
-
-        if (recorrido > rango) {
-            koopaTroopa.velocidadX *= -1; // Cambia la dirección en X cuando colisiona
-
-        }
-
-    }*/
 
     public String stringSprite() {
         if (koopaTroopa.velocidadX == 1) {

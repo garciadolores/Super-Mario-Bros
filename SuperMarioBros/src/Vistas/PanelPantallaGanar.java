@@ -31,13 +31,14 @@ public class PanelPantallaGanar extends JPanel {
 	protected void agregarImagenFondo() {
 		imagenFondo = new JLabel();
 		ImageIcon iconoImagen = new ImageIcon(this.getClass().getResource("/ImagenesVentanas/imagenGanarPartida.png"));
-		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO,ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
+		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO,
+				ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
 		Icon icono_imagen_escalado = new ImageIcon(imagenEscalada);
 		imagenFondo.setIcon(icono_imagen_escalado);
 		setPreferredSize(new Dimension(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO));
 		imagenFondo.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		botonInicio();
-        botonRanking();
+		botonRanking();
 		add(imagenFondo);
 		revalidate();
 		repaint();
@@ -56,10 +57,11 @@ public class PanelPantallaGanar extends JPanel {
 
 	protected void botonRanking() {
 		botonRanking = new JButton();
-		botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150  ,(ConstantesVistas.PANEL_ALTO / 2) + 57 , 270 , 57);
+		botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150, (ConstantesVistas.PANEL_ALTO / 2) + 57, 270,
+				57);
 		botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRanking.png")));
 		transparentarBoton(botonRanking);
-		registrarOyenteBotonRanking(); 
+		registrarOyenteBotonRanking();
 		add(botonRanking);
 		revalidate();
 		repaint();
@@ -98,20 +100,24 @@ public class PanelPantallaGanar extends JPanel {
 	protected void registrarOyenteBotonRanking() {
 		botonRanking.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-                controladorVistas.accionarPantallaPuntajes();
-                //controladorVistas.getPanelPantallaPuntaje().setDireccion(850,767);
+				controladorVistas.accionarPantallaPuntajes();
 				controladorVistas.getJuego().reiniciarJuego();
 			}
 		});
-		
+
 		botonRanking.addMouseListener(new MouseAdapter() {
 			public void mouseEntered(MouseEvent e) {
-				botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/rankingMarcado.png")));
-				botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 170  ,(ConstantesVistas.PANEL_ALTO / 2) + 57, 293, 57);
+				botonRanking.setIcon(
+						new ImageIcon(this.getClass().getResource("/ImagenesVentanas/botonRankingMarcado.png")));
+				botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 170, (ConstantesVistas.PANEL_ALTO / 2) + 57,
+						293, 57);
 			}
+
 			public void mouseExited(MouseEvent e) {
-				botonRanking.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/rankingDesmarcado.png")));
-				botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150  ,(ConstantesVistas.PANEL_ALTO / 2) + 57, 270 , 57);
+				botonRanking
+						.setIcon(new ImageIcon(this.getClass().getResource("/ImagenesVentanas/rankingDesmarcado.png")));
+				botonRanking.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 150, (ConstantesVistas.PANEL_ALTO / 2) + 57,
+						270, 57);
 			}
 		});
 	}

@@ -271,7 +271,7 @@ public class Partida {
 		for (EntidadEstatica bloque : bloques) {
 			bloque.visitar(jugador);
 
-			if (!bolas.isEmpty()) {
+			if (!bolas.isEmpty() && bloque != null) {
 				for (BolaDeFuego bola : bolas) {
 					bloque.visitar(bola);
 				}

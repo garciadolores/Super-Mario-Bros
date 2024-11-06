@@ -1,5 +1,6 @@
 package Entidades.EntidadesDinamicas;
 
+import Comportamiento.Musica;
 import Entidades.EntidadesDinamicas.Enemigos.BuzzyBeetle;
 import Entidades.EntidadesDinamicas.Enemigos.Goomba;
 import Entidades.EntidadesDinamicas.Enemigos.KoopaTroopa;
@@ -27,8 +28,6 @@ import java.awt.Rectangle;
 import java.io.Serializable;
 import java.util.Timer;
 import java.util.TimerTask;
-
-import Comportamiento.Musica;
 
 public class Jugador extends EntidadDinamica implements EntidadJugador, Serializable {
 
@@ -405,17 +404,22 @@ public class Jugador extends EntidadDinamica implements EntidadJugador, Serializ
 		            movimientoBloqueado = false;
 		            hacerVulnerable();
 		            estaMuerto = false;
-		            observer.actualizar(); 
+		            observer.actualizar();
 					if (vidas == 0) {
 						getPartida().getJuego().perderJuego();
 						getPartida().getMusica().reproducirSonido("morir2");
 					}
 					if (vidas != 0) {
 						getPartida().getMusica().reproducirMusicaDeFondo();
+						estadoActual = new EstadoMarioNormal(getJugador());
 					}
 		        }
 		    }, 3000); 
 		}
+	}
+
+	private Jugador getJugador(){
+		return this;
 	}
 
 	public void hacerInmune() {
